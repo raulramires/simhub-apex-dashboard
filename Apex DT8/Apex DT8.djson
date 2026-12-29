@@ -314,7 +314,30 @@
           "Width": 124,
           "Name": "Delta label",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn flag ? '#FF'+flag[3] : '#FFA6BBCB';"
+              }
+            },
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn flag ? '#FF'+flag[2] : '#FF111921';"
+              }
+            },
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn flag ? 'FLAG' : 'DELTA';"
+              }
+            }
+          }
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -339,16 +362,23 @@
             "Text": {
               "Mode": 2,
               "Formula": {
-                "Expression": "if(isnull([PersistantTrackerPlugin.SessionBestLiveDeltaSeconds],9999)=9999,'\u2014',format([PersistantTrackerPlugin.SessionBestLiveDeltaSeconds],'+0.000;-0.000;0.000'))"
-              },
-              "FormatString": ""
+                "Interpreter": 1,
+                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nif(flag) return flag[1];\nvar d=$prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds');\nif(d==null || d==='' || !isFinite(Number(d)) || Number(d)===9999) return '\u2014';\nreturn (Number(d)>0?'+':'')+Number(d).toFixed(3);"
+              }
             },
             "TextColor": {
               "Mode": 2,
               "Formula": {
-                "Expression": "if(isnull([PersistantTrackerPlugin.SessionBestLiveDeltaSeconds],0)>0,'#FFFF655D','#FF49FBA6')"
-              },
-              "FormatString": ""
+                "Interpreter": 1,
+                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn flag ? '#FF'+flag[3] : ($prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds')>0?'#FFFF655D':'#FF49FBA6');"
+              }
+            },
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn flag ? '#FF'+flag[2] : '#FF111921';"
+              }
             }
           }
         },
@@ -1129,7 +1159,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.5.0",
+    "DashboardVersion": "1.6.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
