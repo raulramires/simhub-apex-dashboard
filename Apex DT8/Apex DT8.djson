@@ -430,7 +430,7 @@
           "FontWeight": "Bold",
           "FontSize": 54,
           "Text": "1:43.821",
-          "TextColor": "#FFF7FBFF",
+          "TextColor": "#FFFFDF36",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
           "BackgroundColor": "#FF111921",
@@ -449,6 +449,13 @@
                 "Expression": "[LastLapTime]"
               },
               "FormatString": "m\\:ss\\.fff"
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function millis(key) {\n    var time = $prop(key);\n    if (time == null || time === '') return 0;\n    var seconds = timespantoseconds(time);\n    return isFinite(seconds) && seconds > 0 ? Math.round(seconds * 1000) : 0;\n}\nvar last = millis('LastLapTime');\nvar best = millis('BestLapTime');\nif (!last || !best) return '#FFF7FBFF';\nreturn last <= best ? '#FF49FBA6' : '#FFFFDF36';\n"
+              }
             }
           }
         },
@@ -1180,7 +1187,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.9.0",
+    "DashboardVersion": "1.10.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
