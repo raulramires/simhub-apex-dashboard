@@ -1180,7 +1180,7 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[0]!=='active';"
+                "Expression": "return !$prop('variable.ApexPit');"
               }
             }
           }
@@ -2458,7 +2458,7 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[0]!=='active';"
+                "Expression": "return !$prop('variable.ApexPit');"
               }
             }
           }
@@ -2494,7 +2494,7 @@
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[2]||\"#FF49FBA6\";"
+                    "Expression": "var p=$prop('variable.ApexPit');return p?(p.slice(1,10)):\"#FF49FBA6\";"
                   }
                 }
               }
@@ -2562,35 +2562,35 @@
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[1]||\"\";"
+                    "Expression": "var p=$prop('variable.ApexPit');return p?(p[0]==='N'?'PIT LIMITER ON':p[0]==='F'?'LIMITER OFF':'OVER LIMIT'):\"\";"
                   }
                 },
                 "TextColor": {
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[3]||\"#FF05080B\";"
+                    "Expression": "var p=$prop('variable.ApexPit');return p?(p.slice(10,19)):\"#FF05080B\";"
                   }
                 },
                 "Left": {
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[10]==='1'?490:448;"
+                    "Expression": "var p=$prop('variable.ApexPit');return p?(p[0]!=='N'?490:448):448;"
                   }
                 },
                 "Width": {
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[10]==='1'?342:384;"
+                    "Expression": "var p=$prop('variable.ApexPit');return p?(p[0]!=='N'?342:384):384;"
                   }
                 },
                 "FontSize": {
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[10]==='1'?40:37;"
+                    "Expression": "var p=$prop('variable.ApexPit');return p?(p[0]!=='N'?40:37):37;"
                   }
                 }
               }
@@ -2619,14 +2619,14 @@
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[10]==='1';"
+                    "Expression": "var p=$prop('variable.ApexPit');return p?(p[0]!=='N'):false;"
                   }
                 },
                 "TextColor": {
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[3]||\"#FF05080B\";"
+                    "Expression": "var p=$prop('variable.ApexPit');return p?(p.slice(10,19)):\"#FF05080B\";"
                   }
                 }
               }
@@ -2695,14 +2695,14 @@
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[4]||\"\\u2014\";"
+                    "Expression": "var p=$prop('variable.ApexPit');return p?(p.slice(42,p.indexOf('|',42))):\"\\u2014\";"
                   }
                 },
                 "TextColor": {
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[5]||\"#FF49FBA6\";"
+                    "Expression": "var p=$prop('variable.ApexPit');return p?(p.slice(19,28)):\"#FF49FBA6\";"
                   }
                 }
               },
@@ -2735,7 +2735,7 @@
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[6]||\"\\u2014\";"
+                    "Expression": "var p=$prop('variable.ApexPit');return p?(p.slice(39,42).trim()):\"\\u2014\";"
                   }
                 }
               },
@@ -2768,7 +2768,7 @@
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[7]||\"PIT BOX\";"
+                    "Expression": "var p=$prop('variable.ApexPit');return p?(p[37]==='P'?'PAST BOX':'PIT BOX'):\"PIT BOX\";"
                   }
                 }
               }
@@ -2797,21 +2797,21 @@
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[8]||\"\\u2014\";"
+                    "Expression": "var p=$prop('variable.ApexPit');return p?(p.slice(p.indexOf('|',42)+1)):\"\\u2014\";"
                   }
                 },
                 "TextColor": {
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[9]||\"#FFF7FBFF\";"
+                    "Expression": "var p=$prop('variable.ApexPit');return p?(p.slice(28,37)):\"#FFF7FBFF\";"
                   }
                 },
                 "FontSize": {
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[8]==='STOP'?47:((p[8]||'').length>6?36:45);"
+                    "Expression": "var p=$prop('variable.ApexPit');return p?(p[38]==='S'?47:p[38]==='L'?36:45):45;"
                   }
                 }
               }
@@ -2822,7 +2822,7 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[0]==='active';"
+                "Expression": "return !!$prop('variable.ApexPit');"
               }
             }
           }
@@ -2909,13 +2909,23 @@
         }
       },
       {
+        "VariableName": "ApexPalette",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "var k=$prop('Settings.ApexTheme.Key');\nif(root.colors && root.key===k)return root.colors;\nroot.key=k;\nswitch(k){case 'carbon':root.colors='#FF090A0B#FF191A1C#FF261E19#FF151618#FFFFA34F#FFFFF7ED#FFFFF7ED#FFFF881F#FF87E0FF#FFFFA34F';break;case 'arctic':root.colors='#FF020915#FF0A1C34#FF103159#FF09172B#FF9EC9EC#FFF1FAFF#FFEAF7FF#FF54E2FF#FF54E2FF#FF9EC9EC';break;case 'british':root.colors='#FF03110F#FF0A2521#FF10372F#FF081B1B#FFE4C780#FFFFF8E3#FFFFF8E3#FFF4CA64#FF82ECDB#FFE4C780';break;case 'white':root.colors='#FF090D13#FF1A2129#FFE3E9F0#FF11171F#FFBCC9D7#FF101923#FFF7FAFF#FFFFFFFF#FFA8D8FF#FF384956';break;default:root.colors='#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB';}return root.colors;"
+        }
+      },
+      {
         "VariableName": "ApexBase",
         "EvaluateOnlyOnce": false,
         "OverrideWithParentDashboardVariableWhenAvailable": false,
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FF090A0B';case 'arctic': return '#FF020915';case 'british': return '#FF03110F';case 'white': return '#FF090D13';default:return '#FF05080B';}"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(0,9);"
         }
       },
       {
@@ -2925,7 +2935,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FF191A1C';case 'arctic': return '#FF0A1C34';case 'british': return '#FF0A2521';case 'white': return '#FF1A2129';default:return '#FF111921';}"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(9,18);"
         }
       },
       {
@@ -2935,7 +2945,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FF261E19';case 'arctic': return '#FF103159';case 'british': return '#FF10372F';case 'white': return '#FFE3E9F0';default:return '#FF111921';}"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(18,27);"
         }
       },
       {
@@ -2945,7 +2955,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FF151618';case 'arctic': return '#FF09172B';case 'british': return '#FF081B1B';case 'white': return '#FF11171F';default:return '#FF1B2B38';}"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(27,36);"
         }
       },
       {
@@ -2955,7 +2965,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FFFFA34F';case 'arctic': return '#FF9EC9EC';case 'british': return '#FFE4C780';case 'white': return '#FFBCC9D7';default:return '#FFA6BBCB';}"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(36,45);"
         }
       },
       {
@@ -2965,7 +2975,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FFFFF7ED';case 'arctic': return '#FFF1FAFF';case 'british': return '#FFFFF8E3';case 'white': return '#FF101923';default:return '#FFF7FBFF';}"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(45,54);"
         }
       },
       {
@@ -2975,7 +2985,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FFFFF7ED';case 'arctic': return '#FFEAF7FF';case 'british': return '#FFFFF8E3';case 'white': return '#FFF7FAFF';default:return '#FFF7FBFF';}"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(54,63);"
         }
       },
       {
@@ -2985,7 +2995,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FFFF881F';case 'arctic': return '#FF54E2FF';case 'british': return '#FFF4CA64';case 'white': return '#FFFFFFFF';default:return '#FFCDFF38';}"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(63,72);"
         }
       },
       {
@@ -2995,7 +3005,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FF87E0FF';case 'arctic': return '#FF54E2FF';case 'british': return '#FF82ECDB';case 'white': return '#FFA8D8FF';default:return '#FF58D9FF';}"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(72,81);"
         }
       },
       {
@@ -3005,7 +3015,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FFFFA34F';case 'arctic': return '#FF9EC9EC';case 'british': return '#FFE4C780';case 'white': return '#FF384956';default:return '#FFA6BBCB';}"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(81,90);"
         }
       },
       {
@@ -3015,7 +3025,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "// One snapshot for the complete pit screen. Units: km/h and metres.\nfunction num(v) {\n    return v==null || String(v).trim()==='' || !isFinite(Number(v)) ? NaN : Number(v);\n}\nfunction on(v) { return v===true || v===1 || v==='1' || String(v).toLowerCase()==='true'; }\nfunction raw(key) { return $prop('DataCorePlugin.GameRawData.Telemetry.'+key); }\nfunction info(key) { return $prop('DataCorePlugin.GameRawData.SessionData.'+key); }\nfunction measurement(v) {\n    var s=String(v).trim().replace(',','.');\n    return /^[0-9]/.test(s)?parseFloat(s):NaN;\n}\nvar lane=on(raw('OnPitRoad')) || on($prop('IsInPitLane'));\nvar limiter=on($prop('PitLimiterOn')) || (num(raw('EngineWarnings')) & 16)!==0;\nif (!lane && !limiter) return 'inactive';\nvar green='#FF49FBA6', red='#FFFF5353', amber='#FFFFBC40', white='#FFF7FBFF';\nvar speed=num($prop('SpeedKmh'));\nif(!isFinite(speed)) speed=num(raw('Speed'))*3.6;\nspeed=Math.abs(speed);\nvar limitText=info('WeekendInfo.TrackPitSpeedLimit');\nvar limit=measurement(limitText);\nif(/mph/i.test(String(limitText))) limit*=1.609344;\nif(!(limit>0)) limit=num($prop('IRacingExtraProperties.iRacing_PitSpeedLimitKph'));\nif(!(limit>0 && limit<500)) limit=NaN;\nvar over=speed>limit+0.001;\nvar off=lane&&!limiter;\nvar alert=off||over;\nvar title=off?'LIMITER OFF':over?'OVER LIMIT':'PIT LIMITER ON';\nvar accent=alert?red:!isFinite(limit)||!isFinite(speed)||speed>=limit-0.5?amber:green;\n// Keep a visible warning even in the darker half of the blink.\nvar rim=alert && Math.floor(Date.now()/400)%2===1?'#FFD32936':accent;\nvar ink=rim==='#FFD32936'?white:'#FF05080B';\nvar target=num(info('DriverInfo.DriverPitTrkPct')), pos=num(raw('LapDistPct'));\nvar lenText=info('WeekendInfo.TrackLength'), length=measurement(lenText);\nif(/mi/i.test(String(lenText))) length*=1609.344;\nelse if(/km/i.test(String(lenText)) || length<100) length*=1000;\nif(!(length>0)) length=num($prop('TrackLength'));\nvar distance=NaN;\nif(target>=0 && target<=1 && pos>=0 && pos<=1 && length>0) {\n    var delta=target-pos;\n    if(delta < -0.5) delta+=1;\n    if(delta > 0.5) delta-=1;\n    distance=Math.round(delta*length*1000)/1000;\n}\nvar box='\u2014', boxColor=white, caption='PIT BOX';\nif(lane && (on(raw('PlayerCarInPitStall')) || Math.abs(distance)<=1)) {\n    box='STOP'; boxColor=green;\n} else if(isFinite(distance) && distance>=0) {\n    box=Math.round(distance)+' m';\n    boxColor=distance>100?white:distance>=50?'#FFFFDF36':distance>=10?'#FFFF963E':red;\n} else if(lane && distance < -1) {\n    caption='PAST BOX'; box=Math.round(-distance)+' m';\n}\nreturn ['active',title,rim,ink,isFinite(speed)?String(Math.round(speed)):'\u2014',accent,\n        isFinite(limit)?String(Math.round(limit)):'\u2014',caption,box,boxColor,alert?'1':'0'].join('|');\n\n"
+          "Expression": "// One snapshot for the complete pit screen. Units: km/h and metres.\nfunction num(v) {\n    return v==null || String(v).trim()==='' || !isFinite(Number(v)) ? NaN : Number(v);\n}\nfunction on(v) { return v===true || v===1 || v==='1' || String(v).toLowerCase()==='true'; }\nfunction raw(key) { return $prop('DataCorePlugin.GameRawData.Telemetry.'+key); }\nfunction info(key) { return $prop('DataCorePlugin.GameRawData.SessionData.'+key); }\nfunction measurement(v) {\n    var s=String(v).trim().replace(',','.');\n    return /^[0-9]/.test(s)?parseFloat(s):NaN;\n}\nvar lane=on(raw('OnPitRoad')) || on($prop('IsInPitLane'));\nvar limiter=on($prop('PitLimiterOn')) || (num(raw('EngineWarnings')) & 16)!==0;\nif (!lane && !limiter) return '';\nvar green='#FF49FBA6', red='#FFFF5353', amber='#FFFFBC40', white='#FFF7FBFF';\nvar speed=num($prop('SpeedKmh'));\nif(!isFinite(speed)) speed=num(raw('Speed'))*3.6;\nspeed=Math.abs(speed);\nvar limitText=info('WeekendInfo.TrackPitSpeedLimit');\nvar lenText=info('WeekendInfo.TrackLength');\nvar cache=root.circuit;\n// Key by the actual session fields so corrections and late telemetry apply immediately.\nif(!cache || cache.limitText!==limitText || cache.lenText!==lenText) {\nvar limit=measurement(limitText);\nif(/mph/i.test(String(limitText))) limit*=1.609344;\nvar length=measurement(lenText);\nif(/mi/i.test(String(lenText))) length*=1609.344;\nelse if(/km/i.test(String(lenText)) || length<100) length*=1000;\ncache=root.circuit={limitText:limitText,lenText:lenText,limit:limit,length:length};\n}\nvar limit=cache.limit, length=cache.length;\nif(!(limit>0)) limit=num($prop('IRacingExtraProperties.iRacing_PitSpeedLimitKph'));\nif(!(limit>0 && limit<500)) limit=NaN;\nvar over=speed>limit+0.001;\nvar off=lane&&!limiter;\nvar alert=off||over;\n\nvar accent=alert?red:!isFinite(limit)||!isFinite(speed)||speed>=limit-0.5?amber:green;\n// Keep a visible warning even in the darker half of the blink.\nvar rim=alert && Math.floor(Date.now()/400)%2===1?'#FFD32936':accent;\nvar ink=rim==='#FFD32936'?white:'#FF05080B';\nvar target=num(info('DriverInfo.DriverPitTrkPct')), pos=num(raw('LapDistPct'));\nif(!(length>0)) length=num($prop('TrackLength'));\nvar distance=NaN;\nif(target>=0 && target<=1 && pos>=0 && pos<=1 && length>0) {\n    var delta=target-pos;\n    if(delta < -0.5) delta+=1;\n    if(delta > 0.5) delta-=1;\n    distance=Math.round(delta*length*1000)/1000;\n}\nvar box='\u2014', boxColor=white, caption='PIT BOX';\nif(lane && (on(raw('PlayerCarInPitStall')) || Math.abs(distance)<=1)) {\n    box='STOP'; boxColor=green;\n} else if(isFinite(distance) && distance>=0) {\n    box=Math.round(distance)+' m';\n    boxColor=distance>100?white:distance>=50?'#FFFFDF36':distance>=10?'#FFFF963E':red;\n} else if(lane && distance < -1) {\n    caption='PAST BOX'; box=Math.round(-distance)+' m';\n}\n// Fixed header, then speed and distance. No split arrays in the readers.\nreturn (off?'F':over?'O':'N')+rim+ink+accent+boxColor+(caption==='PAST BOX'?'P':'B')+\n       (box==='STOP'?'S':box.length>6?'L':'M')+\n       (isFinite(limit)?('   '+Math.round(limit)).slice(-3):'  \u2014')+\n       (isFinite(speed)?String(Math.round(speed)):'\u2014')+'|'+box;"
         }
       }
     ]
@@ -3024,7 +3034,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.27.0",
+    "DashboardVersion": "1.28.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
