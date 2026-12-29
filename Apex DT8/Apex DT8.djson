@@ -17,7 +17,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 32,
           "Text": "A P E X     /     D T 8",
@@ -37,7 +37,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 156,
           "Text": "14:32",
@@ -61,12 +61,16 @@
               },
               "FormatString": "HH:mm"
             }
-          }
+          },
+          "UseMonospacedText": true,
+          "CharWidth": 105,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 42
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 30,
           "Text": "WAITING FOR TELEMETRY",
@@ -103,7 +107,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 26,
           "Text": "POS",
@@ -123,7 +127,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 48,
           "Text": "04",
@@ -147,12 +151,16 @@
               },
               "FormatString": "00"
             }
-          }
+          },
+          "UseMonospacedText": true,
+          "CharWidth": 32,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 13
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 25,
           "Text": "LAP",
@@ -172,7 +180,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 38,
           "Text": "12/~28",
@@ -188,6 +196,10 @@
           "Name": "Lap",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
+          "UseMonospacedText": true,
+          "CharWidth": 24,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 12,
           "Bindings": {
             "Text": {
               "Mode": 2,
@@ -200,7 +212,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\n\nreturn text.length<=4 ? 48 : Math.min(38,Math.floor(228/text.length));"
+                "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\n\nreturn 38;"
+              }
+            },
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\n\nreturn text.length>=0 && text.length<=6;"
               }
             }
           }
@@ -208,7 +227,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 24,
           "Text": "TIME LEFT",
@@ -228,7 +247,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 44,
           "Text": "00:27:54",
@@ -252,12 +271,16 @@
               },
               "FormatString": "hh\\:mm\\:ss"
             }
-          }
+          },
+          "UseMonospacedText": true,
+          "CharWidth": 29,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 12
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 25,
           "Text": "PRED",
@@ -277,7 +300,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 54,
           "Text": "1:42.379",
@@ -308,12 +331,16 @@
                 "Expression": "function millis(key) {\n    var time = $prop(key);\n    if (time == null || time === '') return 0;\n    var seconds = timespantoseconds(time);\n    return isFinite(seconds) && seconds > 0 ? Math.round(seconds * 1000) : 0;\n}\nvar predicted = millis('PersistantTrackerPlugin.EstimatedLapTime_SessionBestBased');\nvar best = millis('BestLapTime');\nif (!predicted || !best || predicted === best) return '#FFF7FBFF';\nreturn predicted < best ? '#FF49FBA6' : '#FFFFDF36';\n"
               }
             }
-          }
+          },
+          "UseMonospacedText": true,
+          "CharWidth": 36,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 14
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 48,
           "Text": "-0.326",
@@ -350,13 +377,24 @@
                 "Interpreter": 1,
                 "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn flag ? '#FF'+flag[2] : '#FF111921';"
               }
+            },
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn !flag;"
+              }
             }
-          }
+          },
+          "UseMonospacedText": true,
+          "CharWidth": 33,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 14
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 25,
           "Text": "LAST",
@@ -376,7 +414,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 54,
           "Text": "1:43.821",
@@ -407,12 +445,16 @@
                 "Expression": "function millis(key) {\n    var time = $prop(key);\n    if (time == null || time === '') return 0;\n    var seconds = timespantoseconds(time);\n    return isFinite(seconds) && seconds > 0 ? Math.round(seconds * 1000) : 0;\n}\nvar last = millis('LastLapTime');\nvar best = millis('BestLapTime');\nif (!last || !best) return '#FFF7FBFF';\nreturn last <= best ? '#FF49FBA6' : '#FFFFDF36';\n"
               }
             }
-          }
+          },
+          "UseMonospacedText": true,
+          "CharWidth": 36,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 14
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 25,
           "Text": "BEST",
@@ -432,7 +474,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 54,
           "Text": "1:42.705",
@@ -456,12 +498,16 @@
               },
               "FormatString": "m\\:ss\\.fff"
             }
-          }
+          },
+          "UseMonospacedText": true,
+          "CharWidth": 36,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 14
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 156,
           "Text": "4",
@@ -481,51 +527,26 @@
             "Text": {
               "Mode": 2,
               "Formula": {
-                "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Left') return active ? 448 : 536;\n    if(field==='Width') return active ? 384 : 208;\n    if(field==='CounterVisible') return !active;\n    if(field==='FontSize') return active ? Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length))) : 156;\n    if(field==='BackgroundColor') return active ? st.color : '#FF05080B';\n    if(field==='TextColor') return active ? '#FF05080B' : '#FFCDFF38';\n    return active ? st.label+'\\n'+st.value : $prop('Gear');\n}\n\nreturn popup('Text');"
+                "Expression": "[Gear]"
               }
             },
-            "FontSize": {
+            "Visible": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Left') return active ? 448 : 536;\n    if(field==='Width') return active ? 384 : 208;\n    if(field==='CounterVisible') return !active;\n    if(field==='FontSize') return active ? Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length))) : 156;\n    if(field==='BackgroundColor') return active ? st.color : '#FF05080B';\n    if(field==='TextColor') return active ? '#FF05080B' : '#FFCDFF38';\n    return active ? st.label+'\\n'+st.value : $prop('Gear');\n}\n\nreturn popup('FontSize');"
-              }
-            },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Left') return active ? 448 : 536;\n    if(field==='Width') return active ? 384 : 208;\n    if(field==='CounterVisible') return !active;\n    if(field==='FontSize') return active ? Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length))) : 156;\n    if(field==='BackgroundColor') return active ? st.color : '#FF05080B';\n    if(field==='TextColor') return active ? '#FF05080B' : '#FFCDFF38';\n    return active ? st.label+'\\n'+st.value : $prop('Gear');\n}\n\nreturn popup('TextColor');"
-              }
-            },
-            "BackgroundColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Left') return active ? 448 : 536;\n    if(field==='Width') return active ? 384 : 208;\n    if(field==='CounterVisible') return !active;\n    if(field==='FontSize') return active ? Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length))) : 156;\n    if(field==='BackgroundColor') return active ? st.color : '#FF05080B';\n    if(field==='TextColor') return active ? '#FF05080B' : '#FFCDFF38';\n    return active ? st.label+'\\n'+st.value : $prop('Gear');\n}\n\nreturn popup('BackgroundColor');"
-              }
-            },
-            "Left": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Left') return active ? 448 : 536;\n    if(field==='Width') return active ? 384 : 208;\n    if(field==='CounterVisible') return !active;\n    if(field==='FontSize') return active ? Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length))) : 156;\n    if(field==='BackgroundColor') return active ? st.color : '#FF05080B';\n    if(field==='TextColor') return active ? '#FF05080B' : '#FFCDFF38';\n    return active ? st.label+'\\n'+st.value : $prop('Gear');\n}\n\nreturn popup('Left');"
-              }
-            },
-            "Width": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Left') return active ? 448 : 536;\n    if(field==='Width') return active ? 384 : 208;\n    if(field==='CounterVisible') return !active;\n    if(field==='FontSize') return active ? Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length))) : 156;\n    if(field==='BackgroundColor') return active ? st.color : '#FF05080B';\n    if(field==='TextColor') return active ? '#FF05080B' : '#FFCDFF38';\n    return active ? st.label+'\\n'+st.value : $prop('Gear');\n}\n\nreturn popup('Width');"
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('CounterVisible');"
               }
             }
-          }
+          },
+          "UseMonospacedText": true,
+          "CharWidth": 124,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 48
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 30,
           "Text": "4x",
@@ -541,12 +562,16 @@
           "Name": "Incidents",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
+          "UseMonospacedText": true,
+          "CharWidth": 21,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 9,
           "Bindings": {
             "Visible": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Left') return active ? 448 : 536;\n    if(field==='Width') return active ? 384 : 208;\n    if(field==='CounterVisible') return !active;\n    if(field==='FontSize') return active ? Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length))) : 156;\n    if(field==='BackgroundColor') return active ? st.color : '#FF05080B';\n    if(field==='TextColor') return active ? '#FF05080B' : '#FFCDFF38';\n    return active ? st.label+'\\n'+st.value : $prop('Gear');\n}\n\nreturn popup('CounterVisible');"
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('CounterVisible');"
               }
             },
             "Text": {
@@ -561,7 +586,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 64,
           "Text": "186",
@@ -585,12 +610,16 @@
               },
               "FormatString": "0"
             }
-          }
+          },
+          "UseMonospacedText": true,
+          "CharWidth": 43,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 17
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 36,
           "Text": "FUEL (L)",
@@ -633,7 +662,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 36,
           "Text": "32.6",
@@ -671,12 +700,16 @@
                 "Expression": "var v=$prop('Fuel'); var low=v!=null && v!=='' && isFinite(Number(v)) && Number(v)>=0 && Number(v)<10; return low ? '#FF05080B' : '#FF58D9FF';"
               }
             }
-          }
+          },
+          "UseMonospacedText": true,
+          "CharWidth": 24,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 10
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 36,
           "Text": "TO FINISH",
@@ -696,7 +729,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 36,
           "Text": "44.8",
@@ -712,6 +745,10 @@
           "Name": "Finish litres",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
+          "UseMonospacedText": true,
+          "CharWidth": 24,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 10,
           "Bindings": {
             "Text": {
               "Mode": 2,
@@ -732,7 +769,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 36,
           "Text": "L / LAP",
@@ -752,7 +789,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 36,
           "Text": "2.71",
@@ -776,12 +813,16 @@
               },
               "FormatString": ""
             }
-          }
+          },
+          "UseMonospacedText": true,
+          "CharWidth": 24,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 10
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 36,
           "Text": "LAPS LEFT",
@@ -801,7 +842,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 36,
           "Text": "12.0",
@@ -825,12 +866,16 @@
               },
               "FormatString": ""
             }
-          }
+          },
+          "UseMonospacedText": true,
+          "CharWidth": 24,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 10
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 26,
           "Text": "TC",
@@ -866,7 +911,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 41,
           "Text": "4",
@@ -882,6 +927,10 @@
           "Name": "System 2 value",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
+          "UseMonospacedText": true,
+          "CharWidth": 27,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 11,
           "Bindings": {
             "Text": {
               "Mode": 2,
@@ -902,7 +951,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 26,
           "Text": "TC2",
@@ -938,7 +987,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 41,
           "Text": "2",
@@ -954,6 +1003,10 @@
           "Name": "System 4 value",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
+          "UseMonospacedText": true,
+          "CharWidth": 27,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 11,
           "Bindings": {
             "Text": {
               "Mode": 2,
@@ -974,7 +1027,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 26,
           "Text": "ABS",
@@ -1010,7 +1063,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 41,
           "Text": "3",
@@ -1026,6 +1079,10 @@
           "Name": "System 3 value",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
+          "UseMonospacedText": true,
+          "CharWidth": 27,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 11,
           "Bindings": {
             "Text": {
               "Mode": 2,
@@ -1046,7 +1103,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 26,
           "Text": "BB",
@@ -1082,7 +1139,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 41,
           "Text": "53.2%",
@@ -1098,6 +1155,10 @@
           "Name": "System 1 value",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
+          "UseMonospacedText": true,
+          "CharWidth": 36,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 12,
           "Bindings": {
             "Text": {
               "Mode": 2,
@@ -1118,7 +1179,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 26,
           "Text": "MAP",
@@ -1154,7 +1215,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Segoe UI",
+          "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 41,
           "Text": "1",
@@ -1170,6 +1231,10 @@
           "Name": "System 5 value",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
+          "UseMonospacedText": true,
+          "CharWidth": 27,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 11,
           "Bindings": {
             "Text": {
               "Mode": 2,
@@ -1186,6 +1251,254 @@
               }
             }
           }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Exo 2",
+          "FontWeight": "Bold",
+          "FontSize": 28,
+          "Text": "12/~28",
+          "TextColor": "#FFF7FBFF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 66,
+          "Left": 294,
+          "Top": 0,
+          "Visible": true,
+          "Width": 150,
+          "Name": "Lap compact",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\n\nreturn text;"
+              }
+            },
+            "FontSize": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\n\nreturn 28;"
+              }
+            },
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\n\nreturn text.length>=7 && text.length<=8;"
+              }
+            }
+          },
+          "UseMonospacedText": true,
+          "CharWidth": 18,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 9
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Exo 2",
+          "FontWeight": "Bold",
+          "FontSize": 20,
+          "Text": "12/~28",
+          "TextColor": "#FFF7FBFF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 66,
+          "Left": 294,
+          "Top": 0,
+          "Visible": true,
+          "Width": 150,
+          "Name": "Lap long",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\n\nreturn text;"
+              }
+            },
+            "FontSize": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\n\nreturn 20;"
+              }
+            },
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\n\nreturn text.length>=9 && text.length<=10;"
+              }
+            }
+          },
+          "UseMonospacedText": true,
+          "CharWidth": 14,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 7
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Exo 2",
+          "FontWeight": "Bold",
+          "FontSize": 48,
+          "Text": "YELLOW",
+          "TextColor": "#FF49FBA6",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 66,
+          "Left": 448,
+          "Top": 0,
+          "Visible": true,
+          "Width": 384,
+          "Name": "Flag",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nif(flag) return flag[1];\nvar d=$prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds');\nif(d==null || d==='' || !isFinite(Number(d)) || Number(d)===9999) return '\u2014';\nreturn (Number(d)>0?'+':'')+Number(d).toFixed(3);"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn flag ? '#FF'+flag[3] : ($prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds')>0?'#FFFF655D':'#FF49FBA6');"
+              }
+            },
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn flag ? '#FF'+flag[2] : '#FF111921';"
+              }
+            },
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn !!flag;"
+              }
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Exo 2",
+          "FontWeight": "Bold",
+          "FontSize": 63,
+          "Text": "BB",
+          "TextColor": "#FF05080B",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF05080B",
+          "Height": 89,
+          "Left": 448,
+          "Top": 70,
+          "Visible": true,
+          "Width": 384,
+          "Name": "Popup label",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('Active');"
+              }
+            },
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('label');"
+              }
+            },
+            "FontSize": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('FontSize');"
+              }
+            },
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('BackgroundColor');"
+              }
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Exo 2",
+          "FontWeight": "Bold",
+          "FontSize": 63,
+          "Text": "53.2%",
+          "TextColor": "#FF05080B",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF05080B",
+          "Height": 89,
+          "Left": 448,
+          "Top": 159,
+          "Visible": true,
+          "Width": 384,
+          "Name": "Popup value",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('Active');"
+              }
+            },
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('value');"
+              }
+            },
+            "FontSize": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('FontSize');"
+              }
+            },
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('BackgroundColor');"
+              }
+            }
+          },
+          "UseMonospacedText": true,
+          "CharWidth": 52,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 18
         }
       ],
       "ScreenEnabledExpression": {
@@ -1204,7 +1517,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.16.0",
+    "DashboardVersion": "1.17.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
