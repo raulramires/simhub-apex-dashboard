@@ -2,15 +2,15 @@
 
 Two iRacing dashboards for Windows, built for the **SIMDT DT8** and **Waykron 7**. Both show live timing, fuel strategy, car settings and pit guidance. Each layout fits its display at native resolution.
 
-**[Download Apex Setup for Windows](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe)** Â· [Install](#installation) Â· [Customize](#customization) · [Apex Fuel](#what-apex-fuel-does) Â· [Features](#features) Â· [Troubleshooting](#troubleshooting)
+**[Download Apex Setup for Windows](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe)** · [Install](#installation) · [Customize](#customization) · [Apex Fuel](#what-apex-fuel-does) · [Features](#features) · [Troubleshooting](#troubleshooting)
 
 ## Screenshots
 
-### SIMDT DT8 Â· 1280 Ã— 400
+### SIMDT DT8 · 1280 × 400
 
 ![DT8 race screen with lap times at left, gear and speed in the center, fuel at right and car settings below](Apex%20DT8/Apex%20DT8.djson.01.png)
 
-### Waykron 7 Â· 1024 Ã— 600
+### Waykron 7 · 1024 × 600
 
 ![Waykron 7 race screen showing a green live delta, predicted lap, incidents and fuel to add](Apex%20Waykron%207/Apex%20Waykron%207.djson.01.png)
 
@@ -38,7 +38,7 @@ The previews use sample telemetry. On both displays, **TIME LEFT** is the sessio
 3. Check the SimHub folder. Use **Browse** to select the folder containing `SimHubWPF.exe` if needed.
 4. Select one or both dashboards. Leave **Apex Fuel** selected to keep fuel history between sessions. Select **Exo 2 Bold** if the font is missing.
 5. Click **Install selected**. Start SimHub, enable **Apex Fuel** when prompted and select iRacing.
-6. Open **Dash Studio** to preview the dashboard. In **Devices**, open your displayâ€™s configuration and choose the matching Apex dashboard. Setup leaves existing device assignments in place.
+6. Open **Dash Studio** to preview the dashboard. In **Devices**, open your display’s configuration and choose the matching Apex dashboard. Setup leaves existing device assignments in place.
 
 ### Manual installation
 
@@ -46,14 +46,14 @@ Already have SimHub and prefer to import a single dashboard? Download the matchi
 
 | Display | Resolution | Standalone download |
 | --- | --- | --- |
-| SIMDT DT8 | 1280 Ã— 400 | [Apex DT8](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex%20DT8.simhubdash) |
-| Waykron 7 | 1024 Ã— 600 | [Apex Waykron 7](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex%20Waykron%207.simhubdash) |
+| SIMDT DT8 | 1280 × 400 | [Apex DT8](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex%20DT8.simhubdash) |
+| Waykron 7 | 1024 × 600 | [Apex Waykron 7](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex%20Waykron%207.simhubdash) |
 
 Standalone packages calculate fuel consumption from the current session. To add persistence later, close SimHub and run Apex Setup with only **Apex Fuel** selected.
 
 ## Customization
 
-In **Dash Studio**, find **Apex DT8** or **Apex Waykron 7** and open that dashboardâ€™s settings. Each dashboard has its own profile. Change the fields below and preview the standby screen before driving.
+In **Dash Studio**, find **Apex DT8** or **Apex Waykron 7** and open that dashboard’s settings. Each dashboard has its own profile. Change the fields below and preview the standby screen before driving.
 
 | Setting | What to enter or select | Default |
 | --- | --- | --- |
@@ -111,12 +111,12 @@ See [What Apex Fuel does](#what-apex-fuel-does) for how the average carries over
 
 The pit panel replaces gear and speed when the limiter is active or the car enters pit lane. It shows your speed, the pit speed limit in km/h and estimated distance to your box in metres.
 
-| DT8 Â· Limiter off | Waykron 7 Â· At the box |
+| DT8 · Limiter off | Waykron 7 · At the box |
 | --- | --- |
 | ![DT8 warning that the limiter is off with 126 metres to the box](docs/images/dt8-limiter-off.png) | ![Waykron 7 showing STOP at the pit box](docs/images/waykron7-stop.png) |
 
 - **PIT LIMITER ON** is green below the limit and amber near the limit. **LIMITER OFF** flashes red in pit lane, even below the limit. **OVER LIMIT** flashes red for overspeed with the limiter on. Speed and distance remain steady.
-- **PIT BOX** distance changes from white above 100 m to yellow at 50â€“100 m, orange from 10 m to under 50 m and red below 10 m.
+- **PIT BOX** distance changes from white above 100 m to yellow at 50–100 m, orange from 10 m to under 50 m and red below 10 m.
 - **STOP** turns green when iRacing reports the car in its stall or the estimated distance is within one metre in pit lane. **PAST BOX** shows how far you have gone beyond it.
 
 ### Car settings and warnings
@@ -132,8 +132,8 @@ The pit panel replaces gear and speed when the limiter is active or the car ente
 | Symptom | What to check |
 | --- | --- |
 | Standby stays visible | Check that iRacing is selected and SimHub is receiving live telemetry. |
-| Fuel or timing shows `â€”` | Complete a valid timed lap. TO ADD also needs a race and enough data to estimate the finish. |
-| No fuel history after restarting | Check that Apex Fuel is enabled and inspect `ApexFuel.Status` in SimHubâ€™s **Available properties**. |
+| Fuel or timing shows `—` | Complete a valid timed lap. TO ADD also needs a race and enough data to estimate the finish. |
+| No fuel history after restarting | Check that Apex Fuel is enabled and inspect `ApexFuel.Status` in SimHub’s **Available properties**. |
 | Text looks crowded | Install Exo 2 Bold and restart SimHub. Check that the dashboard matches the display resolution. |
 | A control or pit distance is missing | The car or session may not supply the required telemetry. |
 
