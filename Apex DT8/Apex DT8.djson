@@ -605,7 +605,30 @@
           "Width": 240,
           "Name": "Fuel label",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var v=$prop('Fuel'); var low=v!=null && v!=='' && isFinite(Number(v)) && Number(v)>=0 && Number(v)<10; return low ? '#FFFF655D' : '#FF111921';"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var v=$prop('Fuel'); var low=v!=null && v!=='' && isFinite(Number(v)) && Number(v)>=0 && Number(v)<10; return low ? '#FF05080B' : '#FFA6BBCB';"
+              }
+            },
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var v=$prop('Fuel'); var low=v!=null && v!=='' && isFinite(Number(v)) && Number(v)>=0 && Number(v)<10; return low ? 'LOW FUEL (L)' : 'FUEL (L)';"
+              }
+            }
+          }
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -633,6 +656,20 @@
                 "Expression": "[Fuel]"
               },
               "FormatString": "0.0"
+            },
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var v=$prop('Fuel'); var low=v!=null && v!=='' && isFinite(Number(v)) && Number(v)>=0 && Number(v)<10; return low ? '#FFFF655D' : '#FF111921';"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var v=$prop('Fuel'); var low=v!=null && v!=='' && isFinite(Number(v)) && Number(v)>=0 && Number(v)<10; return low ? '#FF05080B' : '#FF58D9FF';"
+              }
             }
           }
         },
@@ -1167,7 +1204,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.15.0",
+    "DashboardVersion": "1.16.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
