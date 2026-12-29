@@ -2,7 +2,7 @@
   "Title": "Apex DT8",
   "Author": "Apex DT8",
   "Description": "1280 x 400 | Race and standby",
-  "DashboardVersion": "1.21.0",
+  "DashboardVersion": "1.22.0",
   "SimHubVersion": "9.13.15",
   "ScreenCount": 2,
   "InGameScreensIndexs": [
@@ -17,5 +17,42 @@
   "Width": 1280,
   "Height": 400,
   "MetadataVersion": 2,
-  "EnableOnDashboardMessaging": true
+  "EnableOnDashboardMessaging": true,
+  "SettingsBuilder": {
+    "IsEditMode": false,
+    "Prefix": null,
+    "Settings": [
+      {
+        "Options": [
+          {
+            "Key": "original",
+            "Label": "Original Apex"
+          },
+          {
+            "Key": "carbon",
+            "Label": "Carbon & Papaya"
+          },
+          {
+            "Key": "arctic",
+            "Label": "Arctic Blue"
+          },
+          {
+            "Key": "british",
+            "Label": "British Racing Green"
+          },
+          {
+            "Key": "white",
+            "Label": "Endurance White"
+          }
+        ],
+        "PropertyName": "ApexTheme",
+        "DefaultValue": "original",
+        "TypeName": "ComboboxEntry",
+        "Label": "Color theme",
+        "Id": "797ac212-0264-5be1-b471-ac812ec3ad6b",
+        "CurrentValue": null,
+        "Name": null
+      }
+    ]
+  }
 }

@@ -15,6 +15,26 @@
       "BackgroundColor": "#FF05080B",
       "Items": [
         {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "Name": "Theme background",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF05080B",
+          "Width": 1280,
+          "Height": 400,
+          "Top": 0,
+          "Left": 0,
+          "Visible": true,
+          "MinimumRefreshIntervalMS": 200,
+          "Bindings": {
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.ApexBase]"
+              }
+            }
+          }
+        },
+        {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
           "Font": "Exo 2",
@@ -32,7 +52,21 @@
           "Width": 1280,
           "Name": "Dashboard title",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.ApexGear]"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.ApexBase]"
+              }
+            }
+          }
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -60,6 +94,18 @@
                 "Expression": "[DataCorePlugin.CustomExpression.CurrentDateTime]"
               },
               "FormatString": "HH:mm"
+            },
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.ApexBase]"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.ApexValue]"
+              }
             }
           },
           "UseMonospacedText": true,
@@ -85,7 +131,21 @@
           "Width": 1280,
           "Name": "Telemetry status",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.ApexPanel]"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.ApexLabel]"
+              }
+            }
+          }
         }
       ],
       "ScreenEnabledExpression": {
@@ -104,6 +164,26 @@
       "AllowOverlays": true,
       "BackgroundColor": "#FF05080B",
       "Items": [
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "Name": "Theme background",
+          "IsRectangleItem": true,
+          "BackgroundColor": "#FF05080B",
+          "Width": 1280,
+          "Height": 400,
+          "Top": 0,
+          "Left": 0,
+          "Visible": true,
+          "MinimumRefreshIntervalMS": 200,
+          "Bindings": {
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.ApexBase]"
+              }
+            }
+          }
+        },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
           "Name": "01  Race header",
@@ -150,7 +230,21 @@
                   "Width": 98,
                   "Name": "Position caption",
                   "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 0
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexHeader]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexHeaderLabel]"
+                      }
+                    }
+                  }
                 },
                 {
                   "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -178,6 +272,18 @@
                         "Expression": "[DataCorePlugin.GameData.Position]"
                       },
                       "FormatString": "00"
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexHeader]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexHeaderValue]"
+                      }
                     }
                   },
                   "UseMonospacedText": true,
@@ -219,7 +325,21 @@
                   "Width": 70,
                   "Name": "Lap caption",
                   "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 0
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexHeader]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexHeaderLabel]"
+                      }
+                    }
+                  }
                 },
                 {
                   "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -258,6 +378,18 @@
                         "Interpreter": 1,
                         "Expression": "var text=String($prop('variable.ApexLap')||'\u2014');\n\nreturn text.length>=0 && text.length<=6;"
                       }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexHeader]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexHeaderValue]"
+                      }
                     }
                   }
                 },
@@ -293,6 +425,18 @@
                       "Formula": {
                         "Interpreter": 1,
                         "Expression": "var text=String($prop('variable.ApexLap')||'\u2014');\n\nreturn text.length>=7 && text.length<=8;"
+                      }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexHeader]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexHeaderValue]"
                       }
                     }
                   },
@@ -333,6 +477,18 @@
                       "Formula": {
                         "Interpreter": 1,
                         "Expression": "var text=String($prop('variable.ApexLap')||'\u2014');\n\nreturn text.length>=9 && text.length<=10;"
+                      }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexHeader]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexHeaderValue]"
                       }
                     }
                   },
@@ -396,6 +552,12 @@
                       "Formula": {
                         "Interpreter": 1,
                         "Expression": "return ($prop('variable.ApexFlag')||'-')==='-';"
+                      }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexPanel]"
                       }
                     }
                   },
@@ -488,7 +650,21 @@
                   "Width": 158,
                   "Name": "Time left caption",
                   "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 0
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexHeader]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexHeaderLabel]"
+                      }
+                    }
+                  }
                 },
                 {
                   "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -516,6 +692,18 @@
                         "Expression": "[SessionTimeLeft]"
                       },
                       "FormatString": "hh\\:mm\\:ss"
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexHeader]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexHeaderValue]"
+                      }
                     }
                   },
                   "UseMonospacedText": true,
@@ -573,7 +761,21 @@
                   "Width": 112,
                   "Name": "Prediction caption",
                   "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 0
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexPanel]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexLabel]"
+                      }
+                    }
+                  }
                 },
                 {
                   "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -606,7 +808,13 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "function millis(key) {\n    var time = $prop(key);\n    if (time == null || time === '') return 0;\n    var seconds = timespantoseconds(time);\n    return isFinite(seconds) && seconds > 0 ? Math.round(seconds * 1000) : 0;\n}\nvar predicted = millis('PersistantTrackerPlugin.EstimatedLapTime_SessionBestBased');\nvar best = millis('BestLapTime');\nif (!predicted || !best || predicted === best) return '#FFF7FBFF';\nreturn predicted < best ? '#FF49FBA6' : '#FFFFDF36';\n"
+                        "Expression": "function millis(key) {\n    var time = $prop(key);\n    if (time == null || time === '') return 0;\n    var seconds = timespantoseconds(time);\n    return isFinite(seconds) && seconds > 0 ? Math.round(seconds * 1000) : 0;\n}\nvar predicted = millis('PersistantTrackerPlugin.EstimatedLapTime_SessionBestBased');\nvar best = millis('BestLapTime');\nif (!predicted || !best || predicted === best) return ($prop('variable.ApexValue')||'#FFF7FBFF');\nreturn predicted < best ? '#FF49FBA6' : '#FFFFDF36';\n"
+                      }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexPanel]"
                       }
                     }
                   },
@@ -649,7 +857,21 @@
                   "Width": 112,
                   "Name": "Last lap caption",
                   "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 0
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexPanel]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexLabel]"
+                      }
+                    }
+                  }
                 },
                 {
                   "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -682,7 +904,13 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "function millis(key) {\n    var time = $prop(key);\n    if (time == null || time === '') return 0;\n    var seconds = timespantoseconds(time);\n    return isFinite(seconds) && seconds > 0 ? Math.round(seconds * 1000) : 0;\n}\nvar last = millis('LastLapTime');\nvar best = millis('BestLapTime');\nif (!last || !best) return '#FFF7FBFF';\nreturn last <= best ? '#FF49FBA6' : '#FFFFDF36';\n"
+                        "Expression": "function millis(key) {\n    var time = $prop(key);\n    if (time == null || time === '') return 0;\n    var seconds = timespantoseconds(time);\n    return isFinite(seconds) && seconds > 0 ? Math.round(seconds * 1000) : 0;\n}\nvar last = millis('LastLapTime');\nvar best = millis('BestLapTime');\nif (!last || !best) return ($prop('variable.ApexValue')||'#FFF7FBFF');\nreturn last <= best ? '#FF49FBA6' : '#FFFFDF36';\n"
+                      }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexPanel]"
                       }
                     }
                   },
@@ -725,7 +953,21 @@
                   "Width": 112,
                   "Name": "Best lap caption",
                   "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 0
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexPanel]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexLabel]"
+                      }
+                    }
+                  }
                 },
                 {
                   "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -753,6 +995,18 @@
                         "Expression": "[BestLapTime]"
                       },
                       "FormatString": "m\\:ss\\.fff"
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexPanel]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexValue]"
+                      }
                     }
                   },
                   "UseMonospacedText": true,
@@ -810,6 +1064,18 @@
                     "Interpreter": 1,
                     "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]!=='1';"
                   }
+                },
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexBase]"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexGear]"
+                  }
                 }
               },
               "UseMonospacedText": true,
@@ -854,6 +1120,12 @@
                     "Interpreter": 1,
                     "Expression": "var n=$prop('DataCorePlugin.GameRawData.Telemetry.PlayerCarMyIncidentCount');\nif(n==null || n==='' || !isFinite(Number(n)) || Number(n)<0) return '';\nreturn String(Number(n))+'x';"
                   }
+                },
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexBase]"
+                  }
                 }
               }
             },
@@ -883,6 +1155,18 @@
                     "Expression": "[SpeedKmh]"
                   },
                   "FormatString": "0"
+                },
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexBase]"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexValue]"
+                  }
                 }
               },
               "UseMonospacedText": true,
@@ -1064,14 +1348,14 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFFF655D' : '#FF111921';"
+                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFFF655D' : ($prop('variable.ApexPanel')||'#FF111921');"
                       }
                     },
                     "TextColor": {
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FF05080B' : '#FFA6BBCB';"
+                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FF05080B' : ($prop('variable.ApexLabel')||'#FFA6BBCB');"
                       }
                     },
                     "Text": {
@@ -1114,14 +1398,14 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFFF655D' : '#FF111921';"
+                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFFF655D' : ($prop('variable.ApexPanel')||'#FF111921');"
                       }
                     },
                     "TextColor": {
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FF05080B' : '#FF58D9FF';"
+                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FF05080B' : ($prop('variable.ApexFuelLevel')||'#FF58D9FF');"
                       }
                     }
                   },
@@ -1164,7 +1448,21 @@
                   "Width": 240,
                   "Name": "To add caption",
                   "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 0
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexPanel]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexLabel]"
+                      }
+                    }
+                  }
                 },
                 {
                   "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -1203,6 +1501,12 @@
                         "Interpreter": 1,
                         "Expression": "var a=String($prop('variable.ApexFuel')||'').split('|');return a[1]||\"#FFA6BBCB\";"
                       }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexPanel]"
+                      }
                     }
                   }
                 }
@@ -1240,7 +1544,21 @@
                   "Width": 240,
                   "Name": "Consumption caption",
                   "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 0
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexPanel]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexLabel]"
+                      }
+                    }
+                  }
                 },
                 {
                   "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -1271,6 +1589,18 @@
                       "Formula": {
                         "Interpreter": 1,
                         "Expression": "var a=String($prop('variable.ApexFuel')||'').split('|');return a[2]||\"\\u2014\";"
+                      }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexPanel]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexValue]"
                       }
                     }
                   }
@@ -1309,7 +1639,21 @@
                   "Width": 240,
                   "Name": "Range caption",
                   "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 0
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexPanel]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexLabel]"
+                      }
+                    }
+                  }
                 },
                 {
                   "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -1340,6 +1684,18 @@
                       "Formula": {
                         "Interpreter": 1,
                         "Expression": "var a=String($prop('variable.ApexFuel')||'').split('|');return a[3]||\"\\u2014\";"
+                      }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexPanel]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexValue]"
                       }
                     }
                   }
@@ -1394,7 +1750,15 @@
                   "Width": 98,
                   "Name": "TC caption",
                   "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 0
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexStrip]"
+                      }
+                    }
+                  }
                 },
                 {
                   "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -1425,6 +1789,12 @@
                       "Formula": {
                         "Interpreter": 1,
                         "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[4]||\"\\u2014\";"
+                      }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexStrip]"
                       }
                     }
                   }
@@ -1478,6 +1848,12 @@
                         "Interpreter": 1,
                         "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[11]||\"#FFA6BBCB\";"
                       }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexStrip]"
+                      }
                     }
                   }
                 },
@@ -1518,6 +1894,12 @@
                         "Interpreter": 1,
                         "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[11]||\"#FFA6BBCB\";"
                       }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexStrip]"
+                      }
                     }
                   }
                 }
@@ -1555,7 +1937,15 @@
                   "Width": 98,
                   "Name": "ABS caption",
                   "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 0
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexStrip]"
+                      }
+                    }
+                  }
                 },
                 {
                   "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -1586,6 +1976,12 @@
                       "Formula": {
                         "Interpreter": 1,
                         "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[7]||\"\\u2014\";"
+                      }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexStrip]"
                       }
                     }
                   }
@@ -1624,7 +2020,15 @@
                   "Width": 98,
                   "Name": "Brake bias caption",
                   "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 0
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexStrip]"
+                      }
+                    }
+                  }
                 },
                 {
                   "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -1655,6 +2059,12 @@
                       "Formula": {
                         "Interpreter": 1,
                         "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[1]||\"\\u2014\";"
+                      }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexStrip]"
                       }
                     }
                   }
@@ -1708,6 +2118,12 @@
                         "Interpreter": 1,
                         "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[14]||\"#FFA6BBCB\";"
                       }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexStrip]"
+                      }
                     }
                   }
                 },
@@ -1747,6 +2163,12 @@
                       "Formula": {
                         "Interpreter": 1,
                         "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[14]||\"#FFA6BBCB\";"
+                      }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexStrip]"
                       }
                     }
                   }
@@ -1806,6 +2228,106 @@
           "Interpreter": 1,
           "Expression": "function numberAt(key) {\n    var value = $prop(key);\n    return value == null || value === '' ? NaN : Number(value);\n}\nfunction raw(key) { return numberAt('DataCorePlugin.GameRawData.Telemetry.' + key); }\nvar tank = numberAt('Fuel'), lap = numberAt('CurrentLap'), progress = raw('LapDistPct');\nvar session = String($prop('SessionTypeName')).toLowerCase();\nfunction rollingAverage() {\n    var key = [session, $prop('CarModel'), $prop('TrackName'), raw('SessionNum'),\n        $prop('DataCorePlugin.GameRawData.SessionData.WeekendInfo.SubSessionID')].join('|');\n    var time = raw('SessionTime'), s = root.apexFuel;\n    if (!s || s.key !== key || time < s.time - 0.5 || lap < s.lap) {\n        s = root.apexFuel = {key:key, history:[], start:null, skip:true};\n    }\n    if (!(tank >= 0 && isFinite(tank) && progress >= 0 && progress <= 1 && lap >= 0)) {\n        s.start = null; s.skip = true; s.p = null;\n        return NaN;\n    }\n    var pit = raw('OnPitRoad') === 1 || numberAt('IsInPitLane') === 1;\n    var invalid = numberAt('LapInvalidated') === 1;\n    var changed = tank > s.level + 0.01;\n    var crossed = s.p != null && s.p > 0.85 && progress < 0.15;\n    var gap = lap > s.lap + 1 || time - s.time > 5 ||\n        (s.p != null && !crossed && Math.abs(progress-s.p)>0.3);\n    if (gap) {s.start=null; s.skip=true;}\n    if (crossed && !gap) {\n        // Interpolate the fuel level at the line between the two samples.\n        var distance = 1-s.p+progress;\n        var line = distance>0 ? s.level+(tank-s.level)*(1-s.p)/distance : tank;\n        var used = s.start-line;\n        if (s.start!=null && !s.skip && !pit && !changed && used>0 && lap>=1) {\n            s.history.push(used);\n            if (s.history.length>5) s.history.shift();\n            var sum=0;\n            for(var j=0;j<s.history.length;j++) sum+=s.history[j];\n            s.rate=sum/s.history.length;\n        }\n        s.start=line;\n        s.skip=pit || changed || lap<1;\n    } else if (s.p == null && progress===0 && lap>=1 && !pit) {\n        s.start=tank; s.skip=false;\n    }\n    if (invalid || pit || changed || lap<1) s.skip=true;\n    s.level=tank; s.p=progress; s.time=time; s.lap=lap;\n    return s.rate || NaN;\n}\nvar rate=rollingAverage();\nfunction fuelToAdd() {\n    if (session!=='race' || !(rate>0 && lap>=1)) return NaN;\n    var total=raw('SessionLapsTotal'), seconds=raw('SessionTimeRemain'), pace=raw('LapBestLapTime');\n    var left=Infinity;\n    if (total>0 && total<10000) left=total-lap+1-progress;\n    if (seconds>=0 && seconds<604800 && pace>0) {\n        left=Math.min(left,Math.max(1,Math.ceil(seconds/pace+progress))-progress);\n    }\n    if (!isFinite(left)) return NaN;\n    return Math.max(0,Math.round((left*rate-tank)*100+1e-7)/100);\n}\nvar add=fuelToAdd();\nreturn [isFinite(add)?'+'+add.toFixed(2):'\u2014',!isFinite(add)?'#FFA6BBCB':(add>0?'#FFFF655D':'#FF49FBA6'),rate>0?rate.toFixed(2):'\u2014',rate>0?(tank/rate).toFixed(1):'\u2014',(tank>=0 && tank<10)?1:0].join('|');"
         }
+      },
+      {
+        "VariableName": "ApexBase",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FF090A0B';case 'arctic': return '#FF020915';case 'british': return '#FF03110F';case 'white': return '#FF090D13';default:return '#FF05080B';}"
+        }
+      },
+      {
+        "VariableName": "ApexPanel",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FF191A1C';case 'arctic': return '#FF0A1C34';case 'british': return '#FF0A2521';case 'white': return '#FF1A2129';default:return '#FF111921';}"
+        }
+      },
+      {
+        "VariableName": "ApexHeader",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FF261E19';case 'arctic': return '#FF103159';case 'british': return '#FF10372F';case 'white': return '#FFE3E9F0';default:return '#FF111921';}"
+        }
+      },
+      {
+        "VariableName": "ApexStrip",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FF151618';case 'arctic': return '#FF09172B';case 'british': return '#FF081B1B';case 'white': return '#FF11171F';default:return '#FF1B2B38';}"
+        }
+      },
+      {
+        "VariableName": "ApexLabel",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FFFFA34F';case 'arctic': return '#FF9EC9EC';case 'british': return '#FFE4C780';case 'white': return '#FFBCC9D7';default:return '#FFA6BBCB';}"
+        }
+      },
+      {
+        "VariableName": "ApexHeaderValue",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FFFFF7ED';case 'arctic': return '#FFF1FAFF';case 'british': return '#FFFFF8E3';case 'white': return '#FF101923';default:return '#FFF7FBFF';}"
+        }
+      },
+      {
+        "VariableName": "ApexValue",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FFFFF7ED';case 'arctic': return '#FFEAF7FF';case 'british': return '#FFFFF8E3';case 'white': return '#FFF7FAFF';default:return '#FFF7FBFF';}"
+        }
+      },
+      {
+        "VariableName": "ApexGear",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FFFF881F';case 'arctic': return '#FF54E2FF';case 'british': return '#FFF4CA64';case 'white': return '#FFFFFFFF';default:return '#FFCDFF38';}"
+        }
+      },
+      {
+        "VariableName": "ApexFuelLevel",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FF87E0FF';case 'arctic': return '#FF54E2FF';case 'british': return '#FF82ECDB';case 'white': return '#FFA8D8FF';default:return '#FF58D9FF';}"
+        }
+      },
+      {
+        "VariableName": "ApexHeaderLabel",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FFFFA34F';case 'arctic': return '#FF9EC9EC';case 'british': return '#FFE4C780';case 'white': return '#FF384956';default:return '#FFA6BBCB';}"
+        }
       }
     ]
   },
@@ -1813,7 +2335,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.21.0",
+    "DashboardVersion": "1.22.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
@@ -1828,10 +2350,80 @@
     "Width": 1280,
     "Height": 400,
     "MetadataVersion": 2,
-    "EnableOnDashboardMessaging": true
+    "EnableOnDashboardMessaging": true,
+    "SettingsBuilder": {
+      "Settings": [
+        {
+          "$type": "SimHub.Plugins.SettingsBuilderModule.ComboboxEntry, SimHub.Plugins",
+          "Options": [
+            {
+              "Key": "original",
+              "Label": "Original Apex"
+            },
+            {
+              "Key": "carbon",
+              "Label": "Carbon & Papaya"
+            },
+            {
+              "Key": "arctic",
+              "Label": "Arctic Blue"
+            },
+            {
+              "Key": "british",
+              "Label": "British Racing Green"
+            },
+            {
+              "Key": "white",
+              "Label": "Endurance White"
+            }
+          ],
+          "PropertyName": "ApexTheme",
+          "DefaultValue": "original",
+          "TypeName": "ComboboxEntry",
+          "Label": "Color theme",
+          "Id": "797ac212-0264-5be1-b471-ac812ec3ad6b"
+        }
+      ],
+      "IsEditMode": false
+    }
   },
   "GridSize": 4,
   "ShowOnScreenControls": false,
   "IsOverlay": false,
-  "EnableOnDashboardMessaging": true
+  "EnableOnDashboardMessaging": true,
+  "SettingsBuilder": {
+    "Settings": [
+      {
+        "$type": "SimHub.Plugins.SettingsBuilderModule.ComboboxEntry, SimHub.Plugins",
+        "Options": [
+          {
+            "Key": "original",
+            "Label": "Original Apex"
+          },
+          {
+            "Key": "carbon",
+            "Label": "Carbon & Papaya"
+          },
+          {
+            "Key": "arctic",
+            "Label": "Arctic Blue"
+          },
+          {
+            "Key": "british",
+            "Label": "British Racing Green"
+          },
+          {
+            "Key": "white",
+            "Label": "Endurance White"
+          }
+        ],
+        "PropertyName": "ApexTheme",
+        "DefaultValue": "original",
+        "TypeName": "ComboboxEntry",
+        "Label": "Color theme",
+        "Id": "797ac212-0264-5be1-b471-ac812ec3ad6b"
+      }
+    ],
+    "IsEditMode": false
+  }
 }
