@@ -1,0 +1,120 @@
+﻿using System;
+using System.IO;
+using System.Reflection;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO.Compression;
+using System.Drawing;
+using System.Windows.Forms;
+using Microsoft.Win32;
+using System.Runtime.InteropServices;
+
+internal static class Setup {
+    static Stream Resource(string name){
+        var s=Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
+        if(s==null)throw new IOException("Missing resource "+name);
+        return s;
+    }
+    static byte[] Bytes(Stream s){
+        using(s)using(var m=new MemoryStream()){s.CopyTo(m);return m.ToArray();}
+    }
+    static void AddDash(Dictionary<string,byte[]> files,string name,string id){
+        using(var zip=new ZipArchive(Resource(id),ZipArchiveMode.Read)){
+            foreach(var item in zip.Entries){
+                if(item.FullName!=name+"/"+item.Name || !item.Name.StartsWith(name+".djson",StringComparison.Ordinal)
+                   || item.Name.IndexOfAny(Path.GetInvalidFileNameChars())>=0)throw new InvalidDataException(item.FullName);
+                files.Add(Path.Combine("DashTemplates",name,item.Name),Bytes(item.Open()));
+            }
+        }
+    }
+    internal static string Install(string dir,bool dt,bool way,bool plugin){
+        dir=Path.GetFullPath(dir);
+        if(!File.Exists(Path.Combine(dir,"SimHubWPF.exe"))||!File.Exists(Path.Combine(dir,"SimHub.Plugins.dll")))
+            throw new IOException("Select the SimHub folder containing SimHubWPF.exe.");
+        if(!dt&&!way&&!plugin)throw new IOException("Choose a dashboard or Apex Fuel.");
+        var files=new Dictionary<string,byte[]>();
+        if(dt)AddDash(files,"Apex DT8","DT8");
+        if(way)AddDash(files,"Apex Waykron 7","Waykron");
+        if(plugin)files.Add("ApexFuel.Plugin.dll",Bytes(Resource("Fuel")));
+        foreach(var license in new[]{"LICENSE","FLAG-LICENSE.txt","OFL.txt"})
+            files.Add(Path.Combine("ApexLicenses",license),Bytes(Resource(license)));
+        var backup=Path.Combine(dir,"ApexBackups",DateTime.Now.ToString("yyyyMMdd-HHmmss-fff")+"-"+Guid.NewGuid().ToString("N").Substring(0,6));
+        var changes=new Stack<string>();
+        foreach(string key in files.Keys){
+            string path=Path.Combine(dir,key);
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            if(File.Exists(path)){
+                string dest=Path.Combine(backup,key);
+                Directory.CreateDirectory(Path.GetDirectoryName(dest));
+                File.Copy(path,dest);
+            }
+        }
+        try{
+            foreach(var kv in files){
+                string path=Path.Combine(dir,kv.Key),temp=path+"."+Guid.NewGuid().ToString("N")+".tmp";
+                try{
+                    File.WriteAllBytes(temp,kv.Value);
+                    if(File.Exists(path)) File.Replace(temp,path,null);
+                    else File.Move(temp,path);
+                    changes.Push(kv.Key);
+                }finally{if(File.Exists(temp))File.Delete(temp);}
+            }
+        }catch(Exception e){
+            var errors=new List<string>();
+            foreach(var key in changes){
+                string path=Path.Combine(dir,key),old=Path.Combine(backup,key);
+                try{if(File.Exists(old))File.Copy(old,path,true);else File.Delete(path);}
+                catch(Exception err){errors.Add(err.Message);}
+            }
+            throw new IOException(e.Message+"\n"+(errors.Count==0?"Changes rolled back.":"Check backup "+backup+"\n"+string.Join("\n",errors)));
+        }
+        return Directory.Exists(backup)?backup:"";
+    }
+    [DllImport("gdi32.dll",CharSet=CharSet.Unicode)]
+    static extern int AddFontResource(string path);
+    static void FontInstall(){
+        var dir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Microsoft","Windows","Fonts");
+        Directory.CreateDirectory(dir);
+        var file=Path.Combine(dir,"Apex-Exo2-Bold.ttf");
+        if(!File.Exists(file))File.WriteAllBytes(file,Bytes(Resource("Font")));
+        using(var k=Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows NT\CurrentVersion\Fonts")){
+            k.SetValue("Exo 2 Bold (TrueType)",file);
+        }
+        AddFontResource(file);
+    }
+    [STAThread] static void Main(){
+        Application.EnableVisualStyles();
+        var f=new Form{Text="Apex  |  SimHub setup",ClientSize=new Size(560,426),StartPosition=FormStartPosition.CenterScreen,
+            Font=new Font("Segoe UI",10),AutoScaleMode=AutoScaleMode.Dpi,FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,
+            BackColor=Color.FromArgb(17,25,33),ForeColor=Color.White};
+        var header=new Label{Text="APEX   /   DASHBOARDS",Left=24,Top=18,Width=510,Height=42,Font=new Font("Segoe UI",18,FontStyle.Bold),ForeColor=Color.FromArgb(205,255,56)};
+        var instructions=new Label{Text="Close SimHub, then choose your SimHub installation folder.",Left=26,Top=66,Width=512,Height=26};
+        var location=new TextBox{Left=26,Top=98,Width=398,Text=Environment.GetEnvironmentVariable("SIMHUB_INSTALL_PATH")??Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),"SimHub")};
+        var browse=new Button{Left=432,Top=96,Width=100,Height=30,Text="Browse…",FlatStyle=FlatStyle.Flat};
+        browse.Click+=delegate{using(var b=new FolderBrowserDialog()){b.SelectedPath=location.Text;if(b.ShowDialog(f)==DialogResult.OK)location.Text=b.SelectedPath;}};
+        var boxes=new List<CheckBox>();
+        foreach(var text in new[]{"Apex DT8     1280 × 400","Apex Waykron 7     1024 × 600","Apex Fuel     Shared five-lap history","Exo 2 Bold     Install for this Windows user"}){
+            var box=new CheckBox{Left=28,Width=505,Top=148+boxes.Count*32,Text=text,Checked=true};
+            boxes.Add(box);f.Controls.Add(box);
+        }
+        using(var fonts=new System.Drawing.Text.InstalledFontCollection()){
+            foreach(var family in fonts.Families)if(family.Name=="Exo 2"&&family.IsStyleAvailable(FontStyle.Bold)){
+                boxes[3].Checked=false;boxes[3].Text="Exo 2 Bold     Already installed";boxes[3].Enabled=false;break;
+            }
+        }
+        var info=new Label{Left=26,Top=292,Width=510,Height=62,Text="Existing Apex files are backed up before replacement.\nFuel history and device assignments are kept."};
+        var run=new Button{Left=354,Top=358,Width=178,Height=42,Text="Install selected",BackColor=header.ForeColor,ForeColor=f.BackColor,FlatStyle=FlatStyle.Flat};
+        run.Click+=delegate{
+            try{
+                if(Process.GetProcessesByName("SimHubWPF").Length>0)throw new IOException("Exit SimHub from its tray icon and try again.");
+                string backup=Install(location.Text.Trim().Trim('"'),boxes[0].Checked,boxes[1].Checked,boxes[2].Checked);
+                string msg="Installation complete. Start SimHub."+(boxes[2].Checked?" Enable Apex Fuel when prompted.":"")+"\nOpen the dashboard settings in Dash Studio to personalize the driver.";
+                if(backup!="")msg+="\n\nBackup folder\n"+backup;
+                if(boxes[3].Checked)try{FontInstall();}catch(Exception err){msg+="\n\nInstall Exo 2 Bold separately. "+err.Message;}
+                MessageBox.Show(f,msg,"Apex setup");f.Close();
+            }catch(Exception e){MessageBox.Show(f,e.Message,"Apex setup",MessageBoxButtons.OK,MessageBoxIcon.Warning);}
+        };
+        f.Controls.AddRange(new Control[]{header,instructions,location,browse,info,run});
+        Application.Run(f);
+    }
+}

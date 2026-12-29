@@ -1,0 +1,25 @@
+$ErrorActionPreference='Stop'
+Push-Location $PSScriptRoot
+try {
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  foreach($name in 'Apex DT8','Apex Waykron 7'){
+    $zip=[IO.Compression.ZipFile]::OpenRead((Resolve-Path "..\packages\$name.simhubdash"))
+    try {
+      $reader=[IO.StreamReader]::new($zip.GetEntry("$name/$name.djson").Open())
+      try {$settings=($reader.ReadToEnd()|ConvertFrom-Json).SettingsBuilder.Settings}finally{$reader.Dispose()}
+      $defaults=@{DriverName='DRIVER NAME';DriverNumber='00';DriverFlag='checkered'}
+      foreach($key in $defaults.Keys){
+        if(($settings|Where-Object PropertyName -eq $key).DefaultValue -cne $defaults[$key]){throw "Expected public defaults in $name"}
+      }
+    } finally {$zip.Dispose()}
+  }
+  $sim='C:\Program Files (x86)\SimHub'
+  $csc="$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+  $temp=New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
+  $dll=Join-Path $temp.FullName "ApexFuel.Plugin.dll"
+  & $csc /nologo /optimize+ /target:library "/out:$dll" "/r:$sim\SimHub.Plugins.dll" "/r:$sim\GameReaderCommon.dll" "/r:$sim\Newtonsoft.Json.dll" "/r:$sim\SimHub.Logging.dll" ..\Apex-Fuel\ApexFuel.cs
+  if($LASTEXITCODE){throw 'Fuel build failed'}
+  & $csc /nologo /optimize+ /target:winexe /out:..\packages\Apex-Setup.exe /r:System.IO.Compression.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll "/resource:..\packages\Apex DT8.simhubdash,DT8" "/resource:..\packages\Apex Waykron 7.simhubdash,Waykron" "/resource:$dll,Fuel" /resource:Exo2-Bold.ttf,Font /resource:OFL.txt,OFL.txt /resource:..\FLAG-LICENSE.txt,FLAG-LICENSE.txt /resource:..\LICENSE,LICENSE Setup.cs
+  if($LASTEXITCODE){throw 'Installer build failed'}
+} finally {Pop-Location}
+

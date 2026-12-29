@@ -1,0 +1,29 @@
+$ErrorActionPreference='Stop'
+Push-Location $PSScriptRoot
+try {
+  $exe=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path ..\packages\Apex-Setup.exe)))
+  $install=$exe.GetType("Setup").GetMethod("Install",[Reflection.BindingFlags]"Static,NonPublic")
+  $p=(New-Item -ItemType Directory -Path (Join-Path $env:TEMP ("ApexTest-"+[guid]::NewGuid()))).FullName
+  $failed=$false
+  try {$install.Invoke($null,@($p,$true,$true,$true))}catch{$failed=$true}
+  if(!$failed){throw "Invalid directory accepted"}
+  foreach($file in "SimHubWPF.exe","SimHub.Plugins.dll","ApexFuel.Plugin.dll"){Set-Content (Join-Path $p $file) 'old'}
+  $backup=$install.Invoke($null,@($p,$true,$false,$false))
+  if((Test-Path "$p\DashTemplates\Apex Waykron 7") -or (Get-Content "$p\ApexFuel.Plugin.dll") -ne "old"){throw "Selection failed"}
+  $dt="$p\DashTemplates\Apex DT8\Apex DT8.djson"
+  Set-Content $dt "custom"
+  New-Item -ItemType Directory -Path "$p\DashTemplates\Apex Waykron 7\Apex Waykron 7.djson" -Force |Out-Null
+  $failed=$false
+  try{$install.Invoke($null,@($p,$true,$true,$true))}catch{$failed=$true; $_.Exception.GetBaseException().Message}
+  if(!$failed -or (Get-Content $dt) -ne "custom"){throw "Rollback failed"}
+  Rename-Item -LiteralPath "$p\DashTemplates\Apex Waykron 7\Apex Waykron 7.djson" -NewName "test-conflict"
+  $backup=$install.Invoke($null,@($p,$true,$true,$true))
+  if((Get-Content "$backup\DashTemplates\Apex DT8\Apex DT8.djson") -ne "custom" -or (Get-Content "$backup\ApexFuel.Plugin.dll") -ne 'old'){throw 'Backup failed'}
+  foreach($name in 'Apex DT8','Apex Waykron 7'){
+    foreach($f in Get-ChildItem "..\$name" -File){
+      if((Get-FileHash $f.FullName).Hash -ne (Get-FileHash "$p\DashTemplates\$name\$($f.Name)").Hash){throw "Payload mismatch"}
+    }
+  }
+  [Reflection.AssemblyName]::GetAssemblyName("$p\ApexFuel.Plugin.dll").Name
+  "Installer verified in $p"
+} finally {Pop-Location}
