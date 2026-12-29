@@ -387,9 +387,9 @@
             }
           },
           "UseMonospacedText": true,
-          "CharWidth": 33,
+          "CharWidth": 30,
           "SpecialChars": ":.",
-          "SpecialCharsWidth": 14
+          "SpecialCharsWidth": 10
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -1156,9 +1156,9 @@
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
           "UseMonospacedText": true,
-          "CharWidth": 36,
+          "CharWidth": 28,
           "SpecialChars": ":.",
-          "SpecialCharsWidth": 12,
+          "SpecialCharsWidth": 10,
           "Bindings": {
             "Text": {
               "Mode": 2,
@@ -1517,7 +1517,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.17.0",
+    "DashboardVersion": "1.18.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
