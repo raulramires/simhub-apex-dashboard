@@ -1259,126 +1259,6 @@
               "CharWidth": 59,
               "SpecialChars": ":.",
               "SpecialCharsWidth": 24
-            },
-            {
-              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
-              "Name": "Setting change popup",
-              "Group": true,
-              "Repetitions": 0,
-              "Visible": true,
-              "Left": 336,
-              "Top": 100,
-              "Width": 352,
-              "Height": 266,
-              "BackgroundColor": "#00FFFFFF",
-              "RenderingSkip": 0,
-              "MinimumRefreshIntervalMS": 0,
-              "Childrens": [
-                {
-                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-                  "IsTextItem": true,
-                  "Font": "Exo 2",
-                  "FontWeight": "Bold",
-                  "FontSize": 63,
-                  "Text": "BB",
-                  "TextColor": "#FF05080B",
-                  "HorizontalAlignment": 1,
-                  "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF05080B",
-                  "Height": 133,
-                  "Left": 336,
-                  "Top": 100,
-                  "Visible": true,
-                  "Width": 352,
-                  "Name": "Changed setting",
-                  "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 0,
-                  "Bindings": {
-                    "Visible": {
-                      "Mode": 2,
-                      "Formula": {
-                        "Interpreter": 1,
-                        "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]==='1';"
-                      }
-                    },
-                    "Text": {
-                      "Mode": 2,
-                      "Formula": {
-                        "Interpreter": 1,
-                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[16]||\"\";"
-                      }
-                    },
-                    "FontSize": {
-                      "Mode": 2,
-                      "Formula": {
-                        "Interpreter": 1,
-                        "Expression": "return Number(String($prop('variable.ApexControls')||'').split('|')[19])||63;"
-                      }
-                    },
-                    "BackgroundColor": {
-                      "Mode": 2,
-                      "Formula": {
-                        "Interpreter": 1,
-                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[18]||\"#FF05080B\";"
-                      }
-                    }
-                  }
-                },
-                {
-                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-                  "IsTextItem": true,
-                  "Font": "Exo 2",
-                  "FontWeight": "Bold",
-                  "FontSize": 63,
-                  "Text": "53.2%",
-                  "TextColor": "#FF05080B",
-                  "HorizontalAlignment": 1,
-                  "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF05080B",
-                  "Height": 133,
-                  "Left": 336,
-                  "Top": 233,
-                  "Visible": true,
-                  "Width": 352,
-                  "Name": "New setting value",
-                  "RenderingSkip": 0,
-                  "MinimumRefreshIntervalMS": 0,
-                  "Bindings": {
-                    "Visible": {
-                      "Mode": 2,
-                      "Formula": {
-                        "Interpreter": 1,
-                        "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]==='1';"
-                      }
-                    },
-                    "Text": {
-                      "Mode": 2,
-                      "Formula": {
-                        "Interpreter": 1,
-                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[17]||\"\";"
-                      }
-                    },
-                    "FontSize": {
-                      "Mode": 2,
-                      "Formula": {
-                        "Interpreter": 1,
-                        "Expression": "return Number(String($prop('variable.ApexControls')||'').split('|')[19])||63;"
-                      }
-                    },
-                    "BackgroundColor": {
-                      "Mode": 2,
-                      "Formula": {
-                        "Interpreter": 1,
-                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[18]||\"#FF05080B\";"
-                      }
-                    }
-                  },
-                  "UseMonospacedText": true,
-                  "CharWidth": 43,
-                  "SpecialChars": ":.",
-                  "SpecialCharsWidth": 15
-                }
-              ]
             }
           ]
         },
@@ -2289,6 +2169,166 @@
               ]
             }
           ]
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Name": "06  Setting change popup",
+          "Group": true,
+          "Repetitions": 0,
+          "Visible": true,
+          "Left": 0,
+          "Top": 100,
+          "Width": 688,
+          "Height": 264,
+          "BackgroundColor": "#00FFFFFF",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "FontSize": 88,
+              "Text": "BB",
+              "TextColor": "#FF05080B",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#FF05080B",
+              "Height": 264,
+              "Left": 0,
+              "Top": 100,
+              "Visible": false,
+              "Width": 226,
+              "Name": "Changed setting",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Bindings": {
+                "Visible": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]==='1';"
+                  }
+                },
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[16]||\"\";"
+                  }
+                },
+                "FontSize": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var s=String($prop('variable.ApexControls')||'').split('|')[16]||'';return Math.min(88,Math.floor(246/Math.max(1,s.length)));"
+                  }
+                },
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[18]||\"#FF05080B\";"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "FontSize": 126,
+              "Text": "53.2%",
+              "TextColor": "#FF05080B",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#FF05080B",
+              "Height": 264,
+              "Left": 226,
+              "Top": 100,
+              "Visible": false,
+              "Width": 462,
+              "Name": "New setting value",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Bindings": {
+                "Visible": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var a=String($prop('variable.ApexControls')||'').split('|'); var s=a[17]||'';return a[15]==='1' && s.length<=5;"
+                  }
+                },
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[17]||\"\";"
+                  }
+                },
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[18]||\"#FF05080B\";"
+                  }
+                }
+              },
+              "UseMonospacedText": true,
+              "CharWidth": 92,
+              "SpecialChars": ":.",
+              "SpecialCharsWidth": 35
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "FontSize": 94,
+              "Text": "53.2%",
+              "TextColor": "#FF05080B",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#FF05080B",
+              "Height": 264,
+              "Left": 226,
+              "Top": 100,
+              "Visible": false,
+              "Width": 462,
+              "Name": "Extended setting value",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Bindings": {
+                "Visible": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var a=String($prop('variable.ApexControls')||'').split('|'); var s=a[17]||'';return a[15]==='1' && s.length>5;"
+                  }
+                },
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[17]||\"\";"
+                  }
+                },
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[18]||\"#FF05080B\";"
+                  }
+                }
+              },
+              "UseMonospacedText": true,
+              "CharWidth": 63,
+              "SpecialChars": ":.",
+              "SpecialCharsWidth": 25
+            }
+          ]
         }
       ],
       "ScreenEnabledExpression": {
@@ -2459,7 +2499,7 @@
     "Title": "Apex Waykron 7",
     "Author": "Apex Waykron 7",
     "Description": "Waykron 7 | 1024 x 600 | Race and standby",
-    "DashboardVersion": "1.7.0",
+    "DashboardVersion": "1.8.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
