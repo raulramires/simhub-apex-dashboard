@@ -1174,7 +1174,16 @@
               "SpecialChars": ":.",
               "SpecialCharsWidth": 17
             }
-          ]
+          ],
+          "Bindings": {
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[0]!=='active';"
+              }
+            }
+          }
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
@@ -2443,7 +2452,380 @@
               "SpecialChars": ":.",
               "SpecialCharsWidth": 33
             }
-          ]
+          ],
+          "Bindings": {
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[0]!=='active';"
+              }
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Name": "07  Pit lane",
+          "Left": 448,
+          "Top": 70,
+          "Width": 384,
+          "Height": 264,
+          "BackgroundColor": "#00FFFFFF",
+          "Visible": false,
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Group": true,
+          "Repetitions": 0,
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "Name": "Limiter status and border",
+              "Left": 448,
+              "Top": 70,
+              "Width": 384,
+              "Height": 264,
+              "BackgroundColor": "#FF49FBA6",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "IsRectangleItem": true,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[2]||\"#FF49FBA6\";"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "Name": "Speed panel",
+              "Left": 453,
+              "Top": 134,
+              "Width": 374,
+              "Height": 135,
+              "BackgroundColor": "#FF05080B",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "IsRectangleItem": true
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "Name": "Box panel",
+              "Left": 453,
+              "Top": 269,
+              "Width": 374,
+              "Height": 60,
+              "BackgroundColor": "#FF182530",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "IsRectangleItem": true
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "Name": "Speed separator",
+              "Left": 666,
+              "Top": 149,
+              "Width": 3,
+              "Height": 107,
+              "BackgroundColor": "#FF303C46",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "IsRectangleItem": true
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "Name": "Limiter status",
+              "Left": 448,
+              "Top": 70,
+              "Width": 384,
+              "Height": 64,
+              "BackgroundColor": "#00000000",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "FontSize": 38,
+              "Text": "PIT LIMITER ON",
+              "TextColor": "#FF05080B",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Bindings": {
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[1]||\"\";"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[3]||\"#FF05080B\";"
+                  }
+                },
+                "Left": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[10]==='1'?490:448;"
+                  }
+                },
+                "Width": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[10]==='1'?342:384;"
+                  }
+                },
+                "FontSize": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[10]==='1'?40:37;"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "Name": "Warning symbol",
+              "Left": 457,
+              "Top": 70,
+              "Width": 55,
+              "Height": 64,
+              "BackgroundColor": "#00000000",
+              "Visible": false,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "IsTextItem": true,
+              "Font": "Segoe UI Symbol",
+              "FontWeight": "Normal",
+              "FontSize": 40,
+              "Text": "\u26a0",
+              "TextColor": "#FF05080B",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Bindings": {
+                "Visible": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[10]==='1';"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[3]||\"#FF05080B\";"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "Name": "Speed caption",
+              "Left": 453,
+              "Top": 134,
+              "Width": 213,
+              "Height": 50,
+              "BackgroundColor": "#00000000",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "FontSize": 24,
+              "Text": "SPEED",
+              "TextColor": "#FFA6BBCB",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "Name": "Limit caption",
+              "Left": 669,
+              "Top": 134,
+              "Width": 158,
+              "Height": 50,
+              "BackgroundColor": "#00000000",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "FontSize": 24,
+              "Text": "LIMIT",
+              "TextColor": "#FFA6BBCB",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "Name": "Pit speed kmh",
+              "Left": 453,
+              "Top": 179,
+              "Width": 213,
+              "Height": 85,
+              "BackgroundColor": "#00000000",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "FontSize": 92,
+              "Text": "54",
+              "TextColor": "#FF49FBA6",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Bindings": {
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[4]||\"\\u2014\";"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[5]||\"#FF49FBA6\";"
+                  }
+                }
+              },
+              "UseMonospacedText": true,
+              "CharWidth": 61,
+              "SpecialChars": ":.",
+              "SpecialCharsWidth": 20
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "Name": "Pit limit kmh",
+              "Left": 669,
+              "Top": 179,
+              "Width": 158,
+              "Height": 85,
+              "BackgroundColor": "#00000000",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "FontSize": 67,
+              "Text": "60",
+              "TextColor": "#FFF7FBFF",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Bindings": {
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[6]||\"\\u2014\";"
+                  }
+                }
+              },
+              "UseMonospacedText": true,
+              "CharWidth": 45,
+              "SpecialChars": ":.",
+              "SpecialCharsWidth": 18
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "Name": "Box caption",
+              "Left": 453,
+              "Top": 269,
+              "Width": 157,
+              "Height": 60,
+              "BackgroundColor": "#00000000",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "FontSize": 26,
+              "Text": "PIT BOX",
+              "TextColor": "#FFA6BBCB",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Bindings": {
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[7]||\"PIT BOX\";"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "Name": "Pit box distance and stop",
+              "Left": 610,
+              "Top": 269,
+              "Width": 217,
+              "Height": 60,
+              "BackgroundColor": "#00000000",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "FontSize": 45,
+              "Text": "126 m",
+              "TextColor": "#FFF7FBFF",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Bindings": {
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[8]||\"\\u2014\";"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[9]||\"#FFF7FBFF\";"
+                  }
+                },
+                "FontSize": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[8]==='STOP'?47:((p[8]||'').length>6?36:45);"
+                  }
+                }
+              }
+            }
+          ],
+          "Bindings": {
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var p=String($prop('variable.ApexPit')||'inactive').split('|');return p[0]==='active';"
+              }
+            }
+          }
         }
       ],
       "ScreenEnabledExpression": {
@@ -2596,6 +2978,16 @@
           "Interpreter": 1,
           "Expression": "switch(String($prop('Settings.ApexTheme.Key')||'')){case 'carbon': return '#FFFFA34F';case 'arctic': return '#FF9EC9EC';case 'british': return '#FFE4C780';case 'white': return '#FF384956';default:return '#FFA6BBCB';}"
         }
+      },
+      {
+        "VariableName": "ApexPit",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "// One snapshot for the complete pit screen. Units: km/h and metres.\nfunction num(v) {\n    return v==null || String(v).trim()==='' || !isFinite(Number(v)) ? NaN : Number(v);\n}\nfunction on(v) { return v===true || v===1 || v==='1' || String(v).toLowerCase()==='true'; }\nfunction raw(key) { return $prop('DataCorePlugin.GameRawData.Telemetry.'+key); }\nfunction info(key) { return $prop('DataCorePlugin.GameRawData.SessionData.'+key); }\nfunction measurement(v) {\n    var s=String(v).trim().replace(',','.');\n    return /^[0-9]/.test(s)?parseFloat(s):NaN;\n}\nvar lane=on(raw('OnPitRoad')) || on($prop('IsInPitLane'));\nvar limiter=on($prop('PitLimiterOn')) || (num(raw('EngineWarnings')) & 16)!==0;\nif (!lane && !limiter) return 'inactive';\nvar green='#FF49FBA6', red='#FFFF5353', amber='#FFFFBC40', white='#FFF7FBFF';\nvar speed=num($prop('SpeedKmh'));\nif(!isFinite(speed)) speed=num(raw('Speed'))*3.6;\nspeed=Math.abs(speed);\nvar limitText=info('WeekendInfo.TrackPitSpeedLimit');\nvar limit=measurement(limitText);\nif(/mph/i.test(String(limitText))) limit*=1.609344;\nif(!(limit>0)) limit=num($prop('IRacingExtraProperties.iRacing_PitSpeedLimitKph'));\nif(!(limit>0 && limit<500)) limit=NaN;\nvar over=speed>limit+0.001;\nvar off=lane&&!limiter;\nvar alert=off||over;\nvar title=off?'LIMITER OFF':over?'OVER LIMIT':'PIT LIMITER ON';\nvar accent=alert?red:!isFinite(limit)||!isFinite(speed)||speed>=limit-0.5?amber:green;\n// Keep a visible warning even in the darker half of the blink.\nvar rim=alert && Math.floor(Date.now()/400)%2===1?'#FFD32936':accent;\nvar ink=rim==='#FFD32936'?white:'#FF05080B';\nvar target=num(info('DriverInfo.DriverPitTrkPct')), pos=num(raw('LapDistPct'));\nvar lenText=info('WeekendInfo.TrackLength'), length=measurement(lenText);\nif(/mi/i.test(String(lenText))) length*=1609.344;\nelse if(/km/i.test(String(lenText)) || length<100) length*=1000;\nif(!(length>0)) length=num($prop('TrackLength'));\nvar distance=NaN;\nif(target>=0 && target<=1 && pos>=0 && pos<=1 && length>0) {\n    var delta=target-pos;\n    if(delta < -0.5) delta+=1;\n    if(delta > 0.5) delta-=1;\n    distance=Math.round(delta*length*1000)/1000;\n}\nvar box='\u2014', boxColor=white, caption='PIT BOX';\nif(lane && (on(raw('PlayerCarInPitStall')) || Math.abs(distance)<=1)) {\n    box='STOP'; boxColor=green;\n} else if(isFinite(distance) && distance>=0) {\n    box=Math.round(distance)+' m';\n    boxColor=distance>100?white:distance>=50?'#FFFFDF36':distance>=10?'#FFFF963E':red;\n} else if(lane && distance < -1) {\n    caption='PAST BOX'; box=Math.round(-distance)+' m';\n}\nreturn ['active',title,rim,ink,isFinite(speed)?String(Math.round(speed)):'\u2014',accent,\n        isFinite(limit)?String(Math.round(limit)):'\u2014',caption,box,boxColor,alert?'1':'0'].join('|');\n\n"
+        }
       }
     ]
   },
@@ -2603,7 +2995,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.25.0",
+    "DashboardVersion": "1.26.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
