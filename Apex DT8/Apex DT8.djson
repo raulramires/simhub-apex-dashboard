@@ -712,7 +712,7 @@
           "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 36,
-          "Text": "TO FINISH",
+          "Text": "TO ADD",
           "TextColor": "#FFA6BBCB",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
@@ -722,7 +722,7 @@
           "Top": 137,
           "Visible": true,
           "Width": 240,
-          "Name": "Finish label",
+          "Name": "Add label",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0
         },
@@ -732,7 +732,7 @@
           "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 36,
-          "Text": "44.8",
+          "Text": "+12.12",
           "TextColor": "#FFFF655D",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
@@ -742,7 +742,7 @@
           "Top": 137,
           "Visible": true,
           "Width": 204,
-          "Name": "Finish litres",
+          "Name": "Add litres",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
           "UseMonospacedText": true,
@@ -754,14 +754,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "function estimate() {\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null ? NaN : Number(v);\n    }\n    var rate = Number($prop('DataCorePlugin.Computed.Fuel_LitersPerLap'));\n    var progress = raw('LapDistPct');\n    var lap = Number($prop('CurrentLap'));\n    var total = raw('SessionLapsTotal');\n    var time = raw('SessionTimeRemain');\n    var pace = raw('LapBestLapTime');\n    if (String($prop('SessionTypeName')).toLowerCase() !== 'race' ||\n        !(rate > 0 && progress >= 0 && progress <= 1 && lap >= 1)) return NaN;\n    var laps = Infinity;\n    if (total > 0 && total < 10000) laps = total - lap + 1 - progress;\n    if (time >= 0 && time < 604800 && pace > 0) {\n        var timed = Math.max(1, Math.ceil(time / pace + progress)) - progress;\n        laps = Math.min(laps, timed);\n    }\n    if (!(laps > 0 && isFinite(laps))) return NaN;\n    return Math.ceil(rate * laps * 10 - 1e-8) / 10;\n}\nvar required = estimate();\n\nreturn isFinite(required) ? required.toFixed(1) : '\u2014';"
+                "Expression": "// SimHub keeps root local to each binding. Sample every update in all four fields.\nfunction numberAt(key) {\n    var value = $prop(key);\n    return value == null || value === '' ? NaN : Number(value);\n}\nfunction raw(key) { return numberAt('DataCorePlugin.GameRawData.Telemetry.' + key); }\nvar tank = numberAt('Fuel'), lap = numberAt('CurrentLap'), progress = raw('LapDistPct');\nvar session = String($prop('SessionTypeName')).toLowerCase();\nfunction rollingAverage() {\n    var key = [session, $prop('CarModel'), $prop('TrackName'), raw('SessionNum'),\n        $prop('DataCorePlugin.GameRawData.SessionData.WeekendInfo.SubSessionID')].join('|');\n    var time = raw('SessionTime'), s = root.apexFuel;\n    if (!s || s.key !== key || time < s.time - 0.5 || lap < s.lap) {\n        s = root.apexFuel = {key:key, history:[], start:null, skip:true};\n    }\n    if (!(tank >= 0 && isFinite(tank) && progress >= 0 && progress <= 1 && lap >= 0)) {\n        s.start = null; s.skip = true; s.p = null;\n        return NaN;\n    }\n    var pit = raw('OnPitRoad') === 1 || numberAt('IsInPitLane') === 1;\n    var invalid = numberAt('LapInvalidated') === 1;\n    var changed = tank > s.level + 0.01;\n    var crossed = s.p != null && s.p > 0.85 && progress < 0.15;\n    var gap = lap > s.lap + 1 || time - s.time > 5 ||\n        (s.p != null && !crossed && Math.abs(progress-s.p)>0.3);\n    if (gap) {s.start=null; s.skip=true;}\n    if (crossed && !gap) {\n        // Interpolate the fuel level at the line between the two samples.\n        var distance = 1-s.p+progress;\n        var line = distance>0 ? s.level+(tank-s.level)*(1-s.p)/distance : tank;\n        var used = s.start-line;\n        if (s.start!=null && !s.skip && !pit && !changed && used>0 && lap>=1) {\n            s.history.push(used);\n            if (s.history.length>5) s.history.shift();\n        }\n        s.start=line;\n        s.skip=pit || changed || lap<1;\n    } else if (s.p == null && progress===0 && lap>=1 && !pit) {\n        s.start=tank; s.skip=false;\n    }\n    if (invalid || pit || changed || lap<1) s.skip=true;\n    s.level=tank; s.p=progress; s.time=time; s.lap=lap;\n    if (!s.history.length) return NaN;\n    var sum=0;\n    for (var i=0;i<s.history.length;i++) sum+=s.history[i];\n    return sum/s.history.length;\n}\nvar rate=rollingAverage();\nfunction fuelToAdd() {\n    if (session!=='race' || !(rate>0 && lap>=1)) return NaN;\n    var total=raw('SessionLapsTotal'), seconds=raw('SessionTimeRemain'), pace=raw('LapBestLapTime');\n    var left=Infinity;\n    if (total>0 && total<10000) left=total-lap+1-progress;\n    if (seconds>=0 && seconds<604800 && pace>0) {\n        left=Math.min(left,Math.max(1,Math.ceil(seconds/pace+progress))-progress);\n    }\n    if (!isFinite(left)) return NaN;\n    return Math.max(0,Math.round((left*rate-tank)*100+1e-7)/100);\n}\nvar add=fuelToAdd(); return isFinite(add) ? '+'+add.toFixed(2) : '\u2014';"
               }
             },
             "TextColor": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "function estimate() {\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null ? NaN : Number(v);\n    }\n    var rate = Number($prop('DataCorePlugin.Computed.Fuel_LitersPerLap'));\n    var progress = raw('LapDistPct');\n    var lap = Number($prop('CurrentLap'));\n    var total = raw('SessionLapsTotal');\n    var time = raw('SessionTimeRemain');\n    var pace = raw('LapBestLapTime');\n    if (String($prop('SessionTypeName')).toLowerCase() !== 'race' ||\n        !(rate > 0 && progress >= 0 && progress <= 1 && lap >= 1)) return NaN;\n    var laps = Infinity;\n    if (total > 0 && total < 10000) laps = total - lap + 1 - progress;\n    if (time >= 0 && time < 604800 && pace > 0) {\n        var timed = Math.max(1, Math.ceil(time / pace + progress)) - progress;\n        laps = Math.min(laps, timed);\n    }\n    if (!(laps > 0 && isFinite(laps))) return NaN;\n    return Math.ceil(rate * laps * 10 - 1e-8) / 10;\n}\nvar required = estimate();\n\nvar tank=$prop('Fuel'); return !isFinite(required) || tank==null ? '#FFA6BBCB' : (required>Number(tank) ? '#FFFF655D' : '#FF49FBA6');"
+                "Expression": "// SimHub keeps root local to each binding. Sample every update in all four fields.\nfunction numberAt(key) {\n    var value = $prop(key);\n    return value == null || value === '' ? NaN : Number(value);\n}\nfunction raw(key) { return numberAt('DataCorePlugin.GameRawData.Telemetry.' + key); }\nvar tank = numberAt('Fuel'), lap = numberAt('CurrentLap'), progress = raw('LapDistPct');\nvar session = String($prop('SessionTypeName')).toLowerCase();\nfunction rollingAverage() {\n    var key = [session, $prop('CarModel'), $prop('TrackName'), raw('SessionNum'),\n        $prop('DataCorePlugin.GameRawData.SessionData.WeekendInfo.SubSessionID')].join('|');\n    var time = raw('SessionTime'), s = root.apexFuel;\n    if (!s || s.key !== key || time < s.time - 0.5 || lap < s.lap) {\n        s = root.apexFuel = {key:key, history:[], start:null, skip:true};\n    }\n    if (!(tank >= 0 && isFinite(tank) && progress >= 0 && progress <= 1 && lap >= 0)) {\n        s.start = null; s.skip = true; s.p = null;\n        return NaN;\n    }\n    var pit = raw('OnPitRoad') === 1 || numberAt('IsInPitLane') === 1;\n    var invalid = numberAt('LapInvalidated') === 1;\n    var changed = tank > s.level + 0.01;\n    var crossed = s.p != null && s.p > 0.85 && progress < 0.15;\n    var gap = lap > s.lap + 1 || time - s.time > 5 ||\n        (s.p != null && !crossed && Math.abs(progress-s.p)>0.3);\n    if (gap) {s.start=null; s.skip=true;}\n    if (crossed && !gap) {\n        // Interpolate the fuel level at the line between the two samples.\n        var distance = 1-s.p+progress;\n        var line = distance>0 ? s.level+(tank-s.level)*(1-s.p)/distance : tank;\n        var used = s.start-line;\n        if (s.start!=null && !s.skip && !pit && !changed && used>0 && lap>=1) {\n            s.history.push(used);\n            if (s.history.length>5) s.history.shift();\n        }\n        s.start=line;\n        s.skip=pit || changed || lap<1;\n    } else if (s.p == null && progress===0 && lap>=1 && !pit) {\n        s.start=tank; s.skip=false;\n    }\n    if (invalid || pit || changed || lap<1) s.skip=true;\n    s.level=tank; s.p=progress; s.time=time; s.lap=lap;\n    if (!s.history.length) return NaN;\n    var sum=0;\n    for (var i=0;i<s.history.length;i++) sum+=s.history[i];\n    return sum/s.history.length;\n}\nvar rate=rollingAverage();\nfunction fuelToAdd() {\n    if (session!=='race' || !(rate>0 && lap>=1)) return NaN;\n    var total=raw('SessionLapsTotal'), seconds=raw('SessionTimeRemain'), pace=raw('LapBestLapTime');\n    var left=Infinity;\n    if (total>0 && total<10000) left=total-lap+1-progress;\n    if (seconds>=0 && seconds<604800 && pace>0) {\n        left=Math.min(left,Math.max(1,Math.ceil(seconds/pace+progress))-progress);\n    }\n    if (!isFinite(left)) return NaN;\n    return Math.max(0,Math.round((left*rate-tank)*100+1e-7)/100);\n}\nvar add=fuelToAdd(); return !isFinite(add) ? '#FFA6BBCB' : (add>0 ? '#FFFF655D' : '#FF49FBA6');"
               }
             }
           }
@@ -772,7 +772,7 @@
           "Font": "Exo 2",
           "FontWeight": "Bold",
           "FontSize": 36,
-          "Text": "L / LAP",
+          "Text": "5L AVG",
           "TextColor": "#FFA6BBCB",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
@@ -782,7 +782,7 @@
           "Top": 204,
           "Visible": true,
           "Width": 240,
-          "Name": "L / LAP label",
+          "Name": "5L AVG label",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0
         },
@@ -805,19 +805,19 @@
           "Name": "LitersPerLap",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
+          "UseMonospacedText": true,
+          "CharWidth": 24,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 10,
           "Bindings": {
             "Text": {
               "Mode": 2,
               "Formula": {
-                "Expression": "if(isnull([DataCorePlugin.Computed.Fuel_LitersPerLap],0)>0,format([DataCorePlugin.Computed.Fuel_LitersPerLap],'0.00'),'\u2014')"
-              },
-              "FormatString": ""
+                "Interpreter": 1,
+                "Expression": "// SimHub keeps root local to each binding. Sample every update in all four fields.\nfunction numberAt(key) {\n    var value = $prop(key);\n    return value == null || value === '' ? NaN : Number(value);\n}\nfunction raw(key) { return numberAt('DataCorePlugin.GameRawData.Telemetry.' + key); }\nvar tank = numberAt('Fuel'), lap = numberAt('CurrentLap'), progress = raw('LapDistPct');\nvar session = String($prop('SessionTypeName')).toLowerCase();\nfunction rollingAverage() {\n    var key = [session, $prop('CarModel'), $prop('TrackName'), raw('SessionNum'),\n        $prop('DataCorePlugin.GameRawData.SessionData.WeekendInfo.SubSessionID')].join('|');\n    var time = raw('SessionTime'), s = root.apexFuel;\n    if (!s || s.key !== key || time < s.time - 0.5 || lap < s.lap) {\n        s = root.apexFuel = {key:key, history:[], start:null, skip:true};\n    }\n    if (!(tank >= 0 && isFinite(tank) && progress >= 0 && progress <= 1 && lap >= 0)) {\n        s.start = null; s.skip = true; s.p = null;\n        return NaN;\n    }\n    var pit = raw('OnPitRoad') === 1 || numberAt('IsInPitLane') === 1;\n    var invalid = numberAt('LapInvalidated') === 1;\n    var changed = tank > s.level + 0.01;\n    var crossed = s.p != null && s.p > 0.85 && progress < 0.15;\n    var gap = lap > s.lap + 1 || time - s.time > 5 ||\n        (s.p != null && !crossed && Math.abs(progress-s.p)>0.3);\n    if (gap) {s.start=null; s.skip=true;}\n    if (crossed && !gap) {\n        // Interpolate the fuel level at the line between the two samples.\n        var distance = 1-s.p+progress;\n        var line = distance>0 ? s.level+(tank-s.level)*(1-s.p)/distance : tank;\n        var used = s.start-line;\n        if (s.start!=null && !s.skip && !pit && !changed && used>0 && lap>=1) {\n            s.history.push(used);\n            if (s.history.length>5) s.history.shift();\n        }\n        s.start=line;\n        s.skip=pit || changed || lap<1;\n    } else if (s.p == null && progress===0 && lap>=1 && !pit) {\n        s.start=tank; s.skip=false;\n    }\n    if (invalid || pit || changed || lap<1) s.skip=true;\n    s.level=tank; s.p=progress; s.time=time; s.lap=lap;\n    if (!s.history.length) return NaN;\n    var sum=0;\n    for (var i=0;i<s.history.length;i++) sum+=s.history[i];\n    return sum/s.history.length;\n}\nvar rate=rollingAverage();\nfunction fuelToAdd() {\n    if (session!=='race' || !(rate>0 && lap>=1)) return NaN;\n    var total=raw('SessionLapsTotal'), seconds=raw('SessionTimeRemain'), pace=raw('LapBestLapTime');\n    var left=Infinity;\n    if (total>0 && total<10000) left=total-lap+1-progress;\n    if (seconds>=0 && seconds<604800 && pace>0) {\n        left=Math.min(left,Math.max(1,Math.ceil(seconds/pace+progress))-progress);\n    }\n    if (!isFinite(left)) return NaN;\n    return Math.max(0,Math.round((left*rate-tank)*100+1e-7)/100);\n}\nreturn rate>0 ? rate.toFixed(2) : '\u2014';"
+              }
             }
-          },
-          "UseMonospacedText": true,
-          "CharWidth": 24,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 10
+          }
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -858,19 +858,19 @@
           "Name": "RemainingLaps",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
+          "UseMonospacedText": true,
+          "CharWidth": 24,
+          "SpecialChars": ":.",
+          "SpecialCharsWidth": 10,
           "Bindings": {
             "Text": {
               "Mode": 2,
               "Formula": {
-                "Expression": "if(isnull([DataCorePlugin.Computed.Fuel_RemainingLaps],0)>0,format([DataCorePlugin.Computed.Fuel_RemainingLaps],'0.0'),'\u2014')"
-              },
-              "FormatString": ""
+                "Interpreter": 1,
+                "Expression": "// SimHub keeps root local to each binding. Sample every update in all four fields.\nfunction numberAt(key) {\n    var value = $prop(key);\n    return value == null || value === '' ? NaN : Number(value);\n}\nfunction raw(key) { return numberAt('DataCorePlugin.GameRawData.Telemetry.' + key); }\nvar tank = numberAt('Fuel'), lap = numberAt('CurrentLap'), progress = raw('LapDistPct');\nvar session = String($prop('SessionTypeName')).toLowerCase();\nfunction rollingAverage() {\n    var key = [session, $prop('CarModel'), $prop('TrackName'), raw('SessionNum'),\n        $prop('DataCorePlugin.GameRawData.SessionData.WeekendInfo.SubSessionID')].join('|');\n    var time = raw('SessionTime'), s = root.apexFuel;\n    if (!s || s.key !== key || time < s.time - 0.5 || lap < s.lap) {\n        s = root.apexFuel = {key:key, history:[], start:null, skip:true};\n    }\n    if (!(tank >= 0 && isFinite(tank) && progress >= 0 && progress <= 1 && lap >= 0)) {\n        s.start = null; s.skip = true; s.p = null;\n        return NaN;\n    }\n    var pit = raw('OnPitRoad') === 1 || numberAt('IsInPitLane') === 1;\n    var invalid = numberAt('LapInvalidated') === 1;\n    var changed = tank > s.level + 0.01;\n    var crossed = s.p != null && s.p > 0.85 && progress < 0.15;\n    var gap = lap > s.lap + 1 || time - s.time > 5 ||\n        (s.p != null && !crossed && Math.abs(progress-s.p)>0.3);\n    if (gap) {s.start=null; s.skip=true;}\n    if (crossed && !gap) {\n        // Interpolate the fuel level at the line between the two samples.\n        var distance = 1-s.p+progress;\n        var line = distance>0 ? s.level+(tank-s.level)*(1-s.p)/distance : tank;\n        var used = s.start-line;\n        if (s.start!=null && !s.skip && !pit && !changed && used>0 && lap>=1) {\n            s.history.push(used);\n            if (s.history.length>5) s.history.shift();\n        }\n        s.start=line;\n        s.skip=pit || changed || lap<1;\n    } else if (s.p == null && progress===0 && lap>=1 && !pit) {\n        s.start=tank; s.skip=false;\n    }\n    if (invalid || pit || changed || lap<1) s.skip=true;\n    s.level=tank; s.p=progress; s.time=time; s.lap=lap;\n    if (!s.history.length) return NaN;\n    var sum=0;\n    for (var i=0;i<s.history.length;i++) sum+=s.history[i];\n    return sum/s.history.length;\n}\nvar rate=rollingAverage();\nfunction fuelToAdd() {\n    if (session!=='race' || !(rate>0 && lap>=1)) return NaN;\n    var total=raw('SessionLapsTotal'), seconds=raw('SessionTimeRemain'), pace=raw('LapBestLapTime');\n    var left=Infinity;\n    if (total>0 && total<10000) left=total-lap+1-progress;\n    if (seconds>=0 && seconds<604800 && pace>0) {\n        left=Math.min(left,Math.max(1,Math.ceil(seconds/pace+progress))-progress);\n    }\n    if (!isFinite(left)) return NaN;\n    return Math.max(0,Math.round((left*rate-tank)*100+1e-7)/100);\n}\nreturn rate>0 ? (tank/rate).toFixed(1) : '\u2014';"
+              }
             }
-          },
-          "UseMonospacedText": true,
-          "CharWidth": 24,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 10
+          }
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -1517,7 +1517,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.18.0",
+    "DashboardVersion": "1.19.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
