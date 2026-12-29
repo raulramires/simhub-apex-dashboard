@@ -1,0 +1,703 @@
+{
+  "Version": 2,
+  "Id": "07c3d997-7456-509a-ac31-9724a095d6f8",
+  "BaseWidth": 1280,
+  "BaseHeight": 400,
+  "BackgroundColor": "#FF05080B",
+  "Screens": [
+    {
+      "Name": "Standby",
+      "ScreenId": "f1c73421-6fc7-5d0d-af74-dfd53306a77d",
+      "InGameScreen": false,
+      "IdleScreen": true,
+      "PitScreen": false,
+      "AllowOverlays": true,
+      "BackgroundColor": "#FF05080B",
+      "Items": [
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 32,
+          "Text": "A P E X     /     D T 8",
+          "TextColor": "#FF05080B",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FFCDFF38",
+          "Height": 72,
+          "Left": 0,
+          "Top": 0,
+          "Visible": true,
+          "Width": 1280,
+          "Name": "Brand",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 156,
+          "Text": "14:32",
+          "TextColor": "#FFF7FBFF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF05080B",
+          "Height": 234,
+          "Left": 0,
+          "Top": 76,
+          "Visible": true,
+          "Width": 1280,
+          "Name": "Clock",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[DataCorePlugin.CustomExpression.CurrentDateTime]"
+              },
+              "FormatString": "HH:mm"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 30,
+          "Text": "WAITING FOR TELEMETRY",
+          "TextColor": "#FFA6BBCB",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 86,
+          "Left": 0,
+          "Top": 314,
+          "Visible": true,
+          "Width": 1280,
+          "Name": "Standby",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0
+        }
+      ],
+      "ScreenEnabledExpression": {
+        "Expression": ""
+      },
+      "OverlayTriggerExpression": {
+        "Expression": ""
+      }
+    },
+    {
+      "Name": "Race",
+      "ScreenId": "21995d27-51ba-54d5-aacb-137028628bff",
+      "InGameScreen": true,
+      "IdleScreen": false,
+      "PitScreen": false,
+      "AllowOverlays": true,
+      "BackgroundColor": "#FF05080B",
+      "Items": [
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 26,
+          "Text": "POS",
+          "TextColor": "#FFA6BBCB",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 66,
+          "Left": 0,
+          "Top": 0,
+          "Visible": true,
+          "Width": 98,
+          "Name": "Position label",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 48,
+          "Text": "04",
+          "TextColor": "#FFF7FBFF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 66,
+          "Left": 98,
+          "Top": 0,
+          "Visible": true,
+          "Width": 122,
+          "Name": "Position",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[DataCorePlugin.GameData.Position]"
+              },
+              "FormatString": "00"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 26,
+          "Text": "LAP",
+          "TextColor": "#FFA6BBCB",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 66,
+          "Left": 224,
+          "Top": 0,
+          "Visible": true,
+          "Width": 98,
+          "Name": "Lap label",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 48,
+          "Text": "12",
+          "TextColor": "#FFF7FBFF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 66,
+          "Left": 322,
+          "Top": 0,
+          "Visible": true,
+          "Width": 122,
+          "Name": "Lap",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[CurrentLap]"
+              },
+              "FormatString": "00"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 34,
+          "Text": "ON TRACK",
+          "TextColor": "#FF05080B",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FFCDFF38",
+          "Height": 66,
+          "Left": 448,
+          "Top": 0,
+          "Visible": true,
+          "Width": 384,
+          "Name": "Track status",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if([Flag_Black]=1,'BLACK FLAG',if([IsInPitLane]=1,'PIT LANE',if([Flag_Checkered]=1,'FINISH',if([Flag_Blue]=1,'BLUE',if([Flag_Yellow]=1,'YELLOW','ON TRACK')))))"
+              },
+              "FormatString": ""
+            },
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if([Flag_Black]=1,'#FFFF655D',if([IsInPitLane]=1,'#FFFFAD45',if([Flag_Checkered]=1,'#FFF7FBFF',if([Flag_Blue]=1,'#FF5DBEFF',if([Flag_Yellow]=1,'#FFFFDF36','#FFCDFF38')))))"
+              },
+              "FormatString": ""
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 24,
+          "Text": "TIME LEFT",
+          "TextColor": "#FFA6BBCB",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 66,
+          "Left": 836,
+          "Top": 0,
+          "Visible": true,
+          "Width": 158,
+          "Name": "Time label",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 44,
+          "Text": "00:27:54",
+          "TextColor": "#FFF7FBFF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 66,
+          "Left": 994,
+          "Top": 0,
+          "Visible": true,
+          "Width": 286,
+          "Name": "Session",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[SessionTimeLeft]"
+              },
+              "FormatString": "hh\\:mm\\:ss"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 23,
+          "Text": "DELTA  /  SESSION BEST",
+          "TextColor": "#FFA6BBCB",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 42,
+          "Left": 0,
+          "Top": 70,
+          "Visible": true,
+          "Width": 444,
+          "Name": "Delta label",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 79,
+          "Text": "-0.326",
+          "TextColor": "#FF49FBA6",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 108,
+          "Left": 0,
+          "Top": 112,
+          "Visible": true,
+          "Width": 444,
+          "Name": "Delta",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if(isnull([PersistantTrackerPlugin.SessionBestLiveDeltaSeconds],9999)=9999,'\u2014',format([PersistantTrackerPlugin.SessionBestLiveDeltaSeconds],'+0.000;-0.000;0.000'))"
+              },
+              "FormatString": ""
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if(isnull([PersistantTrackerPlugin.SessionBestLiveDeltaSeconds],0)>0,'#FFFF655D','#FF49FBA6')"
+              },
+              "FormatString": ""
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 25,
+          "Text": "LAST",
+          "TextColor": "#FFA6BBCB",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 86,
+          "Left": 0,
+          "Top": 224,
+          "Visible": true,
+          "Width": 112,
+          "Name": "LAST label",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 56,
+          "Text": "1:43.821",
+          "TextColor": "#FFF7FBFF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 86,
+          "Left": 112,
+          "Top": 224,
+          "Visible": true,
+          "Width": 332,
+          "Name": "LAST",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[LastLapTime]"
+              },
+              "FormatString": "m\\:ss\\.fff"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 25,
+          "Text": "BEST",
+          "TextColor": "#FFA6BBCB",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 86,
+          "Left": 0,
+          "Top": 314,
+          "Visible": true,
+          "Width": 112,
+          "Name": "BEST label",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 56,
+          "Text": "1:42.705",
+          "TextColor": "#FFF7FBFF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 86,
+          "Left": 112,
+          "Top": 314,
+          "Visible": true,
+          "Width": 332,
+          "Name": "BEST",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[BestLapTime]"
+              },
+              "FormatString": "m\\:ss\\.fff"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 156,
+          "Text": "4",
+          "TextColor": "#FFCDFF38",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF05080B",
+          "Height": 216,
+          "Left": 448,
+          "Top": 70,
+          "Visible": true,
+          "Width": 384,
+          "Name": "Gear",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[Gear]"
+              },
+              "FormatString": ""
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 78,
+          "Text": "186",
+          "TextColor": "#FFF7FBFF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF05080B",
+          "Height": 114,
+          "Left": 448,
+          "Top": 286,
+          "Visible": true,
+          "Width": 248,
+          "Name": "Speed",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[SpeedKmh]"
+              },
+              "FormatString": "0"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 30,
+          "Text": "KM/H",
+          "TextColor": "#FFA6BBCB",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF05080B",
+          "Height": 114,
+          "Left": 696,
+          "Top": 286,
+          "Visible": true,
+          "Width": 136,
+          "Name": "Speed unit",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 23,
+          "Text": "FUEL  /  LITRES",
+          "TextColor": "#FFA6BBCB",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 42,
+          "Left": 836,
+          "Top": 70,
+          "Visible": true,
+          "Width": 444,
+          "Name": "Fuel label",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 79,
+          "Text": "32.6",
+          "TextColor": "#FF58D9FF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 108,
+          "Left": 836,
+          "Top": 112,
+          "Visible": true,
+          "Width": 444,
+          "Name": "Fuel",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[Fuel]"
+              },
+              "FormatString": "0.0"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 25,
+          "Text": "L / LAP",
+          "TextColor": "#FFA6BBCB",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 86,
+          "Left": 836,
+          "Top": 224,
+          "Visible": true,
+          "Width": 186,
+          "Name": "L / LAP label",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 56,
+          "Text": "2.71",
+          "TextColor": "#FFF7FBFF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 86,
+          "Left": 1022,
+          "Top": 224,
+          "Visible": true,
+          "Width": 258,
+          "Name": "LitersPerLap",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if(isnull([DataCorePlugin.Computed.Fuel_LitersPerLap],0)>0,format([DataCorePlugin.Computed.Fuel_LitersPerLap],'0.00'),'\u2014')"
+              },
+              "FormatString": ""
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 25,
+          "Text": "LAPS LEFT",
+          "TextColor": "#FFA6BBCB",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 86,
+          "Left": 836,
+          "Top": 314,
+          "Visible": true,
+          "Width": 186,
+          "Name": "LAPS LEFT label",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 56,
+          "Text": "12.0",
+          "TextColor": "#FFF7FBFF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 86,
+          "Left": 1022,
+          "Top": 314,
+          "Visible": true,
+          "Width": 258,
+          "Name": "RemainingLaps",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if(isnull([DataCorePlugin.Computed.Fuel_RemainingLaps],0)>0,format([DataCorePlugin.Computed.Fuel_RemainingLaps],'0.0'),'\u2014')"
+              },
+              "FormatString": ""
+            }
+          }
+        }
+      ],
+      "ScreenEnabledExpression": {
+        "Expression": ""
+      },
+      "OverlayTriggerExpression": {
+        "Expression": ""
+      }
+    }
+  ],
+  "Images": [],
+  "Variables": {
+    "DashboardVariables": []
+  },
+  "Metadata": {
+    "Title": "Apex DT8",
+    "Author": "Apex DT8",
+    "Description": "1280 x 400 | Race and standby",
+    "DashboardVersion": "1.0.0",
+    "SimHubVersion": "9.13.15",
+    "ScreenCount": 2,
+    "InGameScreensIndexs": [
+      1
+    ],
+    "IdleScreensIndexs": [
+      0
+    ],
+    "PitScreensIndexs": [],
+    "MainPreviewIndex": 1,
+    "IsOverlay": false,
+    "Width": 1280,
+    "Height": 400,
+    "MetadataVersion": 2,
+    "EnableOnDashboardMessaging": true
+  },
+  "GridSize": 4,
+  "ShowOnScreenControls": false,
+  "IsOverlay": false,
+  "EnableOnDashboardMessaging": true
+}
