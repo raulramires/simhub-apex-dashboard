@@ -52,7 +52,7 @@
           "Width": 1024,
           "Name": "Clock",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
+          "MinimumRefreshIntervalMS": 250,
           "Bindings": {
             "Text": {
               "Mode": 2,
@@ -183,7 +183,7 @@
           "Width": 120,
           "Name": "Position",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
+          "MinimumRefreshIntervalMS": 100,
           "Bindings": {
             "Text": {
               "Mode": 2,
@@ -249,21 +249,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\n\nreturn text;"
-              }
-            },
-            "FontSize": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "return 44;"
+                "Expression": "return String($prop('variable.ApexLap')||'\u2014');"
               }
             },
             "Visible": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\n\nreturn text.length>=0 && text.length<=6;"
+                "Expression": "var text=String($prop('variable.ApexLap')||'\u2014');\n\nreturn text.length>=0 && text.length<=6;"
               }
             }
           }
@@ -309,7 +302,7 @@
           "Width": 332,
           "Name": "Session",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
+          "MinimumRefreshIntervalMS": 100,
           "Bindings": {
             "Text": {
               "Mode": 2,
@@ -411,28 +404,21 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nif(flag) return flag[1];\nvar d=$prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds');\nif(d==null || d==='' || !isFinite(Number(d)) || Number(d)===9999) return '\u2014';\nreturn (Number(d)>0?'+':'')+Number(d).toFixed(3);"
+                "Expression": "\nvar d=$prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds');\nif(d==null || d==='' || !isFinite(Number(d)) || Number(d)===9999) return '\u2014';\nreturn (Number(d)>0?'+':'')+Number(d).toFixed(3);"
               }
             },
             "TextColor": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn flag ? '#FF'+flag[3] : ($prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds')>0?'#FFFF655D':'#FF49FBA6');"
-              }
-            },
-            "BackgroundColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn flag ? '#FF'+flag[2] : '#FF111921';"
+                "Expression": "return $prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds')>0?'#FFFF655D':'#FF49FBA6';"
               }
             },
             "Visible": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn !flag;"
+                "Expression": "return ($prop('variable.ApexFlag')||'-')==='-';"
               }
             }
           },
@@ -482,7 +468,7 @@
           "Width": 332,
           "Name": "LAST",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
+          "MinimumRefreshIntervalMS": 100,
           "Bindings": {
             "Text": {
               "Mode": 2,
@@ -545,7 +531,7 @@
           "Width": 332,
           "Name": "BEST",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
+          "MinimumRefreshIntervalMS": 100,
           "Bindings": {
             "Text": {
               "Mode": 2,
@@ -590,7 +576,7 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('CounterVisible');"
+                "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]!=='1';"
               }
             }
           },
@@ -627,7 +613,7 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('CounterVisible');"
+                "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]!=='1';"
               }
             },
             "Text": {
@@ -690,27 +676,27 @@
           "Width": 332,
           "Name": "Fuel label",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
+          "MinimumRefreshIntervalMS": 50,
           "Bindings": {
             "BackgroundColor": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var v=$prop('Fuel'); var low=v!=null && v!=='' && isFinite(Number(v)) && Number(v)>=0 && Number(v)<10; return low ? '#FFFF655D' : '#FF111921';"
+                "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFFF655D' : '#FF111921';"
               }
             },
             "TextColor": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var v=$prop('Fuel'); var low=v!=null && v!=='' && isFinite(Number(v)) && Number(v)>=0 && Number(v)<10; return low ? '#FF05080B' : '#FFA6BBCB';"
+                "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FF05080B' : '#FFA6BBCB';"
               }
             },
             "Text": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var v=$prop('Fuel'); var low=v!=null && v!=='' && isFinite(Number(v)) && Number(v)>=0 && Number(v)<10; return low ? 'LOW FUEL (L)' : 'FUEL (L)';"
+                "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? 'LOW FUEL (L)' : 'FUEL (L)';"
               }
             }
           },
@@ -736,7 +722,7 @@
           "Width": 332,
           "Name": "Fuel",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
+          "MinimumRefreshIntervalMS": 50,
           "Bindings": {
             "Text": {
               "Mode": 2,
@@ -749,14 +735,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var v=$prop('Fuel'); var low=v!=null && v!=='' && isFinite(Number(v)) && Number(v)>=0 && Number(v)<10; return low ? '#FFFF655D' : '#FF111921';"
+                "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFFF655D' : '#FF111921';"
               }
             },
             "TextColor": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var v=$prop('Fuel'); var low=v!=null && v!=='' && isFinite(Number(v)) && Number(v)>=0 && Number(v)<10; return low ? '#FF05080B' : '#FF58D9FF';"
+                "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FF05080B' : '#FF58D9FF';"
               }
             }
           },
@@ -806,7 +792,7 @@
           "Width": 332,
           "Name": "Add litres",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
+          "MinimumRefreshIntervalMS": 100,
           "UseMonospacedText": true,
           "CharWidth": 32,
           "SpecialChars": ":.",
@@ -816,14 +802,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "// SimHub keeps root local to each binding. Sample every update in all four fields.\nfunction numberAt(key) {\n    var value = $prop(key);\n    return value == null || value === '' ? NaN : Number(value);\n}\nfunction raw(key) { return numberAt('DataCorePlugin.GameRawData.Telemetry.' + key); }\nvar tank = numberAt('Fuel'), lap = numberAt('CurrentLap'), progress = raw('LapDistPct');\nvar session = String($prop('SessionTypeName')).toLowerCase();\nfunction rollingAverage() {\n    var key = [session, $prop('CarModel'), $prop('TrackName'), raw('SessionNum'),\n        $prop('DataCorePlugin.GameRawData.SessionData.WeekendInfo.SubSessionID')].join('|');\n    var time = raw('SessionTime'), s = root.apexFuel;\n    if (!s || s.key !== key || time < s.time - 0.5 || lap < s.lap) {\n        s = root.apexFuel = {key:key, history:[], start:null, skip:true};\n    }\n    if (!(tank >= 0 && isFinite(tank) && progress >= 0 && progress <= 1 && lap >= 0)) {\n        s.start = null; s.skip = true; s.p = null;\n        return NaN;\n    }\n    var pit = raw('OnPitRoad') === 1 || numberAt('IsInPitLane') === 1;\n    var invalid = numberAt('LapInvalidated') === 1;\n    var changed = tank > s.level + 0.01;\n    var crossed = s.p != null && s.p > 0.85 && progress < 0.15;\n    var gap = lap > s.lap + 1 || time - s.time > 5 ||\n        (s.p != null && !crossed && Math.abs(progress-s.p)>0.3);\n    if (gap) {s.start=null; s.skip=true;}\n    if (crossed && !gap) {\n        // Interpolate the fuel level at the line between the two samples.\n        var distance = 1-s.p+progress;\n        var line = distance>0 ? s.level+(tank-s.level)*(1-s.p)/distance : tank;\n        var used = s.start-line;\n        if (s.start!=null && !s.skip && !pit && !changed && used>0 && lap>=1) {\n            s.history.push(used);\n            if (s.history.length>5) s.history.shift();\n        }\n        s.start=line;\n        s.skip=pit || changed || lap<1;\n    } else if (s.p == null && progress===0 && lap>=1 && !pit) {\n        s.start=tank; s.skip=false;\n    }\n    if (invalid || pit || changed || lap<1) s.skip=true;\n    s.level=tank; s.p=progress; s.time=time; s.lap=lap;\n    if (!s.history.length) return NaN;\n    var sum=0;\n    for (var i=0;i<s.history.length;i++) sum+=s.history[i];\n    return sum/s.history.length;\n}\nvar rate=rollingAverage();\nfunction fuelToAdd() {\n    if (session!=='race' || !(rate>0 && lap>=1)) return NaN;\n    var total=raw('SessionLapsTotal'), seconds=raw('SessionTimeRemain'), pace=raw('LapBestLapTime');\n    var left=Infinity;\n    if (total>0 && total<10000) left=total-lap+1-progress;\n    if (seconds>=0 && seconds<604800 && pace>0) {\n        left=Math.min(left,Math.max(1,Math.ceil(seconds/pace+progress))-progress);\n    }\n    if (!isFinite(left)) return NaN;\n    return Math.max(0,Math.round((left*rate-tank)*100+1e-7)/100);\n}\nvar add=fuelToAdd(); return isFinite(add) ? '+'+add.toFixed(2) : '\u2014';"
+                "Expression": "var a=String($prop('variable.ApexFuel')||'').split('|');return a[0]||\"\\u2014\";"
               }
             },
             "TextColor": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "// SimHub keeps root local to each binding. Sample every update in all four fields.\nfunction numberAt(key) {\n    var value = $prop(key);\n    return value == null || value === '' ? NaN : Number(value);\n}\nfunction raw(key) { return numberAt('DataCorePlugin.GameRawData.Telemetry.' + key); }\nvar tank = numberAt('Fuel'), lap = numberAt('CurrentLap'), progress = raw('LapDistPct');\nvar session = String($prop('SessionTypeName')).toLowerCase();\nfunction rollingAverage() {\n    var key = [session, $prop('CarModel'), $prop('TrackName'), raw('SessionNum'),\n        $prop('DataCorePlugin.GameRawData.SessionData.WeekendInfo.SubSessionID')].join('|');\n    var time = raw('SessionTime'), s = root.apexFuel;\n    if (!s || s.key !== key || time < s.time - 0.5 || lap < s.lap) {\n        s = root.apexFuel = {key:key, history:[], start:null, skip:true};\n    }\n    if (!(tank >= 0 && isFinite(tank) && progress >= 0 && progress <= 1 && lap >= 0)) {\n        s.start = null; s.skip = true; s.p = null;\n        return NaN;\n    }\n    var pit = raw('OnPitRoad') === 1 || numberAt('IsInPitLane') === 1;\n    var invalid = numberAt('LapInvalidated') === 1;\n    var changed = tank > s.level + 0.01;\n    var crossed = s.p != null && s.p > 0.85 && progress < 0.15;\n    var gap = lap > s.lap + 1 || time - s.time > 5 ||\n        (s.p != null && !crossed && Math.abs(progress-s.p)>0.3);\n    if (gap) {s.start=null; s.skip=true;}\n    if (crossed && !gap) {\n        // Interpolate the fuel level at the line between the two samples.\n        var distance = 1-s.p+progress;\n        var line = distance>0 ? s.level+(tank-s.level)*(1-s.p)/distance : tank;\n        var used = s.start-line;\n        if (s.start!=null && !s.skip && !pit && !changed && used>0 && lap>=1) {\n            s.history.push(used);\n            if (s.history.length>5) s.history.shift();\n        }\n        s.start=line;\n        s.skip=pit || changed || lap<1;\n    } else if (s.p == null && progress===0 && lap>=1 && !pit) {\n        s.start=tank; s.skip=false;\n    }\n    if (invalid || pit || changed || lap<1) s.skip=true;\n    s.level=tank; s.p=progress; s.time=time; s.lap=lap;\n    if (!s.history.length) return NaN;\n    var sum=0;\n    for (var i=0;i<s.history.length;i++) sum+=s.history[i];\n    return sum/s.history.length;\n}\nvar rate=rollingAverage();\nfunction fuelToAdd() {\n    if (session!=='race' || !(rate>0 && lap>=1)) return NaN;\n    var total=raw('SessionLapsTotal'), seconds=raw('SessionTimeRemain'), pace=raw('LapBestLapTime');\n    var left=Infinity;\n    if (total>0 && total<10000) left=total-lap+1-progress;\n    if (seconds>=0 && seconds<604800 && pace>0) {\n        left=Math.min(left,Math.max(1,Math.ceil(seconds/pace+progress))-progress);\n    }\n    if (!isFinite(left)) return NaN;\n    return Math.max(0,Math.round((left*rate-tank)*100+1e-7)/100);\n}\nvar add=fuelToAdd(); return !isFinite(add) ? '#FFA6BBCB' : (add>0 ? '#FFFF655D' : '#FF49FBA6');"
+                "Expression": "var a=String($prop('variable.ApexFuel')||'').split('|');return a[1]||\"#FFA6BBCB\";"
               }
             }
           }
@@ -869,7 +855,7 @@
           "Width": 332,
           "Name": "LitersPerLap",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
+          "MinimumRefreshIntervalMS": 100,
           "UseMonospacedText": true,
           "CharWidth": 32,
           "SpecialChars": ":.",
@@ -879,7 +865,7 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "// SimHub keeps root local to each binding. Sample every update in all four fields.\nfunction numberAt(key) {\n    var value = $prop(key);\n    return value == null || value === '' ? NaN : Number(value);\n}\nfunction raw(key) { return numberAt('DataCorePlugin.GameRawData.Telemetry.' + key); }\nvar tank = numberAt('Fuel'), lap = numberAt('CurrentLap'), progress = raw('LapDistPct');\nvar session = String($prop('SessionTypeName')).toLowerCase();\nfunction rollingAverage() {\n    var key = [session, $prop('CarModel'), $prop('TrackName'), raw('SessionNum'),\n        $prop('DataCorePlugin.GameRawData.SessionData.WeekendInfo.SubSessionID')].join('|');\n    var time = raw('SessionTime'), s = root.apexFuel;\n    if (!s || s.key !== key || time < s.time - 0.5 || lap < s.lap) {\n        s = root.apexFuel = {key:key, history:[], start:null, skip:true};\n    }\n    if (!(tank >= 0 && isFinite(tank) && progress >= 0 && progress <= 1 && lap >= 0)) {\n        s.start = null; s.skip = true; s.p = null;\n        return NaN;\n    }\n    var pit = raw('OnPitRoad') === 1 || numberAt('IsInPitLane') === 1;\n    var invalid = numberAt('LapInvalidated') === 1;\n    var changed = tank > s.level + 0.01;\n    var crossed = s.p != null && s.p > 0.85 && progress < 0.15;\n    var gap = lap > s.lap + 1 || time - s.time > 5 ||\n        (s.p != null && !crossed && Math.abs(progress-s.p)>0.3);\n    if (gap) {s.start=null; s.skip=true;}\n    if (crossed && !gap) {\n        // Interpolate the fuel level at the line between the two samples.\n        var distance = 1-s.p+progress;\n        var line = distance>0 ? s.level+(tank-s.level)*(1-s.p)/distance : tank;\n        var used = s.start-line;\n        if (s.start!=null && !s.skip && !pit && !changed && used>0 && lap>=1) {\n            s.history.push(used);\n            if (s.history.length>5) s.history.shift();\n        }\n        s.start=line;\n        s.skip=pit || changed || lap<1;\n    } else if (s.p == null && progress===0 && lap>=1 && !pit) {\n        s.start=tank; s.skip=false;\n    }\n    if (invalid || pit || changed || lap<1) s.skip=true;\n    s.level=tank; s.p=progress; s.time=time; s.lap=lap;\n    if (!s.history.length) return NaN;\n    var sum=0;\n    for (var i=0;i<s.history.length;i++) sum+=s.history[i];\n    return sum/s.history.length;\n}\nvar rate=rollingAverage();\nfunction fuelToAdd() {\n    if (session!=='race' || !(rate>0 && lap>=1)) return NaN;\n    var total=raw('SessionLapsTotal'), seconds=raw('SessionTimeRemain'), pace=raw('LapBestLapTime');\n    var left=Infinity;\n    if (total>0 && total<10000) left=total-lap+1-progress;\n    if (seconds>=0 && seconds<604800 && pace>0) {\n        left=Math.min(left,Math.max(1,Math.ceil(seconds/pace+progress))-progress);\n    }\n    if (!isFinite(left)) return NaN;\n    return Math.max(0,Math.round((left*rate-tank)*100+1e-7)/100);\n}\nreturn rate>0 ? rate.toFixed(2) : '\u2014';"
+                "Expression": "var a=String($prop('variable.ApexFuel')||'').split('|');return a[2]||\"\\u2014\";"
               }
             }
           }
@@ -925,7 +911,7 @@
           "Width": 332,
           "Name": "RemainingLaps",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
+          "MinimumRefreshIntervalMS": 100,
           "UseMonospacedText": true,
           "CharWidth": 32,
           "SpecialChars": ":.",
@@ -935,7 +921,7 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "// SimHub keeps root local to each binding. Sample every update in all four fields.\nfunction numberAt(key) {\n    var value = $prop(key);\n    return value == null || value === '' ? NaN : Number(value);\n}\nfunction raw(key) { return numberAt('DataCorePlugin.GameRawData.Telemetry.' + key); }\nvar tank = numberAt('Fuel'), lap = numberAt('CurrentLap'), progress = raw('LapDistPct');\nvar session = String($prop('SessionTypeName')).toLowerCase();\nfunction rollingAverage() {\n    var key = [session, $prop('CarModel'), $prop('TrackName'), raw('SessionNum'),\n        $prop('DataCorePlugin.GameRawData.SessionData.WeekendInfo.SubSessionID')].join('|');\n    var time = raw('SessionTime'), s = root.apexFuel;\n    if (!s || s.key !== key || time < s.time - 0.5 || lap < s.lap) {\n        s = root.apexFuel = {key:key, history:[], start:null, skip:true};\n    }\n    if (!(tank >= 0 && isFinite(tank) && progress >= 0 && progress <= 1 && lap >= 0)) {\n        s.start = null; s.skip = true; s.p = null;\n        return NaN;\n    }\n    var pit = raw('OnPitRoad') === 1 || numberAt('IsInPitLane') === 1;\n    var invalid = numberAt('LapInvalidated') === 1;\n    var changed = tank > s.level + 0.01;\n    var crossed = s.p != null && s.p > 0.85 && progress < 0.15;\n    var gap = lap > s.lap + 1 || time - s.time > 5 ||\n        (s.p != null && !crossed && Math.abs(progress-s.p)>0.3);\n    if (gap) {s.start=null; s.skip=true;}\n    if (crossed && !gap) {\n        // Interpolate the fuel level at the line between the two samples.\n        var distance = 1-s.p+progress;\n        var line = distance>0 ? s.level+(tank-s.level)*(1-s.p)/distance : tank;\n        var used = s.start-line;\n        if (s.start!=null && !s.skip && !pit && !changed && used>0 && lap>=1) {\n            s.history.push(used);\n            if (s.history.length>5) s.history.shift();\n        }\n        s.start=line;\n        s.skip=pit || changed || lap<1;\n    } else if (s.p == null && progress===0 && lap>=1 && !pit) {\n        s.start=tank; s.skip=false;\n    }\n    if (invalid || pit || changed || lap<1) s.skip=true;\n    s.level=tank; s.p=progress; s.time=time; s.lap=lap;\n    if (!s.history.length) return NaN;\n    var sum=0;\n    for (var i=0;i<s.history.length;i++) sum+=s.history[i];\n    return sum/s.history.length;\n}\nvar rate=rollingAverage();\nfunction fuelToAdd() {\n    if (session!=='race' || !(rate>0 && lap>=1)) return NaN;\n    var total=raw('SessionLapsTotal'), seconds=raw('SessionTimeRemain'), pace=raw('LapBestLapTime');\n    var left=Infinity;\n    if (total>0 && total<10000) left=total-lap+1-progress;\n    if (seconds>=0 && seconds<604800 && pace>0) {\n        left=Math.min(left,Math.max(1,Math.ceil(seconds/pace+progress))-progress);\n    }\n    if (!isFinite(left)) return NaN;\n    return Math.max(0,Math.round((left*rate-tank)*100+1e-7)/100);\n}\nreturn rate>0 ? (tank/rate).toFixed(1) : '\u2014';"
+                "Expression": "var a=String($prop('variable.ApexFuel')||'').split('|');return a[3]||\"\\u2014\";"
               }
             }
           }
@@ -959,22 +945,6 @@
           "Name": "System 2 label",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(1,'label');"
-              }
-            },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(1,'color');"
-              }
-            }
-          },
           "TextPadding": {
             "PaddingLeft": 10
           }
@@ -1007,14 +977,7 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(1,'value');"
-              }
-            },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(1,'color');"
+                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[4]||\"\\u2014\";"
               }
             }
           }
@@ -1043,14 +1006,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(3,'label');"
+                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[9]||\"\";"
               }
             },
             "TextColor": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(3,'color');"
+                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[11]||\"#FFA6BBCB\";"
               }
             }
           },
@@ -1086,14 +1049,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(3,'value');"
+                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[10]||\"\\u2014\";"
               }
             },
             "TextColor": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(3,'color');"
+                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[11]||\"#FFA6BBCB\";"
               }
             }
           }
@@ -1117,22 +1080,6 @@
           "Name": "System 3 label",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(2,'label');"
-              }
-            },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(2,'color');"
-              }
-            }
-          },
           "TextPadding": {
             "PaddingLeft": 10
           }
@@ -1165,14 +1112,7 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(2,'value');"
-              }
-            },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(2,'color');"
+                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[7]||\"\\u2014\";"
               }
             }
           }
@@ -1196,22 +1136,6 @@
           "Name": "System 1 label",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(0,'label');"
-              }
-            },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(0,'color');"
-              }
-            }
-          },
           "TextPadding": {
             "PaddingLeft": 10
           }
@@ -1244,14 +1168,7 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(0,'value');"
-              }
-            },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(0,'color');"
+                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[1]||\"\\u2014\";"
               }
             }
           }
@@ -1280,14 +1197,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(4,'label');"
+                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[12]||\"\";"
               }
             },
             "TextColor": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(4,'color');"
+                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[14]||\"#FFA6BBCB\";"
               }
             }
           },
@@ -1323,14 +1240,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(4,'value');"
+                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[13]||\"\\u2014\";"
               }
             },
             "TextColor": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nreturn slot(4,'color');"
+                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[14]||\"#FFA6BBCB\";"
               }
             }
           }
@@ -1359,21 +1276,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\n\nreturn text;"
-              }
-            },
-            "FontSize": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "return 36;"
+                "Expression": "return String($prop('variable.ApexLap')||'\u2014');"
               }
             },
             "Visible": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\n\nreturn text.length>=7 && text.length<=8;"
+                "Expression": "var text=String($prop('variable.ApexLap')||'\u2014');\n\nreturn text.length>=7 && text.length<=8;"
               }
             }
           },
@@ -1406,21 +1316,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\n\nreturn text;"
-              }
-            },
-            "FontSize": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "return 29;"
+                "Expression": "return String($prop('variable.ApexLap')||'\u2014');"
               }
             },
             "Visible": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\n\nreturn text.length>=9 && text.length<=10;"
+                "Expression": "var text=String($prop('variable.ApexLap')||'\u2014');\n\nreturn text.length>=9 && text.length<=10;"
               }
             }
           },
@@ -1453,28 +1356,28 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nif(flag) return flag[1];\nvar d=$prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds');\nif(d==null || d==='' || !isFinite(Number(d)) || Number(d)===9999) return '\u2014';\nreturn (Number(d)>0?'+':'')+Number(d).toFixed(3);"
+                "Expression": "var a=String($prop('variable.ApexFlag')||'').split('|');return a[0]||\"\";"
               }
             },
             "TextColor": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn flag ? '#FF'+flag[3] : ($prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds')>0?'#FFFF655D':'#FF49FBA6');"
+                "Expression": "var a=String($prop('variable.ApexFlag')||'').split('|');return a[2]||\"#FFF7FBFF\";"
               }
             },
             "BackgroundColor": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn flag ? '#FF'+flag[2] : '#FF111921';"
+                "Expression": "var a=String($prop('variable.ApexFlag')||'').split('|');return a[1]||\"#FF111921\";"
               }
             },
             "Visible": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn !!flag;"
+                "Expression": "return ($prop('variable.ApexFlag')||'-')!=='-';"
               }
             }
           }
@@ -1503,28 +1406,28 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('Active');"
+                "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]==='1';"
               }
             },
             "Text": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('label');"
+                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[16]||\"\";"
               }
             },
             "FontSize": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('FontSize');"
+                "Expression": "return Number(String($prop('variable.ApexControls')||'').split('|')[19])||63;"
               }
             },
             "BackgroundColor": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('BackgroundColor');"
+                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[18]||\"#FF05080B\";"
               }
             }
           }
@@ -1553,28 +1456,28 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('Active');"
+                "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]==='1';"
               }
             },
             "Text": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('value');"
+                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[17]||\"\";"
               }
             },
             "FontSize": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('FontSize');"
+                "Expression": "return Number(String($prop('variable.ApexControls')||'').split('|')[19])||63;"
               }
             },
             "BackgroundColor": {
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && read(controls[n][1])===null) {\n        var skip=n===4 && read(controls[3][1])===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(read(controls[i][1])!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=read(c[1]);\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':display(i,v);\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='Active') return active;\n    if(field==='CounterVisible') return !active;\n    if(!active) return field==='FontSize'?63:(field==='BackgroundColor'?'#FF05080B':'');\n    if(field==='label') return st.label;\n    if(field==='value') return st.value;\n    if(field==='FontSize') return Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\n    if(field==='BackgroundColor') return st.color;\n}\n\nreturn popup('BackgroundColor');"
+                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[18]||\"#FF05080B\";"
               }
             }
           },
@@ -1605,13 +1508,54 @@
     }
   ],
   "Variables": {
-    "DashboardVariables": []
+    "DashboardVariables": [
+      {
+        "VariableName": "ApexControls",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "var controls=root.catalog || (root.catalog=[\n [\"BB\",\"BrakeBias\",\"FF5353\"],\n [\"TC\",\"TractionControl\",\"469AFF\"],\n [\"ABS\",\"ABS\",\"FFDF36\"],\n [\"TC2\",\"TractionControl2\",\"45E4FF\"],\n [\"MAP\",\"EnginePower\",\"C69AFF\"],\n [\"MIX\",\"FuelMixture\",\"FF9B45\"],\n [\"THR\",\"ThrottleShape\",\"44EDAC\"],\n [\"EB\",\"EngineBraking\",\"FF82CE\"],\n [\"ARB F\",\"AntiRollFront\",\"C3FA60\"],\n [\"ARB R\",\"AntiRollRear\",\"FFAC87\"],\n [\"DIFF\",\"DiffPreload\",\"D1B295\"],\n [\"BOOST\",\"BoostLevel\",\"A8ACFF\"],\n [\"REGEN\",\"MGUKRegenGain\",\"68FF79\"],\n [\"DEPLOY\",\"MGUKDeployMode\",\"FFA8AB\"],\n [\"TC3\",\"TractionControl3\",\"86C4FF\"],\n [\"TC4\",\"TractionControl4\",\"5FE7CF\"]\n]);\nfunction rawControl(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && st.values[n]===null) {\n        var skip=n===4 && st.values[3]===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(st.values[i]!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=st.values[i];\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':v;\n}\n\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],raw:[],until:0};\n    }\n    st.time=now;\n    var valid=false,dirty=!st.bar;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=rawControl(c[1]), old=st.values[i];\n        if(v!==null) valid=true;\n        if(st.raw[i]===v) continue;\n        st.raw[i]=v; dirty=true;\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n\nif(dirty){\n var parts=[];\n for(var n=0;n<5;n++) parts.push(slot(n,'label'),slot(n,'value'),slot(n,'color'));\n st.bar=parts.join('|');\n}\nif(now<st.until) return st.bar+'|1|'+st.label+'|'+st.value+'|'+st.color+'|'+Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\nreturn st.bar+'|0|||#FF05080B|63';"
+        }
+      },
+      {
+        "VariableName": "ApexFlag",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "var flags=[[\"Red\", \"RED\", \"FF4141\", \"05080B\"], [\"Black\", \"BLACK\", \"000000\", \"F7FBFF\"], [\"Orange\", \"ORANGE\", \"FF942F\", \"05080B\"], [\"Yellow\", \"YELLOW\", \"FFDF36\", \"05080B\"], [\"Checkered\", \"FINISH\", \"F7FBFF\", \"05080B\"], [\"Blue\", \"BLUE\", \"1672EA\", \"F7FBFF\"], [\"White\", \"WHITE\", \"F7FBFF\", \"05080B\"], [\"Green\", \"GREEN\", \"49FBA6\", \"05080B\"]];\nfunction alertState() {\n    function on(name) {\n        var x=$prop('Flag_'+name);\n        return x===true || Number(x)===1 || String(x).toLowerCase()==='true';\n    }\n    var now=Date.now(), green=on('Green'), session=$prop('SessionTypeName');\n    var name=String($prop('Flag_Name')||'').trim().toLowerCase();\n    var active=null;\n    for(var i=0;i<flags.length;i++){\n        var f=flags[i];\n        if(f[0]==='Green') continue;\n        if(f[0]==='Red' ? (name==='red'||name==='red flag') : on(f[0])){\n            active=f;break;\n        }\n    }\n    var s=root.flagState;\n    if(!s || now-s.last>1000 || now<s.last || s.session!==session)\n        s=root.flagState={green:green,until:0,session:session};\n    if(active || !green) s.until=0;\n    else if(!s.green || s.previous==='Yellow' || s.previous==='Red') s.until=now+2000;\n    s.green=green;s.last=now;s.previous=active?active[0]:'';\n    return active || (now<s.until ? flags[flags.length-1] : null);\n}\nvar flag=alertState();\n\nreturn flag ? flag[1]+'|#FF'+flag[2]+'|#FF'+flag[3] : '-';"
+        }
+      },
+      {
+        "VariableName": "ApexLap",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\nreturn text;"
+        }
+      },
+      {
+        "VariableName": "ApexFuel",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "function numberAt(key) {\n    var value = $prop(key);\n    return value == null || value === '' ? NaN : Number(value);\n}\nfunction raw(key) { return numberAt('DataCorePlugin.GameRawData.Telemetry.' + key); }\nvar tank = numberAt('Fuel'), lap = numberAt('CurrentLap'), progress = raw('LapDistPct');\nvar session = String($prop('SessionTypeName')).toLowerCase();\nfunction rollingAverage() {\n    var key = [session, $prop('CarModel'), $prop('TrackName'), raw('SessionNum'),\n        $prop('DataCorePlugin.GameRawData.SessionData.WeekendInfo.SubSessionID')].join('|');\n    var time = raw('SessionTime'), s = root.apexFuel;\n    if (!s || s.key !== key || time < s.time - 0.5 || lap < s.lap) {\n        s = root.apexFuel = {key:key, history:[], start:null, skip:true};\n    }\n    if (!(tank >= 0 && isFinite(tank) && progress >= 0 && progress <= 1 && lap >= 0)) {\n        s.start = null; s.skip = true; s.p = null;\n        return NaN;\n    }\n    var pit = raw('OnPitRoad') === 1 || numberAt('IsInPitLane') === 1;\n    var invalid = numberAt('LapInvalidated') === 1;\n    var changed = tank > s.level + 0.01;\n    var crossed = s.p != null && s.p > 0.85 && progress < 0.15;\n    var gap = lap > s.lap + 1 || time - s.time > 5 ||\n        (s.p != null && !crossed && Math.abs(progress-s.p)>0.3);\n    if (gap) {s.start=null; s.skip=true;}\n    if (crossed && !gap) {\n        // Interpolate the fuel level at the line between the two samples.\n        var distance = 1-s.p+progress;\n        var line = distance>0 ? s.level+(tank-s.level)*(1-s.p)/distance : tank;\n        var used = s.start-line;\n        if (s.start!=null && !s.skip && !pit && !changed && used>0 && lap>=1) {\n            s.history.push(used);\n            if (s.history.length>5) s.history.shift();\n            var sum=0;\n            for(var j=0;j<s.history.length;j++) sum+=s.history[j];\n            s.rate=sum/s.history.length;\n        }\n        s.start=line;\n        s.skip=pit || changed || lap<1;\n    } else if (s.p == null && progress===0 && lap>=1 && !pit) {\n        s.start=tank; s.skip=false;\n    }\n    if (invalid || pit || changed || lap<1) s.skip=true;\n    s.level=tank; s.p=progress; s.time=time; s.lap=lap;\n    return s.rate || NaN;\n}\nvar rate=rollingAverage();\nfunction fuelToAdd() {\n    if (session!=='race' || !(rate>0 && lap>=1)) return NaN;\n    var total=raw('SessionLapsTotal'), seconds=raw('SessionTimeRemain'), pace=raw('LapBestLapTime');\n    var left=Infinity;\n    if (total>0 && total<10000) left=total-lap+1-progress;\n    if (seconds>=0 && seconds<604800 && pace>0) {\n        left=Math.min(left,Math.max(1,Math.ceil(seconds/pace+progress))-progress);\n    }\n    if (!isFinite(left)) return NaN;\n    return Math.max(0,Math.round((left*rate-tank)*100+1e-7)/100);\n}\nvar add=fuelToAdd();\nreturn [isFinite(add)?'+'+add.toFixed(2):'\u2014',!isFinite(add)?'#FFA6BBCB':(add>0?'#FFFF655D':'#FF49FBA6'),rate>0?rate.toFixed(2):'\u2014',rate>0?(tank/rate).toFixed(1):'\u2014',(tank>=0 && tank<10)?1:0].join('|');"
+        }
+      }
+    ]
   },
   "Metadata": {
     "Title": "Apex Waykron 7",
     "Author": "Apex Waykron 7",
     "Description": "Waykron 7 | 1024 x 600 | Race and standby",
-    "DashboardVersion": "1.4.0",
+    "DashboardVersion": "1.5.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
