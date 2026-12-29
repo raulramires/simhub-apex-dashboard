@@ -509,9 +509,30 @@
             "Text": {
               "Mode": 2,
               "Formula": {
-                "Expression": "[Gear]"
-              },
-              "FormatString": ""
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='FontSize') return active ? Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length))) : 134;\n    if(field==='BackgroundColor') return active ? st.color : '#FF05080B';\n    if(field==='TextColor') return active ? '#FF05080B' : '#FFCDFF38';\n    return active ? st.label+'\\n'+st.value : $prop('Gear');\n}\n\nreturn popup('Text');"
+              }
+            },
+            "FontSize": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='FontSize') return active ? Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length))) : 134;\n    if(field==='BackgroundColor') return active ? st.color : '#FF05080B';\n    if(field==='TextColor') return active ? '#FF05080B' : '#FFCDFF38';\n    return active ? st.label+'\\n'+st.value : $prop('Gear');\n}\n\nreturn popup('FontSize');"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='FontSize') return active ? Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length))) : 134;\n    if(field==='BackgroundColor') return active ? st.color : '#FF05080B';\n    if(field==='TextColor') return active ? '#FF05080B' : '#FFCDFF38';\n    return active ? st.label+'\\n'+st.value : $prop('Gear');\n}\n\nreturn popup('TextColor');"
+              }
+            },
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nfunction popup(field) {\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],until:0};\n    }\n    st.time=now;\n    var valid=false;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=read(c[1]), old=st.values[i];\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n    var active=now<st.until;\n    if(field==='FontSize') return active ? Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length))) : 134;\n    if(field==='BackgroundColor') return active ? st.color : '#FF05080B';\n    if(field==='TextColor') return active ? '#FF05080B' : '#FFCDFF38';\n    return active ? st.label+'\\n'+st.value : $prop('Gear');\n}\n\nreturn popup('BackgroundColor');"
+              }
             }
           }
         },
@@ -774,7 +795,7 @@
           "FontWeight": "Bold",
           "FontSize": 26,
           "Text": "BB",
-          "TextColor": "#FFA6BBCB",
+          "TextColor": "#FFFF5353",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
           "BackgroundColor": "#FF1B2B38",
@@ -785,7 +806,23 @@
           "Width": 98,
           "Name": "System 1 label",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(0,'label');"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(0,'color');"
+              }
+            }
+          }
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -794,7 +831,7 @@
           "FontWeight": "Bold",
           "FontSize": 41,
           "Text": "53.2%",
-          "TextColor": "#FFCDFF38",
+          "TextColor": "#FFFF5353",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
           "BackgroundColor": "#FF1B2B38",
@@ -811,7 +848,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "function read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction extra(slot, label) {\n    var choices = [['TC2','TractionControl2'],['MAP','EnginePower'],['MIX','FuelMixture'],\n        ['THR','ThrottleShape'],['EB','EngineBraking'],['ARB F','AntiRollFront'],['ARB R','AntiRollRear']];\n    for (var i=0; i<choices.length; i++) {\n        var value = read(choices[i][1]);\n        if (value !== null && slot-- === 0) return label ? choices[i][0] : String(value);\n    }\n    return label ? '' : '\u2014';\n}\n\nvar v=read('BrakeBias'); return v===null ? '\u2014' : v.toFixed(1)+'%';"
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(0,'value');"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(0,'color');"
               }
             }
           }
@@ -823,7 +867,7 @@
           "FontWeight": "Bold",
           "FontSize": 26,
           "Text": "TC",
-          "TextColor": "#FFA6BBCB",
+          "TextColor": "#FF469AFF",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
           "BackgroundColor": "#FF1B2B38",
@@ -834,7 +878,23 @@
           "Width": 98,
           "Name": "System 2 label",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(1,'label');"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(1,'color');"
+              }
+            }
+          }
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -843,7 +903,7 @@
           "FontWeight": "Bold",
           "FontSize": 41,
           "Text": "4",
-          "TextColor": "#FFCDFF38",
+          "TextColor": "#FF469AFF",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
           "BackgroundColor": "#FF1B2B38",
@@ -860,7 +920,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "function read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction extra(slot, label) {\n    var choices = [['TC2','TractionControl2'],['MAP','EnginePower'],['MIX','FuelMixture'],\n        ['THR','ThrottleShape'],['EB','EngineBraking'],['ARB F','AntiRollFront'],['ARB R','AntiRollRear']];\n    for (var i=0; i<choices.length; i++) {\n        var value = read(choices[i][1]);\n        if (value !== null && slot-- === 0) return label ? choices[i][0] : String(value);\n    }\n    return label ? '' : '\u2014';\n}\n\nvar v=read('TractionControl'); return v===null ? '\u2014' : String(v);"
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(1,'value');"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(1,'color');"
               }
             }
           }
@@ -872,7 +939,7 @@
           "FontWeight": "Bold",
           "FontSize": 26,
           "Text": "ABS",
-          "TextColor": "#FFA6BBCB",
+          "TextColor": "#FFFFDF36",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
           "BackgroundColor": "#FF1B2B38",
@@ -883,7 +950,23 @@
           "Width": 98,
           "Name": "System 3 label",
           "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(2,'label');"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(2,'color');"
+              }
+            }
+          }
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -892,7 +975,7 @@
           "FontWeight": "Bold",
           "FontSize": 41,
           "Text": "3",
-          "TextColor": "#FFCDFF38",
+          "TextColor": "#FFFFDF36",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
           "BackgroundColor": "#FF1B2B38",
@@ -909,7 +992,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "function read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction extra(slot, label) {\n    var choices = [['TC2','TractionControl2'],['MAP','EnginePower'],['MIX','FuelMixture'],\n        ['THR','ThrottleShape'],['EB','EngineBraking'],['ARB F','AntiRollFront'],['ARB R','AntiRollRear']];\n    for (var i=0; i<choices.length; i++) {\n        var value = read(choices[i][1]);\n        if (value !== null && slot-- === 0) return label ? choices[i][0] : String(value);\n    }\n    return label ? '' : '\u2014';\n}\n\nvar v=read('ABS'); return v===null ? '\u2014' : String(v);"
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(2,'value');"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(2,'color');"
               }
             }
           }
@@ -921,7 +1011,7 @@
           "FontWeight": "Bold",
           "FontSize": 26,
           "Text": "TC2",
-          "TextColor": "#FFA6BBCB",
+          "TextColor": "#FF45E4FF",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
           "BackgroundColor": "#FF1B2B38",
@@ -938,7 +1028,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "function read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction extra(slot, label) {\n    var choices = [['TC2','TractionControl2'],['MAP','EnginePower'],['MIX','FuelMixture'],\n        ['THR','ThrottleShape'],['EB','EngineBraking'],['ARB F','AntiRollFront'],['ARB R','AntiRollRear']];\n    for (var i=0; i<choices.length; i++) {\n        var value = read(choices[i][1]);\n        if (value !== null && slot-- === 0) return label ? choices[i][0] : String(value);\n    }\n    return label ? '' : '\u2014';\n}\n\nreturn extra(0,true);"
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(3,'label');"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(3,'color');"
               }
             }
           }
@@ -950,7 +1047,7 @@
           "FontWeight": "Bold",
           "FontSize": 41,
           "Text": "2",
-          "TextColor": "#FFCDFF38",
+          "TextColor": "#FF45E4FF",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
           "BackgroundColor": "#FF1B2B38",
@@ -967,7 +1064,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "function read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction extra(slot, label) {\n    var choices = [['TC2','TractionControl2'],['MAP','EnginePower'],['MIX','FuelMixture'],\n        ['THR','ThrottleShape'],['EB','EngineBraking'],['ARB F','AntiRollFront'],['ARB R','AntiRollRear']];\n    for (var i=0; i<choices.length; i++) {\n        var value = read(choices[i][1]);\n        if (value !== null && slot-- === 0) return label ? choices[i][0] : String(value);\n    }\n    return label ? '' : '\u2014';\n}\n\nreturn extra(0,false);"
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(3,'value');"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(3,'color');"
               }
             }
           }
@@ -979,7 +1083,7 @@
           "FontWeight": "Bold",
           "FontSize": 26,
           "Text": "MAP",
-          "TextColor": "#FFA6BBCB",
+          "TextColor": "#FFC69AFF",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
           "BackgroundColor": "#FF1B2B38",
@@ -996,7 +1100,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "function read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction extra(slot, label) {\n    var choices = [['TC2','TractionControl2'],['MAP','EnginePower'],['MIX','FuelMixture'],\n        ['THR','ThrottleShape'],['EB','EngineBraking'],['ARB F','AntiRollFront'],['ARB R','AntiRollRear']];\n    for (var i=0; i<choices.length; i++) {\n        var value = read(choices[i][1]);\n        if (value !== null && slot-- === 0) return label ? choices[i][0] : String(value);\n    }\n    return label ? '' : '\u2014';\n}\n\nreturn extra(1,true);"
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(4,'label');"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(4,'color');"
               }
             }
           }
@@ -1008,7 +1119,7 @@
           "FontWeight": "Bold",
           "FontSize": 41,
           "Text": "1",
-          "TextColor": "#FFCDFF38",
+          "TextColor": "#FFC69AFF",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
           "BackgroundColor": "#FF1B2B38",
@@ -1025,7 +1136,14 @@
               "Mode": 2,
               "Formula": {
                 "Interpreter": 1,
-                "Expression": "function read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction extra(slot, label) {\n    var choices = [['TC2','TractionControl2'],['MAP','EnginePower'],['MIX','FuelMixture'],\n        ['THR','ThrottleShape'],['EB','EngineBraking'],['ARB F','AntiRollFront'],['ARB R','AntiRollRear']];\n    for (var i=0; i<choices.length; i++) {\n        var value = read(choices[i][1]);\n        if (value !== null && slot-- === 0) return label ? choices[i][0] : String(value);\n    }\n    return label ? '' : '\u2014';\n}\n\nreturn extra(1,false);"
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(4,'value');"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var controls=[[\"BB\", \"BrakeBias\", \"FF5353\"], [\"TC\", \"TractionControl\", \"469AFF\"], [\"ABS\", \"ABS\", \"FFDF36\"], [\"TC2\", \"TractionControl2\", \"45E4FF\"], [\"MAP\", \"EnginePower\", \"C69AFF\"], [\"MIX\", \"FuelMixture\", \"FF9B45\"], [\"THR\", \"ThrottleShape\", \"44EDAC\"], [\"EB\", \"EngineBraking\", \"FF82CE\"], [\"ARB F\", \"AntiRollFront\", \"C3FA60\"], [\"ARB R\", \"AntiRollRear\", \"FFAC87\"], [\"DIFF\", \"DiffPreload\", \"D1B295\"], [\"BOOST\", \"BoostLevel\", \"A8ACFF\"], [\"REGEN\", \"MGUKRegenGain\", \"68FF79\"], [\"DEPLOY\", \"MGUKDeployMode\", \"FFA8AB\"], [\"TC3\", \"TractionControl3\", \"86C4FF\"], [\"TC4\", \"TractionControl4\", \"5FE7CF\"]];\nfunction read(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    for (var i=n<3?n:3; i<controls.length; i++) {\n        var c=controls[i], v=read(c[1]);\n        if (i>=3 && (v===null || n-- > 3)) continue;\n        if (field==='color') return '#FF'+c[2];\n        if (field==='label') return c[0];\n        return v===null ? '\u2014' : display(i,v);\n    }\n    return field==='color' ? '#FFA6BBCB' : (field==='label' ? '' : '\u2014');\n}\n\nreturn slot(4,'color');"
               }
             }
           }
@@ -1047,7 +1165,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.3.0",
+    "DashboardVersion": "1.4.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
