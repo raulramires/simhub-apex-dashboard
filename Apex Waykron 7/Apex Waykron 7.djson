@@ -19,17 +19,17 @@
           "IsTextItem": true,
           "Font": "Exo 2",
           "FontWeight": "Bold",
-          "FontSize": 36,
-          "Text": "A P E X    /    W A Y K R O N   7",
-          "TextColor": "#FF05080B",
+          "FontSize": 78,
+          "Text": "Raul Ramires",
+          "TextColor": "#FFF7FBFF",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
-          "BackgroundColor": "#FFCDFF38",
-          "Height": 104,
-          "Left": 0,
+          "BackgroundColor": "#FF111921",
+          "Height": 160,
+          "Left": 194,
           "Top": 0,
           "Visible": true,
-          "Width": 1024,
+          "Width": 622,
           "Name": "Brand",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0
@@ -39,15 +39,15 @@
           "IsTextItem": true,
           "Font": "Exo 2",
           "FontWeight": "Bold",
-          "FontSize": 218,
+          "FontSize": 216,
           "Text": "14:32",
           "TextColor": "#FFF7FBFF",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
           "BackgroundColor": "#FF05080B",
-          "Height": 384,
+          "Height": 344,
           "Left": 0,
-          "Top": 108,
+          "Top": 164,
           "Visible": true,
           "Width": 1024,
           "Name": "Clock",
@@ -63,29 +63,67 @@
             }
           },
           "UseMonospacedText": true,
-          "CharWidth": 144,
+          "CharWidth": 143,
           "SpecialChars": ":.",
-          "SpecialCharsWidth": 57
+          "SpecialCharsWidth": 56
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
           "Font": "Exo 2",
           "FontWeight": "Bold",
-          "FontSize": 34,
+          "FontSize": 31,
           "Text": "WAITING FOR TELEMETRY",
           "TextColor": "#FFA6BBCB",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
           "BackgroundColor": "#FF111921",
-          "Height": 104,
+          "Height": 88,
           "Left": 0,
-          "Top": 496,
+          "Top": 512,
           "Visible": true,
           "Width": 1024,
           "Name": "Standby",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Exo 2",
+          "FontWeight": "Bold",
+          "FontSize": 112,
+          "Text": "35",
+          "TextColor": "#FF05080B",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FFCDFF38",
+          "Height": 160,
+          "Left": 0,
+          "Top": 0,
+          "Visible": true,
+          "Width": 190,
+          "Name": "Number",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "UseMonospacedText": true,
+          "SpecialChars": ":.",
+          "CharWidth": 74,
+          "SpecialCharsWidth": 29
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.ImageItem, SimHub.Plugins",
+          "Image": "Brazil",
+          "AutoSize": false,
+          "Name": "Brazil",
+          "Visible": true,
+          "BackgroundColor": "#00000000",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Left": 840,
+          "Top": 24,
+          "Width": 160,
+          "Height": 112
         }
       ],
       "ScreenEnabledExpression": {
@@ -1496,9 +1534,9 @@
             }
           },
           "UseMonospacedText": true,
-          "CharWidth": 51,
+          "CharWidth": 43,
           "SpecialChars": ":.",
-          "SpecialCharsWidth": 18
+          "SpecialCharsWidth": 15
         }
       ],
       "ScreenEnabledExpression": {
@@ -1509,7 +1547,18 @@
       }
     }
   ],
-  "Images": [],
+  "Images": [
+    {
+      "Name": "Brazil",
+      "Extension": ".png",
+      "Modified": false,
+      "Optimized": true,
+      "Length": 1226,
+      "MD5": "ee9b717575edd9dded608b9a92ab88e7",
+      "Width": 160,
+      "Height": 112
+    }
+  ],
   "Variables": {
     "DashboardVariables": []
   },
@@ -1517,7 +1566,7 @@
     "Title": "Apex Waykron 7",
     "Author": "Apex Waykron 7",
     "Description": "Waykron 7 | 1024 x 600 | Race and standby",
-    "DashboardVersion": "1.0.0",
+    "DashboardVersion": "1.1.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
