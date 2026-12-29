@@ -569,17 +569,17 @@
           "IsTextItem": true,
           "Font": "Segoe UI",
           "FontWeight": "Bold",
-          "FontSize": 23,
-          "Text": "FUEL  /  LITRES",
+          "FontSize": 25,
+          "Text": "FUEL (L)",
           "TextColor": "#FFA6BBCB",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
           "BackgroundColor": "#FF111921",
-          "Height": 42,
+          "Height": 82,
           "Left": 836,
           "Top": 70,
           "Visible": true,
-          "Width": 444,
+          "Width": 186,
           "Name": "Fuel label",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0
@@ -589,17 +589,17 @@
           "IsTextItem": true,
           "Font": "Segoe UI",
           "FontWeight": "Bold",
-          "FontSize": 79,
+          "FontSize": 56,
           "Text": "32.6",
           "TextColor": "#FF58D9FF",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
           "BackgroundColor": "#FF111921",
-          "Height": 108,
-          "Left": 836,
-          "Top": 112,
+          "Height": 82,
+          "Left": 1022,
+          "Top": 70,
           "Visible": true,
-          "Width": 444,
+          "Width": 258,
           "Name": "Fuel",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
@@ -610,6 +610,62 @@
                 "Expression": "[Fuel]"
               },
               "FormatString": "0.0"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 25,
+          "Text": "TO FINISH",
+          "TextColor": "#FFA6BBCB",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 64,
+          "Left": 836,
+          "Top": 156,
+          "Visible": true,
+          "Width": 186,
+          "Name": "Finish label",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Font": "Segoe UI",
+          "FontWeight": "Bold",
+          "FontSize": 45,
+          "Text": "44.8",
+          "TextColor": "#FFFF655D",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF111921",
+          "Height": 64,
+          "Left": 1022,
+          "Top": 156,
+          "Visible": true,
+          "Width": 258,
+          "Name": "Finish litres",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Bindings": {
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function estimate() {\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null ? NaN : Number(v);\n    }\n    var rate = Number($prop('DataCorePlugin.Computed.Fuel_LitersPerLap'));\n    var progress = raw('LapDistPct');\n    var lap = Number($prop('CurrentLap'));\n    var total = raw('SessionLapsTotal');\n    var time = raw('SessionTimeRemain');\n    var pace = raw('LapBestLapTime');\n    if (String($prop('SessionTypeName')).toLowerCase() !== 'race' ||\n        !(rate > 0 && progress >= 0 && progress <= 1 && lap >= 1)) return NaN;\n    var laps = Infinity;\n    if (total > 0 && total < 10000) laps = total - lap + 1 - progress;\n    if (time >= 0 && time < 604800 && pace > 0) {\n        var timed = Math.max(1, Math.ceil(time / pace + progress)) - progress;\n        laps = Math.min(laps, timed);\n    }\n    if (!(laps > 0 && isFinite(laps))) return NaN;\n    return Math.ceil(rate * laps * 10 - 1e-8) / 10;\n}\nvar required = estimate();\n\nreturn isFinite(required) ? required.toFixed(1) : '\u2014';"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "function estimate() {\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null ? NaN : Number(v);\n    }\n    var rate = Number($prop('DataCorePlugin.Computed.Fuel_LitersPerLap'));\n    var progress = raw('LapDistPct');\n    var lap = Number($prop('CurrentLap'));\n    var total = raw('SessionLapsTotal');\n    var time = raw('SessionTimeRemain');\n    var pace = raw('LapBestLapTime');\n    if (String($prop('SessionTypeName')).toLowerCase() !== 'race' ||\n        !(rate > 0 && progress >= 0 && progress <= 1 && lap >= 1)) return NaN;\n    var laps = Infinity;\n    if (total > 0 && total < 10000) laps = total - lap + 1 - progress;\n    if (time >= 0 && time < 604800 && pace > 0) {\n        var timed = Math.max(1, Math.ceil(time / pace + progress)) - progress;\n        laps = Math.min(laps, timed);\n    }\n    if (!(laps > 0 && isFinite(laps))) return NaN;\n    return Math.ceil(rate * laps * 10 - 1e-8) / 10;\n}\nvar required = estimate();\n\nvar tank=$prop('Fuel'); return !isFinite(required) || tank==null ? '#FFA6BBCB' : (required>Number(tank) ? '#FFFF655D' : '#FF49FBA6');"
+              }
             }
           }
         },
@@ -728,7 +784,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.1.0",
+    "DashboardVersion": "1.2.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
