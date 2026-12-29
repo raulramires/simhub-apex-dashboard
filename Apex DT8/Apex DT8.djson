@@ -49,6 +49,27 @@
           "MinimumRefreshIntervalMS": 0,
           "Childrens": [
             {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "Driver name and flag background",
+              "Visible": true,
+              "Left": 160,
+              "Top": 0,
+              "Width": 1120,
+              "Height": 72,
+              "BackgroundColor": "#FF111921",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexPanel]"
+                  }
+                }
+              },
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 300
+            },
+            {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
               "IsTextItem": true,
               "Font": "Exo 2",
@@ -58,7 +79,7 @@
               "TextColor": "#FFF7FBFF",
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
-              "BackgroundColor": "#FF111921",
+              "BackgroundColor": "#00000000",
               "Height": 72,
               "Left": 160,
               "Top": 0,
@@ -68,12 +89,6 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 300,
               "Bindings": {
-                "BackgroundColor": {
-                  "Mode": 2,
-                  "Formula": {
-                    "Expression": "[variable.ApexPanel]"
-                  }
-                },
                 "TextColor": {
                   "Mode": 2,
                   "Formula": {
@@ -5640,7 +5655,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.30.0",
+    "DashboardVersion": "1.31.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
