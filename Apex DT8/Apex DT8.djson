@@ -30,7 +30,7 @@
           "Top": 0,
           "Visible": true,
           "Width": 1280,
-          "Name": "Brand",
+          "Name": "Dashboard title",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0
         },
@@ -50,7 +50,7 @@
           "Top": 76,
           "Visible": true,
           "Width": 1280,
-          "Name": "Clock",
+          "Name": "Local time",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 250,
           "Bindings": {
@@ -83,7 +83,7 @@
           "Top": 314,
           "Visible": true,
           "Width": 1280,
-          "Name": "Standby",
+          "Name": "Telemetry status",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0
         }
@@ -105,1303 +105,1655 @@
       "BackgroundColor": "#FF05080B",
       "Items": [
         {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 26,
-          "Text": "POS",
-          "TextColor": "#FFA6BBCB",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 66,
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Name": "01  Race header",
+          "Group": true,
+          "Repetitions": 0,
+          "Visible": true,
           "Left": 0,
           "Top": 0,
-          "Visible": true,
-          "Width": 98,
-          "Name": "Position label",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 48,
-          "Text": "04",
-          "TextColor": "#FFF7FBFF",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
+          "Width": 1280,
           "Height": 66,
-          "Left": 98,
-          "Top": 0,
-          "Visible": true,
-          "Width": 122,
-          "Name": "Position",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 100,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Expression": "[DataCorePlugin.GameData.Position]"
-              },
-              "FormatString": "00"
-            }
-          },
-          "UseMonospacedText": true,
-          "CharWidth": 32,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 13
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 25,
-          "Text": "LAP",
-          "TextColor": "#FFA6BBCB",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 66,
-          "Left": 224,
-          "Top": 0,
-          "Visible": true,
-          "Width": 70,
-          "Name": "Lap label",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 38,
-          "Text": "12/~28",
-          "TextColor": "#FFF7FBFF",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 66,
-          "Left": 294,
-          "Top": 0,
-          "Visible": true,
-          "Width": 150,
-          "Name": "Lap",
+          "BackgroundColor": "#00FFFFFF",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
-          "UseMonospacedText": true,
-          "CharWidth": 24,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 12,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "return String($prop('variable.ApexLap')||'\u2014');"
-              }
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "Position",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 0,
+              "Top": 0,
+              "Width": 220,
+              "Height": 66,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 26,
+                  "Text": "POS",
+                  "TextColor": "#FFA6BBCB",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 66,
+                  "Left": 0,
+                  "Top": 0,
+                  "Visible": true,
+                  "Width": 98,
+                  "Name": "Position caption",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 48,
+                  "Text": "04",
+                  "TextColor": "#FFF7FBFF",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 66,
+                  "Left": 98,
+                  "Top": 0,
+                  "Visible": true,
+                  "Width": 122,
+                  "Name": "Overall position",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 100,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[DataCorePlugin.GameData.Position]"
+                      },
+                      "FormatString": "00"
+                    }
+                  },
+                  "UseMonospacedText": true,
+                  "CharWidth": 32,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 13
+                }
+              ]
             },
-            "Visible": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var text=String($prop('variable.ApexLap')||'\u2014');\n\nreturn text.length>=0 && text.length<=6;"
-              }
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "Lap counter",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 224,
+              "Top": 0,
+              "Width": 220,
+              "Height": 66,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 25,
+                  "Text": "LAP",
+                  "TextColor": "#FFA6BBCB",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 66,
+                  "Left": 224,
+                  "Top": 0,
+                  "Visible": true,
+                  "Width": 70,
+                  "Name": "Lap caption",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 38,
+                  "Text": "12/~28",
+                  "TextColor": "#FFF7FBFF",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 66,
+                  "Left": 294,
+                  "Top": 0,
+                  "Visible": true,
+                  "Width": 150,
+                  "Name": "Lap count standard",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0,
+                  "UseMonospacedText": true,
+                  "CharWidth": 24,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 12,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "return String($prop('variable.ApexLap')||'\u2014');"
+                      }
+                    },
+                    "Visible": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var text=String($prop('variable.ApexLap')||'\u2014');\n\nreturn text.length>=0 && text.length<=6;"
+                      }
+                    }
+                  }
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 28,
+                  "Text": "12/~28",
+                  "TextColor": "#FFF7FBFF",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 66,
+                  "Left": 294,
+                  "Top": 0,
+                  "Visible": true,
+                  "Width": 150,
+                  "Name": "Lap count compact",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "return String($prop('variable.ApexLap')||'\u2014');"
+                      }
+                    },
+                    "Visible": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var text=String($prop('variable.ApexLap')||'\u2014');\n\nreturn text.length>=7 && text.length<=8;"
+                      }
+                    }
+                  },
+                  "UseMonospacedText": true,
+                  "CharWidth": 18,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 9
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 20,
+                  "Text": "12/~28",
+                  "TextColor": "#FFF7FBFF",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 66,
+                  "Left": 294,
+                  "Top": 0,
+                  "Visible": true,
+                  "Width": 150,
+                  "Name": "Lap count extended",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "return String($prop('variable.ApexLap')||'\u2014');"
+                      }
+                    },
+                    "Visible": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var text=String($prop('variable.ApexLap')||'\u2014');\n\nreturn text.length>=9 && text.length<=10;"
+                      }
+                    }
+                  },
+                  "UseMonospacedText": true,
+                  "CharWidth": 14,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 7
+                }
+              ]
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "Delta and flags",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 448,
+              "Top": 0,
+              "Width": 384,
+              "Height": 66,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 48,
+                  "Text": "-0.326",
+                  "TextColor": "#FF49FBA6",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 66,
+                  "Left": 448,
+                  "Top": 0,
+                  "Visible": true,
+                  "Width": 384,
+                  "Name": "Live session delta",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "\nvar d=$prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds');\nif(d==null || d==='' || !isFinite(Number(d)) || Number(d)===9999) return '\u2014';\nreturn (Number(d)>0?'+':'')+Number(d).toFixed(3);"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "return $prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds')>0?'#FFFF655D':'#FF49FBA6';"
+                      }
+                    },
+                    "Visible": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "return ($prop('variable.ApexFlag')||'-')==='-';"
+                      }
+                    }
+                  },
+                  "UseMonospacedText": true,
+                  "CharWidth": 30,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 10
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 48,
+                  "Text": "YELLOW",
+                  "TextColor": "#FF49FBA6",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 66,
+                  "Left": 448,
+                  "Top": 0,
+                  "Visible": true,
+                  "Width": 384,
+                  "Name": "Flag alert",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexFlag')||'').split('|');return a[0]||\"\";"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexFlag')||'').split('|');return a[2]||\"#FFF7FBFF\";"
+                      }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexFlag')||'').split('|');return a[1]||\"#FF111921\";"
+                      }
+                    },
+                    "Visible": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "return ($prop('variable.ApexFlag')||'-')!=='-';"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "Session timer",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 836,
+              "Top": 0,
+              "Width": 444,
+              "Height": 66,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 24,
+                  "Text": "TIME LEFT",
+                  "TextColor": "#FFA6BBCB",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 66,
+                  "Left": 836,
+                  "Top": 0,
+                  "Visible": true,
+                  "Width": 158,
+                  "Name": "Time left caption",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 44,
+                  "Text": "00:27:54",
+                  "TextColor": "#FFF7FBFF",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 66,
+                  "Left": 994,
+                  "Top": 0,
+                  "Visible": true,
+                  "Width": 286,
+                  "Name": "Time remaining",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 100,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[SessionTimeLeft]"
+                      },
+                      "FormatString": "hh\\:mm\\:ss"
+                    }
+                  },
+                  "UseMonospacedText": true,
+                  "CharWidth": 29,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 12
+                }
+              ]
             }
-          }
+          ]
         },
         {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 24,
-          "Text": "TIME LEFT",
-          "TextColor": "#FFA6BBCB",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 66,
-          "Left": 836,
-          "Top": 0,
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Name": "02  Lap times",
+          "Group": true,
+          "Repetitions": 0,
           "Visible": true,
-          "Width": 158,
-          "Name": "Time label",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 44,
-          "Text": "00:27:54",
-          "TextColor": "#FFF7FBFF",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 66,
-          "Left": 994,
-          "Top": 0,
-          "Visible": true,
-          "Width": 286,
-          "Name": "Session",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 100,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Expression": "[SessionTimeLeft]"
-              },
-              "FormatString": "hh\\:mm\\:ss"
-            }
-          },
-          "UseMonospacedText": true,
-          "CharWidth": 29,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 12
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 25,
-          "Text": "PRED",
-          "TextColor": "#FFA6BBCB",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 86,
           "Left": 0,
           "Top": 70,
-          "Visible": true,
-          "Width": 112,
-          "Name": "Predicted label",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 54,
-          "Text": "1:42.379",
-          "TextColor": "#FF49FBA6",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 86,
-          "Left": 112,
-          "Top": 70,
-          "Visible": true,
-          "Width": 332,
-          "Name": "Predicted lap",
+          "Width": 444,
+          "Height": 262,
+          "BackgroundColor": "#00FFFFFF",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Expression": "[PersistantTrackerPlugin.EstimatedLapTime_SessionBestBased]"
-              },
-              "FormatString": "m\\:ss\\.fff"
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "Predicted lap",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 0,
+              "Top": 70,
+              "Width": 444,
+              "Height": 86,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 25,
+                  "Text": "PRED",
+                  "TextColor": "#FFA6BBCB",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 86,
+                  "Left": 0,
+                  "Top": 70,
+                  "Visible": true,
+                  "Width": 112,
+                  "Name": "Prediction caption",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 54,
+                  "Text": "1:42.379",
+                  "TextColor": "#FF49FBA6",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 86,
+                  "Left": 112,
+                  "Top": 70,
+                  "Visible": true,
+                  "Width": 332,
+                  "Name": "Predicted time",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[PersistantTrackerPlugin.EstimatedLapTime_SessionBestBased]"
+                      },
+                      "FormatString": "m\\:ss\\.fff"
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "function millis(key) {\n    var time = $prop(key);\n    if (time == null || time === '') return 0;\n    var seconds = timespantoseconds(time);\n    return isFinite(seconds) && seconds > 0 ? Math.round(seconds * 1000) : 0;\n}\nvar predicted = millis('PersistantTrackerPlugin.EstimatedLapTime_SessionBestBased');\nvar best = millis('BestLapTime');\nif (!predicted || !best || predicted === best) return '#FFF7FBFF';\nreturn predicted < best ? '#FF49FBA6' : '#FFFFDF36';\n"
+                      }
+                    }
+                  },
+                  "UseMonospacedText": true,
+                  "CharWidth": 36,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 14
+                }
+              ]
             },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "function millis(key) {\n    var time = $prop(key);\n    if (time == null || time === '') return 0;\n    var seconds = timespantoseconds(time);\n    return isFinite(seconds) && seconds > 0 ? Math.round(seconds * 1000) : 0;\n}\nvar predicted = millis('PersistantTrackerPlugin.EstimatedLapTime_SessionBestBased');\nvar best = millis('BestLapTime');\nif (!predicted || !best || predicted === best) return '#FFF7FBFF';\nreturn predicted < best ? '#FF49FBA6' : '#FFFFDF36';\n"
-              }
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "Last lap",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 0,
+              "Top": 160,
+              "Width": 444,
+              "Height": 84,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 25,
+                  "Text": "LAST",
+                  "TextColor": "#FFA6BBCB",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 84,
+                  "Left": 0,
+                  "Top": 160,
+                  "Visible": true,
+                  "Width": 112,
+                  "Name": "Last lap caption",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 54,
+                  "Text": "1:43.821",
+                  "TextColor": "#FFFFDF36",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 84,
+                  "Left": 112,
+                  "Top": 160,
+                  "Visible": true,
+                  "Width": 332,
+                  "Name": "Last lap time",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 100,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[LastLapTime]"
+                      },
+                      "FormatString": "m\\:ss\\.fff"
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "function millis(key) {\n    var time = $prop(key);\n    if (time == null || time === '') return 0;\n    var seconds = timespantoseconds(time);\n    return isFinite(seconds) && seconds > 0 ? Math.round(seconds * 1000) : 0;\n}\nvar last = millis('LastLapTime');\nvar best = millis('BestLapTime');\nif (!last || !best) return '#FFF7FBFF';\nreturn last <= best ? '#FF49FBA6' : '#FFFFDF36';\n"
+                      }
+                    }
+                  },
+                  "UseMonospacedText": true,
+                  "CharWidth": 36,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 14
+                }
+              ]
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "Session best",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 0,
+              "Top": 248,
+              "Width": 444,
+              "Height": 84,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 25,
+                  "Text": "BEST",
+                  "TextColor": "#FFA6BBCB",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 84,
+                  "Left": 0,
+                  "Top": 248,
+                  "Visible": true,
+                  "Width": 112,
+                  "Name": "Best lap caption",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 54,
+                  "Text": "1:42.705",
+                  "TextColor": "#FFF7FBFF",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 84,
+                  "Left": 112,
+                  "Top": 248,
+                  "Visible": true,
+                  "Width": 332,
+                  "Name": "Best lap time",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 100,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[BestLapTime]"
+                      },
+                      "FormatString": "m\\:ss\\.fff"
+                    }
+                  },
+                  "UseMonospacedText": true,
+                  "CharWidth": 36,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 14
+                }
+              ]
             }
-          },
-          "UseMonospacedText": true,
-          "CharWidth": 36,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 14
+          ]
         },
         {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 48,
-          "Text": "-0.326",
-          "TextColor": "#FF49FBA6",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 66,
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Name": "03  Gear and speed",
+          "Group": true,
+          "Repetitions": 0,
+          "Visible": true,
           "Left": 448,
-          "Top": 0,
-          "Visible": true,
+          "Top": 70,
           "Width": 384,
-          "Name": "Delta",
+          "Height": 264,
+          "BackgroundColor": "#00FFFFFF",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "\nvar d=$prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds');\nif(d==null || d==='' || !isFinite(Number(d)) || Number(d)===9999) return '\u2014';\nreturn (Number(d)>0?'+':'')+Number(d).toFixed(3);"
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "FontSize": 156,
+              "Text": "4",
+              "TextColor": "#FFCDFF38",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#FF05080B",
+              "Height": 178,
+              "Left": 536,
+              "Top": 70,
+              "Visible": true,
+              "Width": 208,
+              "Name": "Selected gear",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Bindings": {
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[Gear]"
+                  }
+                },
+                "Visible": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]!=='1';"
+                  }
+                }
+              },
+              "UseMonospacedText": true,
+              "CharWidth": 124,
+              "SpecialChars": ":.",
+              "SpecialCharsWidth": 48
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "FontSize": 30,
+              "Text": "4x",
+              "TextColor": "#FFFFBB59",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#FF05080B",
+              "Height": 48,
+              "Left": 744,
+              "Top": 70,
+              "Visible": true,
+              "Width": 88,
+              "Name": "Personal incidents",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "UseMonospacedText": true,
+              "CharWidth": 21,
+              "SpecialChars": ":.",
+              "SpecialCharsWidth": 9,
+              "Bindings": {
+                "Visible": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]!=='1';"
+                  }
+                },
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "var n=$prop('DataCorePlugin.GameRawData.Telemetry.PlayerCarMyIncidentCount');\nif(n==null || n==='' || !isFinite(Number(n)) || Number(n)<0) return '';\nreturn String(Number(n))+'x';"
+                  }
+                }
               }
             },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "return $prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds')>0?'#FFFF655D':'#FF49FBA6';"
-              }
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "FontSize": 64,
+              "Text": "186",
+              "TextColor": "#FFF7FBFF",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#FF05080B",
+              "Height": 86,
+              "Left": 448,
+              "Top": 248,
+              "Visible": true,
+              "Width": 384,
+              "Name": "Speed in kmh",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Bindings": {
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[SpeedKmh]"
+                  },
+                  "FormatString": "0"
+                }
+              },
+              "UseMonospacedText": true,
+              "CharWidth": 43,
+              "SpecialChars": ":.",
+              "SpecialCharsWidth": 17
             },
-            "Visible": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "return ($prop('variable.ApexFlag')||'-')==='-';"
-              }
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "Setting change popup",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 448,
+              "Top": 70,
+              "Width": 384,
+              "Height": 178,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 63,
+                  "Text": "BB",
+                  "TextColor": "#FF05080B",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF05080B",
+                  "Height": 89,
+                  "Left": 448,
+                  "Top": 70,
+                  "Visible": true,
+                  "Width": 384,
+                  "Name": "Changed setting",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "Visible": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]==='1';"
+                      }
+                    },
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[16]||\"\";"
+                      }
+                    },
+                    "FontSize": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "return Number(String($prop('variable.ApexControls')||'').split('|')[19])||63;"
+                      }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[18]||\"#FF05080B\";"
+                      }
+                    }
+                  }
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 63,
+                  "Text": "53.2%",
+                  "TextColor": "#FF05080B",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF05080B",
+                  "Height": 89,
+                  "Left": 448,
+                  "Top": 159,
+                  "Visible": true,
+                  "Width": 384,
+                  "Name": "New setting value",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "Visible": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]==='1';"
+                      }
+                    },
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[17]||\"\";"
+                      }
+                    },
+                    "FontSize": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "return Number(String($prop('variable.ApexControls')||'').split('|')[19])||63;"
+                      }
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[18]||\"#FF05080B\";"
+                      }
+                    }
+                  },
+                  "UseMonospacedText": true,
+                  "CharWidth": 52,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 18
+                }
+              ]
             }
-          },
-          "UseMonospacedText": true,
-          "CharWidth": 30,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 10
+          ]
         },
         {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 25,
-          "Text": "LAST",
-          "TextColor": "#FFA6BBCB",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 84,
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Name": "04  Fuel strategy",
+          "Group": true,
+          "Repetitions": 0,
+          "Visible": true,
+          "Left": 836,
+          "Top": 70,
+          "Width": 444,
+          "Height": 264,
+          "BackgroundColor": "#00FFFFFF",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "Tank and low fuel warning",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 836,
+              "Top": 70,
+              "Width": 444,
+              "Height": 63,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 36,
+                  "Text": "FUEL (L)",
+                  "TextColor": "#FFA6BBCB",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 63,
+                  "Left": 836,
+                  "Top": 70,
+                  "Visible": true,
+                  "Width": 240,
+                  "Name": "Tank caption and warning",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 50,
+                  "Bindings": {
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFFF655D' : '#FF111921';"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FF05080B' : '#FFA6BBCB';"
+                      }
+                    },
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? 'LOW FUEL (L)' : 'FUEL (L)';"
+                      }
+                    }
+                  }
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 36,
+                  "Text": "32.6",
+                  "TextColor": "#FF58D9FF",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 63,
+                  "Left": 1076,
+                  "Top": 70,
+                  "Visible": true,
+                  "Width": 204,
+                  "Name": "Litres in tank",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 50,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[Fuel]"
+                      },
+                      "FormatString": "0.0"
+                    },
+                    "BackgroundColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFFF655D' : '#FF111921';"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FF05080B' : '#FF58D9FF';"
+                      }
+                    }
+                  },
+                  "UseMonospacedText": true,
+                  "CharWidth": 24,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 10
+                }
+              ]
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "Refuelling",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 836,
+              "Top": 137,
+              "Width": 444,
+              "Height": 63,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 36,
+                  "Text": "TO ADD",
+                  "TextColor": "#FFA6BBCB",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 63,
+                  "Left": 836,
+                  "Top": 137,
+                  "Visible": true,
+                  "Width": 240,
+                  "Name": "To add caption",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 36,
+                  "Text": "+12.12",
+                  "TextColor": "#FFFF655D",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 63,
+                  "Left": 1076,
+                  "Top": 137,
+                  "Visible": true,
+                  "Width": 204,
+                  "Name": "Litres to add",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 100,
+                  "UseMonospacedText": true,
+                  "CharWidth": 24,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 10,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexFuel')||'').split('|');return a[0]||\"\\u2014\";"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexFuel')||'').split('|');return a[1]||\"#FFA6BBCB\";"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "Five lap average",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 836,
+              "Top": 204,
+              "Width": 444,
+              "Height": 63,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 36,
+                  "Text": "5L AVG",
+                  "TextColor": "#FFA6BBCB",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 63,
+                  "Left": 836,
+                  "Top": 204,
+                  "Visible": true,
+                  "Width": 240,
+                  "Name": "Consumption caption",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 36,
+                  "Text": "2.71",
+                  "TextColor": "#FFF7FBFF",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 63,
+                  "Left": 1076,
+                  "Top": 204,
+                  "Visible": true,
+                  "Width": 204,
+                  "Name": "Litres per lap",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 100,
+                  "UseMonospacedText": true,
+                  "CharWidth": 24,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 10,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexFuel')||'').split('|');return a[2]||\"\\u2014\";"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "Fuel range",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 836,
+              "Top": 271,
+              "Width": 444,
+              "Height": 63,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 36,
+                  "Text": "LAPS LEFT",
+                  "TextColor": "#FFA6BBCB",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 63,
+                  "Left": 836,
+                  "Top": 271,
+                  "Visible": true,
+                  "Width": 240,
+                  "Name": "Range caption",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 36,
+                  "Text": "12.0",
+                  "TextColor": "#FFF7FBFF",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF111921",
+                  "Height": 63,
+                  "Left": 1076,
+                  "Top": 271,
+                  "Visible": true,
+                  "Width": 204,
+                  "Name": "Laps remaining on fuel",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 100,
+                  "UseMonospacedText": true,
+                  "CharWidth": 24,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 10,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexFuel')||'').split('|');return a[3]||\"\\u2014\";"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Name": "05  Car settings",
+          "Group": true,
+          "Repetitions": 0,
+          "Visible": true,
           "Left": 0,
-          "Top": 160,
-          "Visible": true,
-          "Width": 112,
-          "Name": "LAST label",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 54,
-          "Text": "1:43.821",
-          "TextColor": "#FFFFDF36",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 84,
-          "Left": 112,
-          "Top": 160,
-          "Visible": true,
-          "Width": 332,
-          "Name": "LAST",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 100,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Expression": "[LastLapTime]"
-              },
-              "FormatString": "m\\:ss\\.fff"
-            },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "function millis(key) {\n    var time = $prop(key);\n    if (time == null || time === '') return 0;\n    var seconds = timespantoseconds(time);\n    return isFinite(seconds) && seconds > 0 ? Math.round(seconds * 1000) : 0;\n}\nvar last = millis('LastLapTime');\nvar best = millis('BestLapTime');\nif (!last || !best) return '#FFF7FBFF';\nreturn last <= best ? '#FF49FBA6' : '#FFFFDF36';\n"
-              }
-            }
-          },
-          "UseMonospacedText": true,
-          "CharWidth": 36,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 14
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 25,
-          "Text": "BEST",
-          "TextColor": "#FFA6BBCB",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 84,
-          "Left": 0,
-          "Top": 248,
-          "Visible": true,
-          "Width": 112,
-          "Name": "BEST label",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 54,
-          "Text": "1:42.705",
-          "TextColor": "#FFF7FBFF",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 84,
-          "Left": 112,
-          "Top": 248,
-          "Visible": true,
-          "Width": 332,
-          "Name": "BEST",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 100,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Expression": "[BestLapTime]"
-              },
-              "FormatString": "m\\:ss\\.fff"
-            }
-          },
-          "UseMonospacedText": true,
-          "CharWidth": 36,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 14
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 156,
-          "Text": "4",
-          "TextColor": "#FFCDFF38",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF05080B",
-          "Height": 178,
-          "Left": 536,
-          "Top": 70,
-          "Visible": true,
-          "Width": 208,
-          "Name": "Gear",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Expression": "[Gear]"
-              }
-            },
-            "Visible": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]!=='1';"
-              }
-            }
-          },
-          "UseMonospacedText": true,
-          "CharWidth": 124,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 48
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 30,
-          "Text": "4x",
-          "TextColor": "#FFFFBB59",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF05080B",
-          "Height": 48,
-          "Left": 744,
-          "Top": 70,
-          "Visible": true,
-          "Width": 88,
-          "Name": "Incidents",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "UseMonospacedText": true,
-          "CharWidth": 21,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 9,
-          "Bindings": {
-            "Visible": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]!=='1';"
-              }
-            },
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var n=$prop('DataCorePlugin.GameRawData.Telemetry.PlayerCarMyIncidentCount');\nif(n==null || n==='' || !isFinite(Number(n)) || Number(n)<0) return '';\nreturn String(Number(n))+'x';"
-              }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 64,
-          "Text": "186",
-          "TextColor": "#FFF7FBFF",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF05080B",
-          "Height": 86,
-          "Left": 448,
-          "Top": 248,
-          "Visible": true,
-          "Width": 384,
-          "Name": "Speed",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Expression": "[SpeedKmh]"
-              },
-              "FormatString": "0"
-            }
-          },
-          "UseMonospacedText": true,
-          "CharWidth": 43,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 17
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 36,
-          "Text": "FUEL (L)",
-          "TextColor": "#FFA6BBCB",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 63,
-          "Left": 836,
-          "Top": 70,
-          "Visible": true,
-          "Width": 240,
-          "Name": "Fuel label",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 50,
-          "Bindings": {
-            "BackgroundColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFFF655D' : '#FF111921';"
-              }
-            },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FF05080B' : '#FFA6BBCB';"
-              }
-            },
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? 'LOW FUEL (L)' : 'FUEL (L)';"
-              }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 36,
-          "Text": "32.6",
-          "TextColor": "#FF58D9FF",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 63,
-          "Left": 1076,
-          "Top": 70,
-          "Visible": true,
-          "Width": 204,
-          "Name": "Fuel",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 50,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Expression": "[Fuel]"
-              },
-              "FormatString": "0.0"
-            },
-            "BackgroundColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFFF655D' : '#FF111921';"
-              }
-            },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FF05080B' : '#FF58D9FF';"
-              }
-            }
-          },
-          "UseMonospacedText": true,
-          "CharWidth": 24,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 10
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 36,
-          "Text": "TO ADD",
-          "TextColor": "#FFA6BBCB",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 63,
-          "Left": 836,
-          "Top": 137,
-          "Visible": true,
-          "Width": 240,
-          "Name": "Add label",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 36,
-          "Text": "+12.12",
-          "TextColor": "#FFFF655D",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 63,
-          "Left": 1076,
-          "Top": 137,
-          "Visible": true,
-          "Width": 204,
-          "Name": "Add litres",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 100,
-          "UseMonospacedText": true,
-          "CharWidth": 24,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 10,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexFuel')||'').split('|');return a[0]||\"\\u2014\";"
-              }
-            },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexFuel')||'').split('|');return a[1]||\"#FFA6BBCB\";"
-              }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 36,
-          "Text": "5L AVG",
-          "TextColor": "#FFA6BBCB",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 63,
-          "Left": 836,
-          "Top": 204,
-          "Visible": true,
-          "Width": 240,
-          "Name": "5L AVG label",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 36,
-          "Text": "2.71",
-          "TextColor": "#FFF7FBFF",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 63,
-          "Left": 1076,
-          "Top": 204,
-          "Visible": true,
-          "Width": 204,
-          "Name": "LitersPerLap",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 100,
-          "UseMonospacedText": true,
-          "CharWidth": 24,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 10,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexFuel')||'').split('|');return a[2]||\"\\u2014\";"
-              }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 36,
-          "Text": "LAPS LEFT",
-          "TextColor": "#FFA6BBCB",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 63,
-          "Left": 836,
-          "Top": 271,
-          "Visible": true,
-          "Width": 240,
-          "Name": "LAPS LEFT label",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 36,
-          "Text": "12.0",
-          "TextColor": "#FFF7FBFF",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 63,
-          "Left": 1076,
-          "Top": 271,
-          "Visible": true,
-          "Width": 204,
-          "Name": "RemainingLaps",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 100,
-          "UseMonospacedText": true,
-          "CharWidth": 24,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 10,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexFuel')||'').split('|');return a[3]||\"\\u2014\";"
-              }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 26,
-          "Text": "TC",
-          "TextColor": "#FF469AFF",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF1B2B38",
-          "Height": 62,
-          "Left": 0,
           "Top": 338,
-          "Visible": true,
-          "Width": 98,
-          "Name": "System 2 label",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 41,
-          "Text": "4",
-          "TextColor": "#FF469AFF",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF1B2B38",
+          "Width": 1280,
           "Height": 62,
-          "Left": 98,
-          "Top": 338,
-          "Visible": true,
-          "Width": 124,
-          "Name": "System 2 value",
+          "BackgroundColor": "#00FFFFFF",
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
-          "UseMonospacedText": true,
-          "CharWidth": 27,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 11,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[4]||\"\\u2014\";"
-              }
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "TC - Traction control",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 0,
+              "Top": 338,
+              "Width": 222,
+              "Height": 62,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 26,
+                  "Text": "TC",
+                  "TextColor": "#FF469AFF",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF1B2B38",
+                  "Height": 62,
+                  "Left": 0,
+                  "Top": 338,
+                  "Visible": true,
+                  "Width": 98,
+                  "Name": "TC caption",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 41,
+                  "Text": "4",
+                  "TextColor": "#FF469AFF",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF1B2B38",
+                  "Height": 62,
+                  "Left": 98,
+                  "Top": 338,
+                  "Visible": true,
+                  "Width": 124,
+                  "Name": "TC value",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0,
+                  "UseMonospacedText": true,
+                  "CharWidth": 27,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 11,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[4]||\"\\u2014\";"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "TC2 - Adaptive slot 1",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 226,
+              "Top": 338,
+              "Width": 252,
+              "Height": 62,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 26,
+                  "Text": "TC2",
+                  "TextColor": "#FF45E4FF",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF1B2B38",
+                  "Height": 62,
+                  "Left": 226,
+                  "Top": 338,
+                  "Visible": true,
+                  "Width": 108,
+                  "Name": "TC2 or alternate caption",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[9]||\"\";"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[11]||\"#FFA6BBCB\";"
+                      }
+                    }
+                  }
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 41,
+                  "Text": "2",
+                  "TextColor": "#FF45E4FF",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF1B2B38",
+                  "Height": 62,
+                  "Left": 334,
+                  "Top": 338,
+                  "Visible": true,
+                  "Width": 144,
+                  "Name": "TC2 or alternate value",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0,
+                  "UseMonospacedText": true,
+                  "CharWidth": 27,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 11,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[10]||\"\\u2014\";"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[11]||\"#FFA6BBCB\";"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "ABS - Anti-lock brakes",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 482,
+              "Top": 338,
+              "Width": 222,
+              "Height": 62,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 26,
+                  "Text": "ABS",
+                  "TextColor": "#FFFFDF36",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF1B2B38",
+                  "Height": 62,
+                  "Left": 482,
+                  "Top": 338,
+                  "Visible": true,
+                  "Width": 98,
+                  "Name": "ABS caption",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 41,
+                  "Text": "3",
+                  "TextColor": "#FFFFDF36",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF1B2B38",
+                  "Height": 62,
+                  "Left": 580,
+                  "Top": 338,
+                  "Visible": true,
+                  "Width": 124,
+                  "Name": "ABS value",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0,
+                  "UseMonospacedText": true,
+                  "CharWidth": 27,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 11,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[7]||\"\\u2014\";"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "BB - Brake bias",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 708,
+              "Top": 338,
+              "Width": 316,
+              "Height": 62,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 26,
+                  "Text": "BB",
+                  "TextColor": "#FFFF5353",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF1B2B38",
+                  "Height": 62,
+                  "Left": 708,
+                  "Top": 338,
+                  "Visible": true,
+                  "Width": 98,
+                  "Name": "Brake bias caption",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 41,
+                  "Text": "53.2%",
+                  "TextColor": "#FFFF5353",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF1B2B38",
+                  "Height": 62,
+                  "Left": 806,
+                  "Top": 338,
+                  "Visible": true,
+                  "Width": 218,
+                  "Name": "Brake bias value",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0,
+                  "UseMonospacedText": true,
+                  "CharWidth": 28,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 10,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[1]||\"\\u2014\";"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "MAP - Adaptive slot 2",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 1028,
+              "Top": 338,
+              "Width": 252,
+              "Height": 62,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 26,
+                  "Text": "MAP",
+                  "TextColor": "#FFC69AFF",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF1B2B38",
+                  "Height": 62,
+                  "Left": 1028,
+                  "Top": 338,
+                  "Visible": true,
+                  "Width": 108,
+                  "Name": "MAP or alternate caption",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[12]||\"\";"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[14]||\"#FFA6BBCB\";"
+                      }
+                    }
+                  }
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 41,
+                  "Text": "1",
+                  "TextColor": "#FFC69AFF",
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "BackgroundColor": "#FF1B2B38",
+                  "Height": 62,
+                  "Left": 1136,
+                  "Top": 338,
+                  "Visible": true,
+                  "Width": 144,
+                  "Name": "MAP or alternate value",
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 0,
+                  "UseMonospacedText": true,
+                  "CharWidth": 27,
+                  "SpecialChars": ":.",
+                  "SpecialCharsWidth": 11,
+                  "Bindings": {
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[13]||\"\\u2014\";"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[14]||\"#FFA6BBCB\";"
+                      }
+                    }
+                  }
+                }
+              ]
             }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 26,
-          "Text": "TC2",
-          "TextColor": "#FF45E4FF",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF1B2B38",
-          "Height": 62,
-          "Left": 226,
-          "Top": 338,
-          "Visible": true,
-          "Width": 108,
-          "Name": "System 4 label",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[9]||\"\";"
-              }
-            },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[11]||\"#FFA6BBCB\";"
-              }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 41,
-          "Text": "2",
-          "TextColor": "#FF45E4FF",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF1B2B38",
-          "Height": 62,
-          "Left": 334,
-          "Top": 338,
-          "Visible": true,
-          "Width": 144,
-          "Name": "System 4 value",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "UseMonospacedText": true,
-          "CharWidth": 27,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 11,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[10]||\"\\u2014\";"
-              }
-            },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[11]||\"#FFA6BBCB\";"
-              }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 26,
-          "Text": "ABS",
-          "TextColor": "#FFFFDF36",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF1B2B38",
-          "Height": 62,
-          "Left": 482,
-          "Top": 338,
-          "Visible": true,
-          "Width": 98,
-          "Name": "System 3 label",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 41,
-          "Text": "3",
-          "TextColor": "#FFFFDF36",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF1B2B38",
-          "Height": 62,
-          "Left": 580,
-          "Top": 338,
-          "Visible": true,
-          "Width": 124,
-          "Name": "System 3 value",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "UseMonospacedText": true,
-          "CharWidth": 27,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 11,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[7]||\"\\u2014\";"
-              }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 26,
-          "Text": "BB",
-          "TextColor": "#FFFF5353",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF1B2B38",
-          "Height": 62,
-          "Left": 708,
-          "Top": 338,
-          "Visible": true,
-          "Width": 98,
-          "Name": "System 1 label",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 41,
-          "Text": "53.2%",
-          "TextColor": "#FFFF5353",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF1B2B38",
-          "Height": 62,
-          "Left": 806,
-          "Top": 338,
-          "Visible": true,
-          "Width": 218,
-          "Name": "System 1 value",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "UseMonospacedText": true,
-          "CharWidth": 28,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 10,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[1]||\"\\u2014\";"
-              }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 26,
-          "Text": "MAP",
-          "TextColor": "#FFC69AFF",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF1B2B38",
-          "Height": 62,
-          "Left": 1028,
-          "Top": 338,
-          "Visible": true,
-          "Width": 108,
-          "Name": "System 5 label",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[12]||\"\";"
-              }
-            },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[14]||\"#FFA6BBCB\";"
-              }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 41,
-          "Text": "1",
-          "TextColor": "#FFC69AFF",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF1B2B38",
-          "Height": 62,
-          "Left": 1136,
-          "Top": 338,
-          "Visible": true,
-          "Width": 144,
-          "Name": "System 5 value",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "UseMonospacedText": true,
-          "CharWidth": 27,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 11,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[13]||\"\\u2014\";"
-              }
-            },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[14]||\"#FFA6BBCB\";"
-              }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 28,
-          "Text": "12/~28",
-          "TextColor": "#FFF7FBFF",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 66,
-          "Left": 294,
-          "Top": 0,
-          "Visible": true,
-          "Width": 150,
-          "Name": "Lap compact",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "return String($prop('variable.ApexLap')||'\u2014');"
-              }
-            },
-            "Visible": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var text=String($prop('variable.ApexLap')||'\u2014');\n\nreturn text.length>=7 && text.length<=8;"
-              }
-            }
-          },
-          "UseMonospacedText": true,
-          "CharWidth": 18,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 9
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 20,
-          "Text": "12/~28",
-          "TextColor": "#FFF7FBFF",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 66,
-          "Left": 294,
-          "Top": 0,
-          "Visible": true,
-          "Width": 150,
-          "Name": "Lap long",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "return String($prop('variable.ApexLap')||'\u2014');"
-              }
-            },
-            "Visible": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var text=String($prop('variable.ApexLap')||'\u2014');\n\nreturn text.length>=9 && text.length<=10;"
-              }
-            }
-          },
-          "UseMonospacedText": true,
-          "CharWidth": 14,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 7
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 48,
-          "Text": "YELLOW",
-          "TextColor": "#FF49FBA6",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF111921",
-          "Height": 66,
-          "Left": 448,
-          "Top": 0,
-          "Visible": true,
-          "Width": 384,
-          "Name": "Flag",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "Bindings": {
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexFlag')||'').split('|');return a[0]||\"\";"
-              }
-            },
-            "TextColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexFlag')||'').split('|');return a[2]||\"#FFF7FBFF\";"
-              }
-            },
-            "BackgroundColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexFlag')||'').split('|');return a[1]||\"#FF111921\";"
-              }
-            },
-            "Visible": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "return ($prop('variable.ApexFlag')||'-')!=='-';"
-              }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 63,
-          "Text": "BB",
-          "TextColor": "#FF05080B",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF05080B",
-          "Height": 89,
-          "Left": 448,
-          "Top": 70,
-          "Visible": true,
-          "Width": 384,
-          "Name": "Popup label",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "Bindings": {
-            "Visible": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]==='1';"
-              }
-            },
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[16]||\"\";"
-              }
-            },
-            "FontSize": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "return Number(String($prop('variable.ApexControls')||'').split('|')[19])||63;"
-              }
-            },
-            "BackgroundColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[18]||\"#FF05080B\";"
-              }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
-          "IsTextItem": true,
-          "Font": "Exo 2",
-          "FontWeight": "Bold",
-          "FontSize": 63,
-          "Text": "53.2%",
-          "TextColor": "#FF05080B",
-          "HorizontalAlignment": 1,
-          "VerticalAlignment": 1,
-          "BackgroundColor": "#FF05080B",
-          "Height": 89,
-          "Left": 448,
-          "Top": 159,
-          "Visible": true,
-          "Width": 384,
-          "Name": "Popup value",
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "Bindings": {
-            "Visible": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]==='1';"
-              }
-            },
-            "Text": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[17]||\"\";"
-              }
-            },
-            "FontSize": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "return Number(String($prop('variable.ApexControls')||'').split('|')[19])||63;"
-              }
-            },
-            "BackgroundColor": {
-              "Mode": 2,
-              "Formula": {
-                "Interpreter": 1,
-                "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[18]||\"#FF05080B\";"
-              }
-            }
-          },
-          "UseMonospacedText": true,
-          "CharWidth": 52,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 18
+          ]
         }
       ],
       "ScreenEnabledExpression": {
@@ -1461,7 +1813,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.20.0",
+    "DashboardVersion": "1.21.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
