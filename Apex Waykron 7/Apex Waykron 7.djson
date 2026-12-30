@@ -653,7 +653,7 @@
                   "FontWeight": "Bold",
                   "FontSize": 60,
                   "Text": "-0.326",
-                  "TextColor": "#FF49FBA6",
+                  "TextColor": "#FF00FF66",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
                   "BackgroundColor": "#FF111921",
@@ -677,7 +677,7 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "return $prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds')>0?'#FFFF655D':'#FF49FBA6';"
+                        "Expression": "return $prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds')>0?'#FFFF3030':'#FF00FF66';"
                       }
                     },
                     "Visible": {
@@ -923,7 +923,7 @@
                   "FontWeight": "Bold",
                   "FontSize": 58,
                   "Text": "1:42.379",
-                  "TextColor": "#FF49FBA6",
+                  "TextColor": "#FF00FF66",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
                   "BackgroundColor": "#FF111921",
@@ -939,15 +939,15 @@
                     "Text": {
                       "Mode": 2,
                       "Formula": {
-                        "Expression": "[PersistantTrackerPlugin.EstimatedLapTime_SessionBestBased]"
-                      },
-                      "FormatString": "m\\:ss\\.fff"
+                        "Interpreter": 1,
+                        "Expression": "var s=$prop('variable.ApexTimes');return s?s.slice(2,s.indexOf('|')):'--:--:---';"
+                      }
                     },
                     "TextColor": {
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "function millis(key) {\n    var time = $prop(key);\n    if (time == null || time === '') return 0;\n    var seconds = timespantoseconds(time);\n    return isFinite(seconds) && seconds > 0 ? Math.round(seconds * 1000) : 0;\n}\nvar predicted = millis('PersistantTrackerPlugin.EstimatedLapTime_SessionBestBased');\nvar best = millis('BestLapTime');\nif (!predicted || !best || predicted === best) return ($prop('variable.ApexValue')||'#FFF7FBFF');\nreturn predicted < best ? '#FF49FBA6' : '#FFFFDF36';\n"
+                        "Expression": "var c=($prop('variable.ApexTimes')||'')[0];return c==='G'?'#FF00FF66':c==='Y'?'#FFFFEA00':($prop('variable.ApexValue')||'#FFF7FBFF');"
                       }
                     },
                     "BackgroundColor": {
@@ -1022,7 +1022,7 @@
                   "FontWeight": "Bold",
                   "FontSize": 58,
                   "Text": "1:43.821",
-                  "TextColor": "#FFFFDF36",
+                  "TextColor": "#FFFFEA00",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
                   "BackgroundColor": "#FF111921",
@@ -1038,15 +1038,15 @@
                     "Text": {
                       "Mode": 2,
                       "Formula": {
-                        "Expression": "[LastLapTime]"
-                      },
-                      "FormatString": "m\\:ss\\.fff"
+                        "Interpreter": 1,
+                        "Expression": "var s=$prop('variable.ApexTimes');return s?s.slice(s.indexOf('|')+1,s.lastIndexOf('|')):'--:--:---';"
+                      }
                     },
                     "TextColor": {
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "function millis(key) {\n    var time = $prop(key);\n    if (time == null || time === '') return 0;\n    var seconds = timespantoseconds(time);\n    return isFinite(seconds) && seconds > 0 ? Math.round(seconds * 1000) : 0;\n}\nvar last = millis('LastLapTime');\nvar best = millis('BestLapTime');\nif (!last || !best) return ($prop('variable.ApexValue')||'#FFF7FBFF');\nreturn last <= best ? '#FF49FBA6' : '#FFFFDF36';\n"
+                        "Expression": "var c=($prop('variable.ApexTimes')||'')[1];return c==='G'?'#FF00FF66':c==='Y'?'#FFFFEA00':($prop('variable.ApexValue')||'#FFF7FBFF');"
                       }
                     },
                     "BackgroundColor": {
@@ -1137,9 +1137,9 @@
                     "Text": {
                       "Mode": 2,
                       "Formula": {
-                        "Expression": "[BestLapTime]"
-                      },
-                      "FormatString": "m\\:ss\\.fff"
+                        "Interpreter": 1,
+                        "Expression": "var s=$prop('variable.ApexTimes');return s?s.slice(s.lastIndexOf('|')+1):'--:--:---';"
+                      }
                     },
                     "BackgroundColor": {
                       "Mode": 2,
@@ -2479,7 +2479,7 @@
             {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
               "Name": "Speed separator",
-              "Left": 531,
+              "Left": 479,
               "Top": 198,
               "Width": 3,
               "Height": 184,
@@ -2587,7 +2587,7 @@
               "Name": "Speed caption",
               "Left": 341,
               "Top": 183,
-              "Width": 190,
+              "Width": 138,
               "Height": 66,
               "BackgroundColor": "#00000000",
               "Visible": true,
@@ -2605,9 +2605,9 @@
             {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
               "Name": "Limit caption",
-              "Left": 534,
+              "Left": 565,
               "Top": 183,
-              "Width": 149,
+              "Width": 118,
               "Height": 66,
               "BackgroundColor": "#00000000",
               "Visible": true,
@@ -2627,7 +2627,7 @@
               "Name": "Pit speed kmh",
               "Left": 341,
               "Top": 244,
-              "Width": 190,
+              "Width": 138,
               "Height": 146,
               "BackgroundColor": "#00000000",
               "Visible": true,
@@ -2636,7 +2636,7 @@
               "IsTextItem": true,
               "Font": "Exo 2",
               "FontWeight": "Bold",
-              "FontSize": 92,
+              "FontSize": 66,
               "Text": "54",
               "TextColor": "#FF49FBA6",
               "HorizontalAlignment": 1,
@@ -2658,16 +2658,16 @@
                 }
               },
               "UseMonospacedText": true,
-              "CharWidth": 61,
+              "CharWidth": 43,
               "SpecialChars": ":.",
               "SpecialCharsWidth": 20
             },
             {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
               "Name": "Pit limit kmh",
-              "Left": 534,
+              "Left": 565,
               "Top": 244,
-              "Width": 149,
+              "Width": 118,
               "Height": 146,
               "BackgroundColor": "#00000000",
               "Visible": true,
@@ -2676,7 +2676,7 @@
               "IsTextItem": true,
               "Font": "Exo 2",
               "FontWeight": "Bold",
-              "FontSize": 67,
+              "FontSize": 56,
               "Text": "60",
               "TextColor": "#FFF7FBFF",
               "HorizontalAlignment": 1,
@@ -2691,7 +2691,7 @@
                 }
               },
               "UseMonospacedText": true,
-              "CharWidth": 45,
+              "CharWidth": 37,
               "SpecialChars": ":.",
               "SpecialCharsWidth": 18
             },
@@ -2766,6 +2766,77 @@
                   }
                 }
               }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "Name": "Gear caption",
+              "Left": 482,
+              "Top": 183,
+              "Width": 80,
+              "Height": 66,
+              "BackgroundColor": "#00000000",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "FontSize": 24,
+              "Text": "GEAR",
+              "TextColor": "#FFA6BBCB",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "Name": "Pit gear",
+              "Left": 482,
+              "Top": 244,
+              "Width": 80,
+              "Height": 146,
+              "BackgroundColor": "#00000000",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "FontSize": 66,
+              "Text": "2",
+              "TextColor": "#FFCDFF38",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Bindings": {
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[Gear]"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexGear]"
+                  }
+                }
+              },
+              "UseMonospacedText": false,
+              "CharWidth": 46,
+              "SpecialChars": ":.",
+              "SpecialCharsWidth": 18
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "Name": "Gear separator",
+              "Left": 562,
+              "Top": 198,
+              "Width": 3,
+              "Height": 184,
+              "BackgroundColor": "#FF303C46",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "IsRectangleItem": true
             }
           ],
           "Bindings": {
@@ -5347,7 +5418,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    var finish = lap - 1 + Math.max(1, Math.ceil(time / pace + progress));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\nreturn text;"
+          "Expression": "function lapDisplay() {\n    var lap = Number($prop('CurrentLap'));\n    if (!isFinite(lap) || lap < 0) return '\u2014';\n    var plain = (lap < 10 ? '0' : '') + lap;\n    if (lap < 1 || String($prop('SessionTypeName')).toLowerCase() !== 'race') return plain;\n    function raw(key) {\n        var v = $prop('DataCorePlugin.GameRawData.Telemetry.' + key);\n        return v == null || v === '' ? NaN : Number(v);\n    }\n    var total = raw('SessionLapsTotal');\n    if (total > 0 && total < 10000) return plain;\n    var time = raw('SessionTimeRemain'), pace = raw('LapBestLapTime'), progress = raw('LapDistPct');\n    if (!(time >= 0 && time < 604800 && pace > 0 && progress >= 0 && progress <= 1)) return plain;\n    // Round the estimated race distance up only for the LAP header.\n    var finish = Math.max(lap, Math.ceil((lap - 1) + (time / pace + progress)));\n    return lap + '/~' + finish;\n}\nvar text = lapDisplay();\nreturn text;"
         }
       },
       {
@@ -5477,7 +5548,17 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "// One snapshot for the complete pit screen. Units: km/h and metres.\nfunction num(v) {\n    return v==null || String(v).trim()==='' || !isFinite(Number(v)) ? NaN : Number(v);\n}\nfunction on(v) { return v===true || v===1 || v==='1' || String(v).toLowerCase()==='true'; }\nfunction raw(key) { return $prop('DataCorePlugin.GameRawData.Telemetry.'+key); }\nfunction info(key) { return $prop('DataCorePlugin.GameRawData.SessionData.'+key); }\nfunction measurement(v) {\n    var s=String(v).trim().replace(',','.');\n    return /^[0-9]/.test(s)?parseFloat(s):NaN;\n}\nvar lane=on(raw('OnPitRoad')) || on($prop('IsInPitLane'));\nvar limiter=on($prop('PitLimiterOn')) || (num(raw('EngineWarnings')) & 16)!==0;\nif (!lane && !limiter) return '';\nvar green='#FF49FBA6', red='#FFFF5353', amber='#FFFFBC40', white='#FFF7FBFF';\nvar speed=num($prop('SpeedKmh'));\nif(!isFinite(speed)) speed=num(raw('Speed'))*3.6;\nspeed=Math.abs(speed);\nvar limitText=info('WeekendInfo.TrackPitSpeedLimit');\nvar lenText=info('WeekendInfo.TrackLength');\nvar cache=root.circuit;\n// Key by the actual session fields so corrections and late telemetry apply immediately.\nif(!cache || cache.limitText!==limitText || cache.lenText!==lenText) {\nvar limit=measurement(limitText);\nif(/mph/i.test(String(limitText))) limit*=1.609344;\nvar length=measurement(lenText);\nif(/mi/i.test(String(lenText))) length*=1609.344;\nelse if(/km/i.test(String(lenText)) || length<100) length*=1000;\ncache=root.circuit={limitText:limitText,lenText:lenText,limit:limit,length:length};\n}\nvar limit=cache.limit, length=cache.length;\nif(!(limit>0)) limit=num($prop('IRacingExtraProperties.iRacing_PitSpeedLimitKph'));\nif(!(limit>0 && limit<500)) limit=NaN;\nvar over=speed>limit+0.001;\nvar off=lane&&!limiter;\nvar alert=off||over;\n\nvar accent=alert?red:!isFinite(limit)||!isFinite(speed)||speed>=limit-0.5?amber:green;\n// Keep a visible warning even in the darker half of the blink.\nvar rim=alert && Math.floor(Date.now()/400)%2===1?'#FFD32936':accent;\nvar ink=rim==='#FFD32936'?white:'#FF05080B';\nvar target=num(info('DriverInfo.DriverPitTrkPct')), pos=num(raw('LapDistPct'));\nif(!(length>0)) length=num($prop('TrackLength'));\nvar distance=NaN;\nif(target>=0 && target<=1 && pos>=0 && pos<=1 && length>0) {\n    var delta=target-pos;\n    if(delta < -0.5) delta+=1;\n    if(delta > 0.5) delta-=1;\n    distance=Math.round(delta*length*1000)/1000;\n}\nvar box='\u2014', boxColor=white, caption='PIT BOX';\nif(lane && (on(raw('PlayerCarInPitStall')) || Math.abs(distance)<=1)) {\n    box='STOP'; boxColor=green;\n} else if(isFinite(distance) && distance>=0) {\n    box=Math.round(distance)+' m';\n    boxColor=distance>100?white:distance>=50?'#FFFFDF36':distance>=10?'#FFFF963E':red;\n} else if(lane && distance < -1) {\n    caption='PAST BOX'; box=Math.round(-distance)+' m';\n}\n// Fixed header, then speed and distance. No split arrays in the readers.\nreturn (off?'F':over?'O':'N')+rim+ink+accent+boxColor+(caption==='PAST BOX'?'P':'B')+\n       (box==='STOP'?'S':box.length>6?'L':'M')+\n       (isFinite(limit)?('   '+Math.round(limit)).slice(-3):'  \u2014')+\n       (isFinite(speed)?String(Math.round(speed)):'\u2014')+'|'+box;"
+          "Expression": "// One snapshot for the complete pit screen. Units: km/h and metres.\nfunction num(v) {\n    return v==null || String(v).trim()==='' || !isFinite(Number(v)) ? NaN : Number(v);\n}\nfunction on(v) { return v===true || v===1 || v==='1' || String(v).toLowerCase()==='true'; }\nfunction raw(key) { return $prop('DataCorePlugin.GameRawData.Telemetry.'+key); }\nfunction info(key) { return $prop('DataCorePlugin.GameRawData.SessionData.'+key); }\nfunction measurement(v) {\n    var s=String(v).trim().replace(',','.');\n    return /^[0-9]/.test(s)?parseFloat(s):NaN;\n}\nvar lane=on(raw('OnPitRoad')) || on($prop('IsInPitLane'));\nvar limiter=on($prop('PitLimiterOn')) || (num(raw('EngineWarnings')) & 16)!==0;\nif (!limiter && (!lane || !on(raw('IsOnTrack')))) return '';\nvar green='#FF49FBA6', red='#FFFF5353', amber='#FFFFBC40', white='#FFF7FBFF';\nvar speed=num($prop('SpeedKmh'));\nif(!isFinite(speed)) speed=num(raw('Speed'))*3.6;\nspeed=Math.abs(speed);\nvar limitText=info('WeekendInfo.TrackPitSpeedLimit');\nvar lenText=info('WeekendInfo.TrackLength');\nvar cache=root.circuit;\n// Key by the actual session fields so corrections and late telemetry apply immediately.\nif(!cache || cache.limitText!==limitText || cache.lenText!==lenText) {\nvar limit=measurement(limitText);\nif(/mph/i.test(String(limitText))) limit*=1.609344;\nvar length=measurement(lenText);\nif(/mi/i.test(String(lenText))) length*=1609.344;\nelse if(/km/i.test(String(lenText)) || length<100) length*=1000;\ncache=root.circuit={limitText:limitText,lenText:lenText,limit:limit,length:length};\n}\nvar limit=cache.limit, length=cache.length;\nif(!(limit>0)) limit=num($prop('IRacingExtraProperties.iRacing_PitSpeedLimitKph'));\nif(!(limit>0 && limit<500)) limit=NaN;\nvar over=speed>limit+0.001;\nvar off=lane&&!limiter;\nvar alert=off||over;\n\nvar accent=alert?red:!isFinite(limit)||!isFinite(speed)||speed>=limit-0.5?amber:green;\n// Keep a visible warning even in the darker half of the blink.\nvar rim=alert && Math.floor(Date.now()/400)%2===1?'#FFD32936':accent;\nvar ink=rim==='#FFD32936'?white:'#FF05080B';\nvar target=num(info('DriverInfo.DriverPitTrkPct')), pos=num(raw('LapDistPct'));\nif(!(length>0)) length=num($prop('TrackLength'));\nvar distance=NaN;\nif(target>=0 && target<=1 && pos>=0 && pos<=1 && length>0) {\n    var delta=target-pos;\n    if(delta < -0.5) delta+=1;\n    if(delta > 0.5) delta-=1;\n    distance=Math.round(delta*length*1000)/1000;\n}\nvar box='\u2014', boxColor=white, caption='PIT BOX';\nif(lane && (on(raw('PlayerCarInPitStall')) || Math.abs(distance)<=1)) {\n    box='STOP'; boxColor=green;\n} else if(isFinite(distance) && distance>=0) {\n    box=Math.round(distance)+' m';\n    boxColor=distance>100?white:distance>=50?'#FFFFDF36':distance>=10?'#FFFF963E':red;\n} else if(lane && distance < -1) {\n    caption='PAST BOX'; box=Math.round(-distance)+' m';\n}\n// Fixed header, then speed and distance. No split arrays in the readers.\nreturn (off?'F':over?'O':'N')+rim+ink+accent+boxColor+(caption==='PAST BOX'?'P':'B')+\n       (box==='STOP'?'S':box.length>6?'L':'M')+\n       (isFinite(limit)?('   '+Math.round(limit)).slice(-3):'  \u2014')+\n       (isFinite(speed)?String(Math.round(speed)):'\u2014')+'|'+box;"
+        }
+      },
+      {
+        "VariableName": "ApexTimes",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "// One read per time. Cache display text and comparison flags between updates.\nfunction ms(key){\n var v=$prop(key);\n if(v==null||v===''||v===false)return 0;\n var s=timespantoseconds(v);\n return s>0 && s<6000 ? Math.round(s*1000) : 0;\n}\nfunction fmt(n){\n if(!n)return '--:--:---';\n return Math.floor(n/60000)+':'+('0'+Math.floor(n/1000)%60).slice(-2)+'.'+('00'+n%1000).slice(-3);\n}\nvar pred=ms('PersistantTrackerPlugin.EstimatedLapTime_SessionBestBased') ||\n         ms('PersistantTrackerPlugin.EstimatedLapTime_AllTimeBestBased');\nvar best=ms('BestLapTime'),last=ms('LastLapTime');\nif(root.output && root.p===pred && root.b===best && root.l===last)return root.output;\nif(root.l!==last)root.last=fmt(last);\nif(root.b!==best)root.best=fmt(best);\nif(root.p!==pred)root.pred=fmt(pred);\nroot.p=pred;root.l=last;root.b=best;\nvar p=!pred||!best||pred===best?'N':pred<best?'G':'Y';\nvar l=!last||!best?'N':last<=best?'G':'Y';\nroot.output=p+l+root.pred+'|'+root.last+'|'+root.best;\nreturn root.output;"
         }
       }
     ]
@@ -5486,7 +5567,7 @@
     "Title": "Apex Waykron 7",
     "Author": "Apex Waykron 7",
     "Description": "Waykron 7 | 1024 x 600 | Race and standby",
-    "DashboardVersion": "1.17.0",
+    "DashboardVersion": "1.18.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
