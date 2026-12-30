@@ -5486,7 +5486,7 @@
     "Title": "Apex Waykron 7",
     "Author": "Apex Waykron 7",
     "Description": "Waykron 7 | 1024 x 600 | Race and standby",
-    "DashboardVersion": "1.15.0",
+    "DashboardVersion": "1.16.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
@@ -7628,5 +7628,6 @@
       }
     ],
     "IsEditMode": false
-  }
+  },
+  "UseStrictJSIsolation": false
 }
