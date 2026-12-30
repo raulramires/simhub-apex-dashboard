@@ -62,7 +62,7 @@
                 "BackgroundColor": {
                   "Mode": 2,
                   "Formula": {
-                    "Expression": "[variable.ApexPanel]"
+                    "Expression": "if([variable.ApexPanel]='#FF11171E','#FF1A2129',if([variable.ApexPanel]='#FF061B18','#FF0A2521',if([variable.ApexPanel]='#FF061325','#FF0A1C34',if([variable.ApexPanel]='#FF111214','#FF191A1C',if([variable.ApexPanel]='#FF0B1015','#FF111921',[variable.ApexPanel])))))"
                   }
                 }
               },
@@ -249,7 +249,7 @@
             "BackgroundColor": {
               "Mode": 2,
               "Formula": {
-                "Expression": "[variable.ApexPanel]"
+                "Expression": "if([variable.ApexPanel]='#FF11171E','#FF1A2129',if([variable.ApexPanel]='#FF061B18','#FF0A2521',if([variable.ApexPanel]='#FF061325','#FF0A1C34',if([variable.ApexPanel]='#FF111214','#FF191A1C',if([variable.ApexPanel]='#FF0B1015','#FF111921',[variable.ApexPanel])))))"
               }
             },
             "TextColor": {
@@ -335,7 +335,7 @@
                   "TextColor": "#FFA6BBCB",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 66,
                   "Left": 0,
                   "Top": 0,
@@ -369,7 +369,7 @@
                   "TextColor": "#FFF7FBFF",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 66,
                   "Left": 80,
                   "Top": 0,
@@ -430,7 +430,7 @@
                   "TextColor": "#FFA6BBCB",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 66,
                   "Left": 194,
                   "Top": 0,
@@ -464,7 +464,7 @@
                   "TextColor": "#FFF7FBFF",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 66,
                   "Left": 268,
                   "Top": 0,
@@ -516,7 +516,7 @@
                   "TextColor": "#FFF7FBFF",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 66,
                   "Left": 268,
                   "Top": 0,
@@ -568,7 +568,7 @@
                   "TextColor": "#FFF7FBFF",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 66,
                   "Left": 268,
                   "Top": 0,
@@ -636,7 +636,7 @@
                   "TextColor": "#FF00FF66",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 66,
                   "Left": 448,
                   "Top": 0,
@@ -689,7 +689,7 @@
                   "TextColor": "#FF49FBA6",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 66,
                   "Left": 448,
                   "Top": 0,
@@ -755,7 +755,7 @@
                   "TextColor": "#FFA6BBCB",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 66,
                   "Left": 836,
                   "Top": 0,
@@ -789,7 +789,7 @@
                   "TextColor": "#FFF7FBFF",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 66,
                   "Left": 1056,
                   "Top": 0,
@@ -866,7 +866,7 @@
                   "TextColor": "#FFA6BBCB",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 86,
                   "Left": 0,
                   "Top": 70,
@@ -900,7 +900,7 @@
                   "TextColor": "#FF00FF66",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 86,
                   "Left": 112,
                   "Top": 70,
@@ -914,7 +914,7 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var s=$prop('variable.ApexTimes');return s?s.slice(2,s.indexOf('|')):'--:--:---';"
+                        "Expression": "var s=$prop('variable.ApexTimes');return s?s.slice(3,s.indexOf('|')):'--:--:---';"
                       }
                     },
                     "TextColor": {
@@ -962,7 +962,7 @@
                   "TextColor": "#FFA6BBCB",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 84,
                   "Left": 0,
                   "Top": 160,
@@ -996,7 +996,7 @@
                   "TextColor": "#FFFFEA00",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 84,
                   "Left": 112,
                   "Top": 160,
@@ -1017,7 +1017,7 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var c=($prop('variable.ApexTimes')||'')[1];return c==='G'?'#FF00FF66':c==='Y'?'#FFFFEA00':($prop('variable.ApexValue')||'#FFF7FBFF');"
+                        "Expression": "var c=($prop('variable.ApexTimes')||'')[1];return c==='P'?'#FFCB70FF':c==='G'?'#FF00FF66':c==='Y'?'#FFFFEA00':($prop('variable.ApexValue')||'#FFF7FBFF');"
                       }
                     },
                     "BackgroundColor": {
@@ -1058,7 +1058,7 @@
                   "TextColor": "#FFA6BBCB",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 84,
                   "Left": 0,
                   "Top": 248,
@@ -1092,7 +1092,7 @@
                   "TextColor": "#FFF7FBFF",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 84,
                   "Left": 112,
                   "Top": 248,
@@ -1118,7 +1118,8 @@
                     "TextColor": {
                       "Mode": 2,
                       "Formula": {
-                        "Expression": "[variable.ApexValue]"
+                        "Interpreter": 1,
+                        "Expression": "return ($prop('variable.ApexTimes')||'')[2]==='P'?'#FFCB70FF':($prop('variable.ApexValue')||'#FFF7FBFF');"
                       }
                     }
                   },
@@ -1336,7 +1337,7 @@
                   "TextColor": "#FFA6BBCB",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 63,
                   "Left": 836,
                   "Top": 70,
@@ -1350,7 +1351,7 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFFF655D' : ($prop('variable.ApexPanel')||'#FF111921');"
+                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFFF655D' : ($prop('variable.ApexPanel')||'#FF0B1015');"
                       }
                     },
                     "TextColor": {
@@ -1379,7 +1380,7 @@
                   "TextColor": "#FF58D9FF",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 63,
                   "Left": 1056,
                   "Top": 70,
@@ -1400,7 +1401,7 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFFF655D' : ($prop('variable.ApexPanel')||'#FF111921');"
+                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFFF655D' : ($prop('variable.ApexPanel')||'#FF0B1015');"
                       }
                     },
                     "TextColor": {
@@ -1442,7 +1443,7 @@
                   "TextColor": "#FFA6BBCB",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 63,
                   "Left": 836,
                   "Top": 137,
@@ -1476,7 +1477,7 @@
                   "TextColor": "#FFFF655D",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 63,
                   "Left": 1056,
                   "Top": 137,
@@ -1538,7 +1539,7 @@
                   "TextColor": "#FFA6BBCB",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 63,
                   "Left": 836,
                   "Top": 204,
@@ -1579,7 +1580,7 @@
                   "TextColor": "#FFF7FBFF",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 63,
                   "Left": 1056,
                   "Top": 204,
@@ -1640,7 +1641,7 @@
                   "TextColor": "#FFA6BBCB",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 63,
                   "Left": 836,
                   "Top": 271,
@@ -1674,7 +1675,7 @@
                   "TextColor": "#FFF7FBFF",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF111921",
+                  "BackgroundColor": "#FF0B1015",
                   "Height": 63,
                   "Left": 1056,
                   "Top": 271,
@@ -1751,7 +1752,7 @@
                   "TextColor": "#FF469AFF",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF1B2B38",
+                  "BackgroundColor": "#FF10181F",
                   "Height": 62,
                   "Left": 0,
                   "Top": 338,
@@ -1779,7 +1780,7 @@
                   "TextColor": "#FF469AFF",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF1B2B38",
+                  "BackgroundColor": "#FF10181F",
                   "Height": 62,
                   "Left": 98,
                   "Top": 338,
@@ -1834,7 +1835,7 @@
                   "TextColor": "#FF45E4FF",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF1B2B38",
+                  "BackgroundColor": "#FF10181F",
                   "Height": 62,
                   "Left": 226,
                   "Top": 338,
@@ -1876,7 +1877,7 @@
                   "TextColor": "#FF45E4FF",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF1B2B38",
+                  "BackgroundColor": "#FF10181F",
                   "Height": 62,
                   "Left": 334,
                   "Top": 338,
@@ -1938,7 +1939,7 @@
                   "TextColor": "#FFFFDF36",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF1B2B38",
+                  "BackgroundColor": "#FF10181F",
                   "Height": 62,
                   "Left": 482,
                   "Top": 338,
@@ -1966,7 +1967,7 @@
                   "TextColor": "#FFFFDF36",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF1B2B38",
+                  "BackgroundColor": "#FF10181F",
                   "Height": 62,
                   "Left": 580,
                   "Top": 338,
@@ -2021,7 +2022,7 @@
                   "TextColor": "#FFFF5353",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF1B2B38",
+                  "BackgroundColor": "#FF10181F",
                   "Height": 62,
                   "Left": 708,
                   "Top": 338,
@@ -2049,7 +2050,7 @@
                   "TextColor": "#FFFF5353",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF1B2B38",
+                  "BackgroundColor": "#FF10181F",
                   "Height": 62,
                   "Left": 806,
                   "Top": 338,
@@ -2104,7 +2105,7 @@
                   "TextColor": "#FFC69AFF",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF1B2B38",
+                  "BackgroundColor": "#FF10181F",
                   "Height": 62,
                   "Left": 1028,
                   "Top": 338,
@@ -2146,7 +2147,7 @@
                   "TextColor": "#FFC69AFF",
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
-                  "BackgroundColor": "#FF1B2B38",
+                  "BackgroundColor": "#FF10181F",
                   "Height": 62,
                   "Left": 1136,
                   "Top": 338,
@@ -5607,7 +5608,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "var k=$prop('ApexFuel.Theme')||$prop('Settings.ApexTheme.Key');\nif(root.colors && root.key===k)return root.colors;\nroot.key=k;\nswitch(k){case 'carbon':root.colors='#FF090A0B#FF191A1C#FF261E19#FF151618#FFFFA34F#FFFFF7ED#FFFFF7ED#FFFF881F#FF87E0FF#FFFFA34F';break;case 'arctic':root.colors='#FF020915#FF0A1C34#FF103159#FF09172B#FF9EC9EC#FFF1FAFF#FFEAF7FF#FF54E2FF#FF54E2FF#FF9EC9EC';break;case 'british':root.colors='#FF03110F#FF0A2521#FF10372F#FF081B1B#FFE4C780#FFFFF8E3#FFFFF8E3#FFF4CA64#FF82ECDB#FFE4C780';break;case 'white':root.colors='#FF090D13#FF1A2129#FFE3E9F0#FF11171F#FFBCC9D7#FF101923#FFF7FAFF#FFFFFFFF#FFA8D8FF#FF384956';break;default:root.colors='#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB';}return root.colors;"
+          "Expression": "var k=$prop('ApexFuel.Theme')||$prop('Settings.ApexTheme.Key');\nif(root.colors && root.key===k)return root.colors;\nroot.key=k;\nswitch(k){case 'carbon':root.colors='#FF090A0B#FF111214#FF181410#FF101113#FFFFA34F#FFFFF7ED#FFFFF7ED#FFFF881F#FF87E0FF#FFFFA34F';break;case 'arctic':root.colors='#FF020915#FF061325#FF0A2039#FF061222#FF9EC9EC#FFF1FAFF#FFEAF7FF#FF54E2FF#FF54E2FF#FF9EC9EC';break;case 'british':root.colors='#FF03110F#FF061B18#FF09261F#FF061716#FFE4C780#FFFFF8E3#FFFFF8E3#FFF4CA64#FF82ECDB#FFE4C780';break;case 'white':root.colors='#FF090D13#FF11171E#FFA9BACB#FF0D1219#FFBCC9D7#FF101923#FFF7FAFF#FFFFFFFF#FFA8D8FF#FF384956';break;default:root.colors='#FF05080B#FF0B1015#FF0B1015#FF10181F#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB';}return root.colors;"
         }
       },
       {
@@ -5617,7 +5618,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(0,9);"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF0B1015#FF0B1015#FF10181F#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(0,9);"
         }
       },
       {
@@ -5627,7 +5628,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(9,18);"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF0B1015#FF0B1015#FF10181F#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(9,18);"
         }
       },
       {
@@ -5637,7 +5638,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(18,27);"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF0B1015#FF0B1015#FF10181F#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(18,27);"
         }
       },
       {
@@ -5647,7 +5648,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(27,36);"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF0B1015#FF0B1015#FF10181F#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(27,36);"
         }
       },
       {
@@ -5657,7 +5658,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(36,45);"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF0B1015#FF0B1015#FF10181F#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(36,45);"
         }
       },
       {
@@ -5667,7 +5668,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(45,54);"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF0B1015#FF0B1015#FF10181F#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(45,54);"
         }
       },
       {
@@ -5677,7 +5678,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(54,63);"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF0B1015#FF0B1015#FF10181F#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(54,63);"
         }
       },
       {
@@ -5687,7 +5688,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(63,72);"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF0B1015#FF0B1015#FF10181F#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(63,72);"
         }
       },
       {
@@ -5697,7 +5698,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(72,81);"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF0B1015#FF0B1015#FF10181F#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(72,81);"
         }
       },
       {
@@ -5707,7 +5708,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(81,90);"
+          "Expression": "return ($prop('variable.ApexPalette')||'#FF05080B#FF0B1015#FF0B1015#FF10181F#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB').slice(81,90);"
         }
       },
       {
@@ -5727,7 +5728,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "// One read per time. Cache display text and comparison flags between updates.\nfunction ms(key){\n var v=$prop(key);\n if(v==null||v===''||v===false)return 0;\n var s=timespantoseconds(v);\n return s>0 && s<6000 ? Math.round(s*1000) : 0;\n}\nfunction fmt(n){\n if(!n)return '--:--:---';\n return Math.floor(n/60000)+':'+('0'+Math.floor(n/1000)%60).slice(-2)+'.'+('00'+n%1000).slice(-3);\n}\nvar pred=ms('PersistantTrackerPlugin.EstimatedLapTime_SessionBestBased') ||\n         ms('PersistantTrackerPlugin.EstimatedLapTime_AllTimeBestBased');\nvar best=ms('BestLapTime'),last=ms('LastLapTime');\nif(root.output && root.p===pred && root.b===best && root.l===last)return root.output;\nif(root.l!==last)root.last=fmt(last);\nif(root.b!==best)root.best=fmt(best);\nif(root.p!==pred)root.pred=fmt(pred);\nroot.p=pred;root.l=last;root.b=best;\nvar p=!pred||!best||pred===best?'N':pred<best?'G':'Y';\nvar l=!last||!best?'N':last<=best?'G':'Y';\nroot.output=p+l+root.pred+'|'+root.last+'|'+root.best;\nreturn root.output;"
+          "Expression": "// One read per time. Cache display text and comparison flags between updates.\nfunction ms(key){\n var v=$prop(key);\n if(v==null||v===''||v===false)return 0;\n var s=timespantoseconds(v);\n return s>0 && s<6000 ? Math.round(s*1000) : 0;\n}\nfunction fmt(n){\n if(!n)return '--:--:---';\n return Math.floor(n/60000)+':'+('0'+Math.floor(n/1000)%60).slice(-2)+'.'+('00'+n%1000).slice(-3);\n}\nvar pred=ms('PersistantTrackerPlugin.EstimatedLapTime_SessionBestBased') ||\n         ms('PersistantTrackerPlugin.EstimatedLapTime_AllTimeBestBased');\nvar best=ms('BestLapTime'),last=ms('LastLapTime');\n// Compare scored laps across all classes. Refresh at most once per second unless our best changes.\nfunction gridBest(best){\n if(!best){root.grid=false;root.checked=0;return false;}\n var now=Date.now();\n if(root.b===best && now>=root.checked && now-root.checked<1000)return root.grid;\n root.checked=now;root.grid=false;\n var raw='DataCorePlugin.GameRawData.Telemetry.';\n function number(v){return v==null||v===''||v===false?NaN:Number(v);}\n var session=number($prop(raw+'SessionNum')),player=number($prop(raw+'PlayerCarIdx'));\n if(!(session>=0 && session<99 && player>=0 && player<64))return false;\n var prefix='DataCorePlugin.GameRawData.SessionData.SessionInfo.Sessions'+('0'+(session+1)).slice(-2)+'.';\n if(number($prop(prefix+'SessionNum'))!==session)return false;\n var mine=0,fastest=Infinity;\n for(var i=1;i<=64;i++){\n  var row=prefix+'ResultsPositions'+('0'+i).slice(-2)+'.';\n  var seconds=number($prop(row+'FastestTime'));\n  if(!isFinite(seconds)){\n   if(isFinite(number($prop(row+'CarIdx'))))return false;\n   break;\n  }\n  if(seconds<=0)continue;\n  if(Math.round(seconds*1000)<best)return false;\n  if(seconds<fastest)fastest=seconds;\n  if(Math.round(seconds*1000)===best && number($prop(row+'CarIdx'))===player)mine=seconds;\n }\n root.grid=mine>0 && mine===fastest;\n return root.grid;\n}\nvar purple=gridBest(best);\nif(root.output && root.purple===purple && root.p===pred && root.b===best && root.l===last)return root.output;\nif(root.l!==last)root.last=fmt(last);\nif(root.b!==best)root.best=fmt(best);\nif(root.p!==pred)root.pred=fmt(pred);\nroot.purple=purple;root.p=pred;root.l=last;root.b=best;\nvar p=!pred||!best||pred===best?'N':pred<best?'G':'Y';\nvar l=!last||!best?'N':last<=best?'G':'Y';\nif(purple&&last===best)l='P';\nroot.output=p+l+(purple?'P':'N')+root.pred+'|'+root.last+'|'+root.best;\nreturn root.output;"
         }
       }
     ]
@@ -5736,7 +5737,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.35.0",
+    "DashboardVersion": "1.36.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
