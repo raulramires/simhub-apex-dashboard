@@ -31,7 +31,7 @@ internal static class Setup {
         dir=Path.GetFullPath(dir);
         if(!File.Exists(Path.Combine(dir,"SimHubWPF.exe"))||!File.Exists(Path.Combine(dir,"SimHub.Plugins.dll")))
             throw new IOException("Select the SimHub folder containing SimHubWPF.exe.");
-        if(!dt&&!way&&!plugin)throw new IOException("Choose a dashboard or Apex Fuel.");
+        if(!dt&&!way&&!plugin)throw new IOException("Choose a dashboard or Apex Dashboard.");
         var files=new Dictionary<string,byte[]>();
         if(dt)AddDash(files,"Apex DT8","DT8");
         if(way)AddDash(files,"Apex Waykron 7","Waykron");
@@ -93,7 +93,7 @@ internal static class Setup {
         var browse=new Button{Left=432,Top=96,Width=100,Height=30,Text="Browse…",FlatStyle=FlatStyle.Flat};
         browse.Click+=delegate{using(var b=new FolderBrowserDialog()){b.SelectedPath=location.Text;if(b.ShowDialog(f)==DialogResult.OK)location.Text=b.SelectedPath;}};
         var boxes=new List<CheckBox>();
-        foreach(var text in new[]{"Apex DT8     1280 × 400","Apex Waykron 7     1024 × 600","Apex Fuel     Shared five-lap history","Exo 2 Bold     Install for this Windows user"}){
+        foreach(var text in new[]{"Apex DT8     1280 × 400","Apex Waykron 7     1024 × 600","Apex Dashboard     Driver, theme and fuel","Exo 2 Bold     Install for this Windows user"}){
             var box=new CheckBox{Left=28,Width=505,Top=148+boxes.Count*32,Text=text,Checked=true};
             boxes.Add(box);f.Controls.Add(box);
         }
@@ -108,7 +108,7 @@ internal static class Setup {
             try{
                 if(Process.GetProcessesByName("SimHubWPF").Length>0)throw new IOException("Exit SimHub from its tray icon and try again.");
                 string backup=Install(location.Text.Trim().Trim('"'),boxes[0].Checked,boxes[1].Checked,boxes[2].Checked);
-                string msg="Installation complete. Start SimHub."+(boxes[2].Checked?" Enable Apex Fuel when prompted.":"")+"\nOpen the dashboard settings in Dash Studio to personalize the driver.";
+                string msg="Installation complete. Start SimHub."+(boxes[2].Checked?" Enable Apex Dashboard when prompted.":"")+(boxes[2].Checked?"\nOpen Apex Dashboard in the sidebar and save your profile.":"\nEdit your driver in Dash Studio.");
                 if(backup!="")msg+="\n\nBackup folder\n"+backup;
                 if(boxes[3].Checked)try{FontInstall();}catch(Exception err){msg+="\n\nInstall Exo 2 Bold separately. "+err.Message;}
                 MessageBox.Show(f,msg,"Apex setup");f.Close();

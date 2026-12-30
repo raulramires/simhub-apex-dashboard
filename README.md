@@ -36,8 +36,8 @@ The previews use sample telemetry. On both displays, **TIME LEFT** is the sessio
 1. Install [SimHub](https://www.simhubdash.com/download-2/) and exit it completely, including the system tray icon.
 2. Download and open [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe). This unsigned installer works offline. Its [source code](Installer/Setup.cs) is included.
 3. Check the SimHub folder. Use **Browse** to select the folder containing `SimHubWPF.exe` if needed.
-4. Select one or both dashboards. Leave **Apex Fuel** selected to keep fuel history between sessions. Select **Exo 2 Bold** if the font is missing.
-5. Click **Install selected**. Start SimHub, enable **Apex Fuel** when prompted and select iRacing.
+4. Select one or both dashboards. Leave **Apex Dashboard** selected for a shared driver profile, color theme and fuel settings. Select **Exo 2 Bold** if the font is missing.
+5. Click **Install selected**. Start SimHub, enable **Apex Dashboard** when prompted and select iRacing.
 6. Open **Dash Studio** to preview the dashboard. In **Devices**, open your display’s configuration and choose the matching Apex dashboard. Setup leaves existing device assignments in place.
 
 ### Manual installation
@@ -49,11 +49,15 @@ Already have SimHub and prefer to import a single dashboard? Download the matchi
 | SIMDT DT8 | 1280 × 400 | [Apex DT8](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex%20DT8.simhubdash) |
 | Waykron 7 | 1024 × 600 | [Apex Waykron 7](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex%20Waykron%207.simhubdash) |
 
-Standalone packages calculate fuel consumption from the current session. To add persistence later, close SimHub and run Apex Setup with only **Apex Fuel** selected.
+Standalone packages calculate fuel consumption from the current session. To add persistence later, close SimHub and run Apex Setup with only **Apex Dashboard** selected.
 
 ## Customization
 
-In **Dash Studio**, find **Apex DT8** or **Apex Waykron 7** and open that dashboard’s settings. Each dashboard has its own profile. Change the fields below and preview the standby screen before driving.
+Open **Apex Dashboard** in SimHub’s left sidebar. Keep **Use one driver profile and theme on both displays** checked, enter your details and click **Save settings**. Both dashboards read the same profile. You can change it without opening Dash Studio.
+
+If you upgraded from Apex Fuel, the plugin keeps the same DLL and history file. If the new sidebar entry is hidden, open **Additional plugins** and enable **Apex Dashboard** in the main menu. Upgrade the dashboard packages too. Shared settings require DT8 v1.34 or Waykron 7 v1.17 or later.
+
+To use separate profiles, clear the sharing checkbox and save. You can then change each dashboard’s own settings in **Dash Studio**. This also works without the plugin.
 
 | Setting | What to enter or select | Default |
 | --- | --- | --- |
@@ -64,11 +68,22 @@ In **Dash Studio**, find **Apex DT8** or **Apex Waykron 7** and open that dashbo
 
 The name, number and flag appear on standby alongside the local clock. The theme applies to both screens. Warning colors stay consistent across themes. For layout edits, open the dashboard in the Dash Studio editor and save a separate copy before updating Apex.
 
+### Fuel settings in the sidebar
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| Keep fuel history between sessions | On | Turn off to start a session-only average. Existing history stays on disk. |
+| Rolling average | 5 laps | Choose 1–10 valid laps. The label follows your selection, such as 3L AVG. |
+| Low fuel warning | 10 L | Set to 0 to disable the warning. |
+| Extra fuel included in TO ADD | 0 L | Add a reserve to the estimated fuel requirement before subtracting fuel on board. |
+
+Profile settings are saved locally in `PluginsData/Common/ApexDashboard.json` inside SimHub. The fuel settings apply to both displays even when the driver profiles are separate.
+
 ## What Apex Fuel does
 
-**Apex Fuel is an optional SimHub plugin that remembers how much fuel you use per lap.** It shares one rolling average between the DT8 and Waykron 7. Both dashboards use that average to estimate **LAPS LEFT** and, during a race, **TO ADD**. The plugin never changes your pit service settings.
+**Apex Fuel is the fuel calculator in the optional Apex Dashboard plugin.** It shares one rolling average between the DT8 and Waykron 7. Both dashboards use that average to estimate **LAPS LEFT** and, during a race, **TO ADD**. The plugin never changes your pit service settings.
 
-For example, if yesterday’s five valid laps averaged **2.75 L/lap**, you can start today’s race with that estimate in the same car on the same track layout. The label tells you where the average comes from.
+With the default five-lap window, if yesterday’s five valid laps averaged **2.75 L/lap**, you can start today’s race with that estimate in the same car on the same track layout. The label tells you where the average comes from.
 
 1. **HIST AVG** — You start with saved laps from previous sessions.
 2. **MIX AVG** — Each new valid lap joins the average. Once there are five samples, the oldest drops out as each new one comes in.
@@ -78,9 +93,9 @@ For example, if yesterday’s five valid laps averaged **2.75 L/lap**, you can s
 
 ### What gets saved
 
-The plugin keeps up to five fuel consumption values per car and track layout from iRacing practice and race sessions. It skips qualifying, formation, pit, refueling, invalidated and full-course caution laps.
+The plugin keeps the selected number of fuel consumption values per car and track layout from iRacing practice and race sessions. It skips qualifying, formation, pit, refueling, invalidated and full-course caution laps.
 
-After each valid lap, Apex Fuel saves the updated history in the background to `PluginsData/Common/ApexFuelHistory.json` inside the SimHub folder. It also keeps a `.bak` backup. To check whether the plugin is saving data, open **Available properties** in SimHub and search for `ApexFuel.Status`.
+When persistence is enabled, Apex Fuel saves the updated history in the background to `PluginsData/Common/ApexFuelHistory.json` inside the SimHub folder. It also keeps a `.bak` backup. To check whether the plugin is saving data, open **Available properties** in SimHub and search for `ApexFuel.Status`.
 
 ## Features
 
@@ -96,14 +111,14 @@ After each valid lap, Apex Fuel saves the updated history in the background to `
 
 | Readout | How to read it |
 | --- | --- |
-| **FUEL (L)** | Litres in the tank. The panel warns you below 10 L. |
+| **FUEL (L)** | Litres in the tank. The panel warns you below 10 L by default. |
 | **TO ADD** | Estimated extra litres needed to finish the race. Red means fuel is needed. Green `+0.00` means the current estimate is covered. |
 | **HIST AVG** | Litres per lap from saved history for this car and track layout. |
 | **MIX AVG** | New valid laps are replacing older laps in the rolling average. |
-| **5L AVG** | Average of up to five valid laps from the current session. With no history, it starts after the first full valid lap. |
+| **5L AVG** | Average of up to five valid laps from the current session at the default setting. With no history, it starts after the first full valid lap. |
 | **LAPS LEFT** | Fuel in the tank divided by the current litres-per-lap average. |
 
-**TO ADD** multiplies estimated laps remaining by average consumption, then subtracts the fuel on board. For example, 10 laps at 2.70 L/lap with 20 L in the tank gives **+7.00 L**. The estimate includes the remaining fraction of the current lap and has no extra safety margin. It does not change your pit service settings.
+**TO ADD** multiplies estimated laps remaining by average consumption, then subtracts the fuel on board. For example, 10 laps at 2.70 L/lap with 20 L in the tank gives **+7.00 L**. The estimate includes the remaining fraction of the current lap and adds your configured reserve. With a 2 L reserve, this example becomes **+9.00 L**. It does not change your pit service settings.
 
 See [What Apex Fuel does](#what-apex-fuel-does) for how the average carries over between sessions.
 
@@ -133,7 +148,7 @@ The pit panel replaces gear and speed when the limiter is active or the car ente
 | --- | --- |
 | Standby stays visible | Check that iRacing is selected and SimHub is receiving live telemetry. |
 | Fuel or timing shows `—` | Complete a valid timed lap. TO ADD also needs a race and enough data to estimate the finish. |
-| No fuel history after restarting | Check that Apex Fuel is enabled and inspect `ApexFuel.Status` in SimHub’s **Available properties**. |
+| No fuel history after restarting | Check that Apex Dashboard and fuel history are enabled and inspect `ApexFuel.Status` in SimHub’s **Available properties**. |
 | Text looks crowded | Install Exo 2 Bold and restart SimHub. Check that the dashboard matches the display resolution. |
 | A control or pit distance is missing | The car or session may not supply the required telemetry. |
 
@@ -145,7 +160,7 @@ Close SimHub and run the latest installer to update. Setup backs up files it rep
 
 ## Building and testing
 
-With SimHub installed under Program Files (x86), run `./Installer/build.ps1` in PowerShell, then `./Installer/Test.ps1`. The build uses both public dashboard packages and compiles Apex Fuel against the local SimHub libraries. The test exercises the installer in a temporary directory without registering fonts.
+With SimHub installed under Program Files (x86), run `./Installer/build.ps1` in PowerShell, then `./Installer/Test.ps1`. The build uses both public dashboard packages and compiles Apex Dashboard against the local SimHub libraries. The test exercises the installer in a temporary directory without registering fonts. Run `./Apex-Fuel/TestProfile.ps1` to test saving profiles and rolling averages, and `node Apex-Fuel/test-dashboard.cjs` to check both dashboard integrations.
 
 ## Credits and licenses
 
