@@ -33,6 +33,30 @@ for(const name of ['Apex DT8','Apex Waykron 7']){
  const dc=field('Live session delta','TextColor')
  for(const v of [-1,1]){data['PersistantTrackerPlugin.SessionBestLiveDeltaSeconds']=v;assert.equal(dc(),v>0?'#FFFF3030':green)}
  const raw=(key,v)=>data['DataCorePlugin.GameRawData.Telemetry.'+key]=v
+ const bc=field('Best lap time','TextColor')
+ const prefix='DataCorePlugin.GameRawData.SessionData.SessionInfo.Sessions02.'
+ raw('SessionNum',1);raw('PlayerCarIdx',0)
+ data[prefix+'SessionNum']='1'
+ data[prefix+'ResultsPositions01.CarIdx']='0'
+ data[prefix+'ResultsPositions01.FastestTime']='100.5000'
+ data[prefix+'ResultsPositions02.CarIdx']='12'
+ data[prefix+'ResultsPositions02.FastestTime']='101.0000'
+ const now=Date.now
+ let clock=100000
+ Date.now=()=>clock
+ try {
+  data.BestLapTime=data.LastLapTime=0;update()
+  data.BestLapTime=data.LastLapTime=100.5;update()
+  assert.deepEqual([bc(),lc(),pc()],['#FFCB70FF','#FFCB70FF',neutral])
+  data.LastLapTime=101;update()
+  assert.deepEqual([bc(),lc()],[ '#FFCB70FF',yellow ])
+  assert.equal(reads[prefix+'ResultsPositions01.FastestTime'],1)
+  data[prefix+'ResultsPositions02.FastestTime']='100.4999'
+  clock+=1000;update();assert.equal(bc(),neutral)
+  data[prefix+'ResultsPositions02.FastestTime']='101'
+  raw('PlayerCarIdx',12);clock+=1000;update();assert.equal(bc(),neutral)
+  raw('PlayerCarIdx',0);raw('SessionNum',2);clock+=1000;update();assert.equal(bc(),neutral)
+ }finally{Date.now=now}
  raw('OnPitRoad',true)
  for(const v of [null,0,false,'false']){raw('IsOnTrack',v);assert.equal(pit(),'')}
  raw('IsOnTrack',true);assert.equal(pit()[0],'F')

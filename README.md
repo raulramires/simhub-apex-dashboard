@@ -134,7 +134,7 @@ The following features apply to the iRacing layouts. See [Apex Rally](#apex-rall
 
 - **Race header** shows position, current lap, live delta against your session best and time remaining. In timed races, `12/~28` means lap 12 of roughly 28, estimated from your best lap, current progress and remaining time. The LAP estimate rounds up (15.1 becomes 16), while LAPS LEFT keeps one decimal of fuel range.
 - **Live delta** shows gains in green and losses in red, to the nearest millisecond.
-- **PRED, LAST and BEST** show predicted, previous and session-best lap times. A faster prediction is green and a slower one is yellow. The last lap turns green when it matches or sets your best, and yellow when slower. PRED uses SimHub’s session estimate first, then its all-time estimate for the car and track when available. Without a session best, the prediction stays neutral. Missing times display `--:--:---`.
+- **PRED, LAST and BEST** show predicted, previous and session-best lap times. A faster prediction is green and a slower one is yellow. The last lap turns green when it matches or sets your best, and yellow when slower. PRED uses SimHub’s session estimate first, then its all-time estimate for the car and track when available. Without a session best, the prediction stays neutral. BEST turns purple when your scored time leads the entire iRacing grid across all classes. LAST also turns purple if it matches that time. Missing times display `--:--:---`.
 - **Center panel** shows gear, speed in km/h and your personal incident count. Fixed-width digits keep changing values aligned.
 - **Flag alerts** temporarily replace the delta. Supported signals are red, black, orange, yellow, checkered, blue, white and green.
 
