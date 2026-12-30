@@ -19,7 +19,73 @@ class TestProfile {
  static T Field<T>(StackPanel body,int index,int side) where T:Control{
   return (T)((StackPanel)((UniformGrid)body.Children[index]).Children[side]).Children[1];
  }
+ class RallyData:GameReaderCommon.StatusDataBase {
+  public object packet;
+  public override object GetRawDataObject(){return packet;}
+ }
+ static void CheckReplays(){
+  foreach(string game in new[]{"EAWRC23","CodemastersDirtRally2"}){
+   string root=Path.Combine(@"C:\Program Files (x86)\SimHub\Replays",game);
+   if(!Directory.Exists(root))continue;
+   foreach(string path in Directory.GetFiles(root,"*.telemetry.json")){
+    var plugin=new ApexFuel();
+    var sample=new RallyData();
+    var data=new GameReaderCommon.GameData{GameName=game,GameReplay=true,NewData=sample};
+    typeof(GameReaderCommon.GameData).GetProperty("GameRunning").SetValue(data,true,null);
+    var timing=(RallyTiming)typeof(ApexFuel).GetField("rally",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(plugin);
+    for(int pass=1;pass<=2;pass++){
+     timing.Reset();
+     int frames=0,alerts=0,starts=0;
+     using(var input=new BinaryReader(File.OpenRead(path))){
+      if(new string(input.ReadChars(4))!="FF01")continue;
+      input.BaseStream.Position=10009;
+      while(input.BaseStream.Position+5<=input.BaseStream.Length){
+       int type=input.ReadByte(),n=input.ReadInt32();
+       if(n<0||n>input.BaseStream.Length-input.BaseStream.Position)break;
+       if(type!=1||frames++%3!=0){input.BaseStream.Position+=n;continue;}
+       using(var stream=new System.IO.Compression.DeflateStream(new MemoryStream(input.ReadBytes(n)),System.IO.Compression.CompressionMode.Decompress))
+       using(var text=new StreamReader(stream)){
+        sample.packet=Newtonsoft.Json.JsonConvert.DeserializeObject(text.ReadToEnd(),game=="EAWRC23"?typeof(CodemastersReader.WRC23.WRC23TelemetryContainer):typeof(CodemastersReader.TelemetryPacket));
+       }
+       string before=timing.Delta,prior=timing.Cue;
+       plugin.DataUpdate(null,ref data);
+       if(before==""&&timing.Delta!="")alerts++;
+       if(prior==""&&timing.Cue=="GO")starts++;
+      }
+     }
+     Console.WriteLine("{0} {1} frames pass {2}, GO {3}, deltas {4}",game,frames,pass,starts,alerts);
+    }
+   }
+  }
+ }
+ static void TestRally(){
+  var r=new RallyTiming();
+  Action<double,double,double,int> tick=(t,m,s,ms)=>r.Tick(true,false,"stage","car",1,1,4000,t,m,s,ms,true,true);
+  tick(0,0,0,0);r.Arm();
+  for(int i=0;i<5;i++){tick(0,0,0,i*1000);Assert(r.Cue==(5-i).ToString());}
+  tick(0,0,0,5000);Assert(r.Cue=="");
+  tick(.01,0,0,5100);Assert(r.Cue=="GO");
+  tick(.7,4,0,5800);Assert(r.Cue=="");
+  tick(40,995,0,0);tick(40.1,1000,40,0);Assert(r.Delta=="");
+  tick(0,0,0,0);tick(39,995,0,0);tick(39.1,1000,39,0);Assert(r.Delta=="-1.00");
+  tick(42.11,1100,39,0);Assert(r.Delta=="");
+  tick(0,0,0,0);tick(41,995,0,0);tick(41.1,1000,41,0);Assert(r.Delta=="+2.00");
+  r.Pause();Assert(r.Delta=="");
+  Action<double,double> dirt=(t,m)=>r.Tick(false,false,"stage","car",0,0,4000,t,m,0,0,true,true);
+  dirt(39.9,998);dirt(40.1,1002);Assert(r.Delta=="");
+  dirt(38.9,998);dirt(39.1,1002);Assert(r.Delta=="-1.00");
+  dirt(0,0);dirt(10,0);Assert(r.Cue==""&&r.Delta=="");
+  dirt(10.7,2);Assert(r.Cue=="");
+  dirt(0,0);r.Arm();dirt(0,0);Assert(r.Cue=="5");
+  dirt(.016,0);Assert(r.Cue=="GO");
+  dirt(.66,2);Assert(r.Cue=="");
+  dirt(0,0);r.Arm();dirt(0,0);dirt(10,0);Assert(r.Cue=="");
+  dirt(48.9,998);dirt(49.1,1002);Assert(r.Delta=="+10.00");
+  Console.WriteLine("Rally countdown, start, split comparisons, restart and expiry passed");
+ }
  static void Run(){
+  TestRally();
+  if(Environment.GetEnvironmentVariable("APEX_TEST_REPLAYS")=="1")CheckReplays();
   string folder=Path.Combine(Path.GetTempPath(),"ApexTest-"+Guid.NewGuid());
   var plugin=new ApexFuel();plugin.configPath=Path.Combine(folder,"profile.json");
   plugin.settings=Profile.Load(plugin.configPath);
@@ -33,10 +99,13 @@ class TestProfile {
   Field<ComboBox>(body,8,0).SelectedIndex=2;
   Field<TextBox>(body,8,1).Text="8,5";
   ((TextBox)((StackPanel)body.Children[9]).Children[1]).Text="1.2";
-  var save=(Button)body.Children[11];
+  Field<ComboBox>(body,12,0).SelectedIndex=2;
+  Field<CheckBox>(body,12,1).IsChecked=false;
+  var save=(Button)body.Children[15];
   save.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-  Console.WriteLine(((TextBlock)body.Children[12]).Text);
+  Console.WriteLine(((TextBlock)body.Children[16]).Text);
   var p=Profile.Load(plugin.configPath);
+  Assert(p.RallyShift==2&&!p.RallyStart&&p.RallySplits);
   Assert(p.DriverName=="Test Driver"&&p.DriverNumber=="007"&&p.Theme=="carbon"&&p.Country=="jp"&&p.Laps==3&&p.FuelOptions=="8.5|1.2");
   Field<TextBox>(body,3,1).Text="abc";
   save.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));

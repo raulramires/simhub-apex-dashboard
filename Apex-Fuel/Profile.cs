@@ -18,7 +18,8 @@ internal sealed class Choice {
 internal sealed class Profile {
  public bool Shared=true, Persistent=true;
  public string DriverName="DRIVER NAME", DriverNumber="00", Country="checkered", Theme="original";
- public int Laps=5;
+ public int Laps=5, RallyShift=0;
+ public bool RallyStart=true,RallySplits=true;
  public double Low=10, Margin=0;
  [JsonIgnore] public string FuelOptions;
  public void Validate(){
@@ -27,6 +28,7 @@ internal sealed class Profile {
   if(!System.Text.RegularExpressions.Regex.IsMatch(DriverNumber??"", @"^[0-9]{1,3}$"))throw new ArgumentException("Use one to three digits for the driver number.");
   if(!ApexFuel.Flags.Any(x=>x.Key==Country)||!ApexFuel.Themes.Any(x=>x.Key==Theme))throw new ArgumentException("Select a flag and theme.");
   if(Laps<1||Laps>10||!(Low>=0&&Low<=200)||!(Margin>=0&&Margin<=200))throw new ArgumentException("Use 1 to 10 laps and 0 to 200 litres.");
+  if(RallyShift<0||RallyShift>2)RallyShift=0;
   FuelOptions=Low.ToString("R",CultureInfo.InvariantCulture)+"|"+Margin.ToString("R",CultureInfo.InvariantCulture);
  }
  public static Profile Load(string path){
@@ -118,15 +120,23 @@ internal sealed class DashboardPanel : UserControl {
   Row("Rolling average (laps)",laps,"Low fuel warning (L)",warn);
   body.Children.Add(Field("Extra fuel included in TO ADD (L)",margin));
   body.Children.Add(Text("Disabling history starts a fresh average and leaves saved laps on disk. A warning threshold of 0 disables the warning.",13,Muted));
+  body.Children.Add(Text("Rally",20,Brushes.White));
+  var shift=new ComboBox{ItemsSource=new[]{"Classic","Full red","Flash"},SelectedIndex=cfg.RallyShift};
+  var start=new CheckBox{Content="Countdown and GO",Foreground=Brushes.White,IsChecked=cfg.RallyStart};
+  var splits=new CheckBox{Content="Show split differences",Foreground=Brushes.White,IsChecked=cfg.RallySplits};
+  Row("Shift alert",shift,"Stage start",start);
+  body.Children.Add(splits);
+  body.Children.Add(Text("Map RallyCountdown in Controls and events. Press at the first five-second call. GO follows the game clock. WRC compares sectors and DiRT Rally 2.0 compares 1 km checkpoints while SimHub stays open.",13,Muted));
   var status=Text(plugin.warning,14,Muted);
   var save=new Button{Content="Save settings",FontWeight=FontWeights.Bold,MinHeight=38,Width=160,HorizontalAlignment=HorizontalAlignment.Left,Margin=new Thickness(0,12,0,6)};
   save.Click+=delegate{
    try{
     var next=new Profile{Shared=share.IsChecked==true,DriverName=name.Text,DriverNumber=number.Text.Trim(),
      Country=(string)country.SelectedValue,Theme=(string)theme.SelectedValue,Persistent=persist.IsChecked==true,
+     RallyShift=shift.SelectedIndex,RallyStart=start.IsChecked==true,RallySplits=splits.IsChecked==true,
      Laps=laps.SelectedIndex+1,Low=Litres(warn.Text),Margin=Litres(margin.Text)};
     next.Save(plugin.configPath);plugin.settings=next;plugin.warning="";
-    status.Text="Settings saved for both dashboards.";status.Foreground=Accent;
+    status.Text="Settings saved for all dashboards.";status.Foreground=Accent;
    }catch(Exception e){status.Text=e.Message;status.Foreground=Brushes.Salmon;}
   };
   body.Children.Add(save);body.Children.Add(status);

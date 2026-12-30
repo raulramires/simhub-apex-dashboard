@@ -3,10 +3,10 @@ $ErrorActionPreference='Stop'
 $sim='C:\Program Files (x86)\SimHub'
 $csc="$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 $wpf="$env:windir\Microsoft.NET\Framework64\v4.0.30319\WPF"
-$refs=@("/r:$sim\SimHub.Plugins.dll","/r:$sim\GameReaderCommon.dll","/r:$sim\Newtonsoft.Json.dll","/r:$sim\SimHub.Logging.dll","/r:$wpf\WindowsBase.dll","/r:$wpf\PresentationCore.dll","/r:$wpf\PresentationFramework.dll","/r:System.Xaml.dll")
+$refs=@("/r:$sim\CodemastersReader.dll","/r:$sim\SimHub.Plugins.dll","/r:$sim\GameReaderCommon.dll","/r:$sim\Newtonsoft.Json.dll","/r:$sim\SimHub.Logging.dll","/r:$wpf\WindowsBase.dll","/r:$wpf\PresentationCore.dll","/r:$wpf\PresentationFramework.dll","/r:System.Xaml.dll")
 $temp=New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
 $choices=(Get-Content "$PSScriptRoot\..\Apex DT8\Apex DT8.djson" -Raw -Encoding UTF8|ConvertFrom-Json).SettingsBuilder.Settings
 $choices[0].Options|ConvertTo-Json|Set-Content "$temp\themes.json" -Encoding UTF8
 $choices[3].Options|ConvertTo-Json|Set-Content "$temp\flags.json" -Encoding UTF8
-& $csc /nologo /optimize+ /target:library "/out:$OutputPath" @refs "/resource:$temp\themes.json,Themes" "/resource:$temp\flags.json,Flags" "$PSScriptRoot\ApexFuel.cs" "$PSScriptRoot\Profile.cs"
+& $csc /nologo /optimize+ /target:library "/out:$OutputPath" @refs "/resource:$temp\themes.json,Themes" "/resource:$temp\flags.json,Flags" "$PSScriptRoot\ApexFuel.cs" "$PSScriptRoot\Profile.cs" "$PSScriptRoot\Rally.cs"
 if($LASTEXITCODE){throw 'Plugin build failed'}

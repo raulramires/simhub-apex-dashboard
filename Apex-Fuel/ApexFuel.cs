@@ -8,7 +8,7 @@ using GameReaderCommon;
 using SimHub.Plugins;
 
 namespace Apex {
-[PluginDescription("Shared driver profile, color theme and iRacing fuel strategy")]
+[PluginDescription("Shared driver profile, rally telemetry and iRacing fuel strategy")]
 [PluginName("Apex Dashboard")]
 [PluginAuthor("Apex")]
 public sealed partial class ApexFuel : IPlugin, IDataPlugin, IWPFSettingsV2 {
@@ -23,6 +23,7 @@ public sealed partial class ApexFuel : IPlugin, IDataPlugin, IWPFSettingsV2 {
  public void Init(PluginManager manager){
   PluginManager=manager;
   RegisterSettings();
+  RegisterRally(manager);
   db=new History(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"PluginsData","Common","ApexFuelHistory.json"));
   this.AttachDelegate(name:"Sample",valueProvider:()=>sample);
   this.AttachDelegate(name:"Status",valueProvider:()=>settings.Persistent?db.Status:"Session only");
@@ -38,6 +39,8 @@ public sealed partial class ApexFuel : IPlugin, IDataPlugin, IWPFSettingsV2 {
  }
  public void DataUpdate(PluginManager manager, ref GameData data){
   var d=data.NewData;
+  if(data.GameName=="EAWRC23"||data.GameName=="CodemastersDirtRally2") UpdateRally(ref data);
+  else if(rally.Active)rally.Reset();
   if(!data.GameRunning || d==null || data.GameReplay || d.Spectating || d.IsGameReplay ||
      !string.Equals(data.GameName,"IRacing",StringComparison.OrdinalIgnoreCase)){
    active=false;sample="";return;
