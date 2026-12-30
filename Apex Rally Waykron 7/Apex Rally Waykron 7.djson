@@ -294,7 +294,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
           "IsRectangleItem": true,
-          "Name": "Green edges - 85%",
+          "Name": "RPM 75%",
           "Left": 0,
           "Top": 0,
           "Width": 1024,
@@ -307,7 +307,7 @@
             "BackgroundColor": {
               "Mode": 2,
               "Formula": {
-                "Expression": "if([variable.RallyShift] % 4 >= 1,'#FF228B22','#FF000000')"
+                "Expression": "if([variable.RallyShift]=7,'#FFCC0000',if([variable.RallyShift]>=1,'#FF106031','#FF000000'))"
               }
             }
           }
@@ -315,10 +315,10 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
           "IsRectangleItem": true,
-          "Name": "Yellow bands - 90%",
-          "Left": 152,
+          "Name": "RPM 80%",
+          "Left": 68,
           "Top": 0,
-          "Width": 720,
+          "Width": 888,
           "Height": 600,
           "Visible": true,
           "RenderingSkip": 0,
@@ -328,7 +328,7 @@
             "BackgroundColor": {
               "Mode": 2,
               "Formula": {
-                "Expression": "if([variable.RallyShift] % 4 >= 2,'#FFFFCA01','#FF000000')"
+                "Expression": "if([variable.RallyShift]=7,'#FFCC0000',if([variable.RallyShift]>=2,'#FF228B22','#FF000000'))"
               }
             }
           }
@@ -336,7 +336,70 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
           "IsRectangleItem": true,
-          "Name": "Red center - shift",
+          "Name": "RPM 85%",
+          "Left": 137,
+          "Top": 0,
+          "Width": 750,
+          "Height": 600,
+          "Visible": true,
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "BackgroundColor": "#FF000000",
+          "Bindings": {
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if([variable.RallyShift]=7,'#FFCC0000',if([variable.RallyShift]>=3,'#FF35D059','#FF000000'))"
+              }
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "Name": "RPM 90%",
+          "Left": 205,
+          "Top": 0,
+          "Width": 614,
+          "Height": 600,
+          "Visible": true,
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "BackgroundColor": "#FF000000",
+          "Bindings": {
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if([variable.RallyShift]=7,'#FFCC0000',if([variable.RallyShift]>=4,'#FFFFCA01','#FF000000'))"
+              }
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "Name": "RPM 95%",
+          "Left": 274,
+          "Top": 0,
+          "Width": 476,
+          "Height": 600,
+          "Visible": true,
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "BackgroundColor": "#FF000000",
+          "Bindings": {
+            "BackgroundColor": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if([variable.RallyShift]=7,'#FFCC0000',if([variable.RallyShift]>=5,'#FFFF8000','#FF000000'))"
+              }
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+          "IsRectangleItem": true,
+          "Name": "RPM 100%",
           "Left": 342,
           "Top": 0,
           "Width": 340,
@@ -349,7 +412,7 @@
             "BackgroundColor": {
               "Mode": 2,
               "Formula": {
-                "Expression": "if([variable.RallyShift] >= 4,'#FFCC0000','#FF000000')"
+                "Expression": "if([variable.RallyShift]=7,'#FFCC0000',if([variable.RallyShift]>=6,'#FFCC0000','#FF000000'))"
               }
             }
           }
@@ -384,6 +447,12 @@
                 "Expression": "[CurrentLapTime]"
               },
               "FormatString": "m\\:ss\\.ff"
+            },
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.SplitText]=''"
+              }
             }
           }
         },
@@ -411,6 +480,12 @@
               "Mode": 2,
               "Formula": {
                 "Expression": "[Gear]"
+              }
+            },
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.StartCue]=''"
               }
             }
           }
@@ -445,6 +520,85 @@
                 "Expression": "[SpeedKmh]"
               },
               "FormatString": "0"
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Name": "Start cue",
+          "Left": 0,
+          "Top": 0,
+          "Width": 1024,
+          "Height": 600,
+          "Visible": false,
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Font": "Exo 2",
+          "FontWeight": "Bold",
+          "FontSize": 400,
+          "Text": "5",
+          "TextColor": "#FFF7FBFF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#00000000",
+          "Bindings": {
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.StartCue]<>''"
+              }
+            },
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.StartCue]"
+              }
+            }
+          }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+          "IsTextItem": true,
+          "Name": "Split difference",
+          "Left": 0,
+          "Top": 0,
+          "Width": 1024,
+          "Height": 100,
+          "Visible": false,
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 0,
+          "Font": "Exo 2",
+          "FontWeight": "Bold",
+          "FontSize": 70,
+          "Text": "-1.25",
+          "TextColor": "#FFF7FBFF",
+          "HorizontalAlignment": 1,
+          "VerticalAlignment": 1,
+          "BackgroundColor": "#FF000000",
+          "UseMonospacedText": true,
+          "CharWidth": 44,
+          "SpecialChars": ".",
+          "SpecialCharsWidth": 20,
+          "Bindings": {
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.SplitText]<>''"
+              }
+            },
+            "Text": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.SplitText]"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var c=($prop('variable.SplitText')||'')[0];return c==='-'?'#FF35EF77':c==='+'?'#FFFFCA01':'#FFF7FBFF';"
+              }
             }
           }
         }
@@ -3028,7 +3182,27 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "var reached=$prop('CarSettings_RPMRedLineReached');\nvar red=(reached===true || reached===1 || reached==='1' || reached==='True' || reached==='true')?4:0;\nvar limit=Number($prop('CarSettings_RedLineRPM'));\nif(!(limit>0 && isFinite(limit))) return red;\nvar rpm=Number($prop('Rpms'));\nif(!(rpm>0 && isFinite(rpm))) return red;\nreturn red+(rpm*100>=limit*90?2:rpm*100>=limit*85?1:0);"
+          "Expression": "var reached=$prop('CarSettings_RPMRedLineReached');\nvar limit=Number($prop('CarSettings_RedLineRPM'));\nvar rpm=Number($prop('Rpms'));\nvar pct=limit>0 && rpm>0 && isFinite(limit) && isFinite(rpm)?rpm*100/limit:0;\nif(pct>=100 || reached===true || reached===1 || reached==='1' || reached==='True' || reached==='true'){\n var mode=Number($prop('ApexFuel.RallyShiftMode'));\n if(mode===2)return Math.floor(Date.now()/300)%2?7:0;\n return mode===1?7:6;\n}\nreturn pct>=95?5:pct>=90?4:pct>=85?3:pct>=80?2:pct>=75?1:0;"
+        }
+      },
+      {
+        "VariableName": "StartCue",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "return $prop('ApexFuel.RallyStart')||'';"
+        }
+      },
+      {
+        "VariableName": "SplitText",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "return $prop('ApexFuel.RallySplit')||'';"
         }
       }
     ]
@@ -3037,7 +3211,7 @@
     "Title": "Apex Rally Waykron 7",
     "Author": "Apex",
     "Description": "1024 x 600 | Rally timer, gear, speed and progressive shift lights",
-    "DashboardVersion": "1.0.0",
+    "DashboardVersion": "1.1.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
