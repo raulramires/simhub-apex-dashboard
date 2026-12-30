@@ -17,9 +17,8 @@ try {
   $csc="$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
   $temp=New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
   $dll=Join-Path $temp.FullName "ApexFuel.Plugin.dll"
-  & $csc /nologo /optimize+ /target:library "/out:$dll" "/r:$sim\SimHub.Plugins.dll" "/r:$sim\GameReaderCommon.dll" "/r:$sim\Newtonsoft.Json.dll" "/r:$sim\SimHub.Logging.dll" ..\Apex-Fuel\ApexFuel.cs
+  & ..\Apex-Fuel\compile.ps1 -OutputPath $dll
   if($LASTEXITCODE){throw 'Fuel build failed'}
   & $csc /nologo /optimize+ /target:winexe /out:..\packages\Apex-Setup.exe /r:System.IO.Compression.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll "/resource:..\packages\Apex DT8.simhubdash,DT8" "/resource:..\packages\Apex Waykron 7.simhubdash,Waykron" "/resource:$dll,Fuel" /resource:Exo2-Bold.ttf,Font /resource:OFL.txt,OFL.txt /resource:..\FLAG-LICENSE.txt,FLAG-LICENSE.txt /resource:..\LICENSE,LICENSE Setup.cs
   if($LASTEXITCODE){throw 'Installer build failed'}
 } finally {Pop-Location}
-

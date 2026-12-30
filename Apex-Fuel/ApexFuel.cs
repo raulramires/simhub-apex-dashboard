@@ -8,10 +8,10 @@ using GameReaderCommon;
 using SimHub.Plugins;
 
 namespace Apex {
-[PluginDescription("Rolling five-lap history by simulator, car and circuit layout")]
-[PluginName("Apex Fuel")]
+[PluginDescription("Shared driver profile, color theme and iRacing fuel strategy")]
+[PluginName("Apex Dashboard")]
 [PluginAuthor("Apex")]
-public sealed class ApexFuel : IPlugin, IDataPlugin {
+public sealed partial class ApexFuel : IPlugin, IDataPlugin, IWPFSettingsV2 {
  public PluginManager PluginManager {get;set;}
  internal History db;
  internal readonly Window window=new Window();
@@ -22,9 +22,10 @@ public sealed class ApexFuel : IPlugin, IDataPlugin {
  volatile string sample="";
  public void Init(PluginManager manager){
   PluginManager=manager;
+  RegisterSettings();
   db=new History(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"PluginsData","Common","ApexFuelHistory.json"));
   this.AttachDelegate(name:"Sample",valueProvider:()=>sample);
-  this.AttachDelegate(name:"Status",valueProvider:()=>db.Status);
+  this.AttachDelegate(name:"Status",valueProvider:()=>settings.Persistent?db.Status:"Session only");
  }
  public void End(PluginManager manager){if(db!=null)db.Flush();}
  const string Telemetry="DataCorePlugin.GameRawData.Telemetry.";
@@ -52,36 +53,50 @@ public sealed class ApexFuel : IPlugin, IDataPlugin {
   double p=Read(manager,Telemetry+"LapDistPct"), time=Read(manager,Telemetry+"SessionTime"), n=Read(manager,Telemetry+"SessionNum");
   if(!(p>=0&&p<=1&&time>=0&&n>=0&&d.Fuel>=0&&d.Fuel<10000)){window.Break();sample="";return;}
   string config=string.IsNullOrWhiteSpace(d.TrackConfig)?(d.TrackNameWithConfig??d.TrackIdWithConfig??""):d.TrackConfig;
+  var cfg=settings;
   if(!active||session!=data.SessionId||number!=(int)n||kind!=mode||car!=d.CarModel||track!=d.TrackName||layout!=config||game!=data.GameName||window.Rewind(time,d.CurrentLap)){
    game=data.GameName;session=data.SessionId;number=(int)n;kind=mode;car=d.CarModel;track=d.TrackName;layout=config;
    key=string.Join(" | ",game,car,track,layout);
-   window.Start(db.Get(key));active=true;
+   window.Start(cfg.Persistent?db.Get(key):new double[0],cfg.Laps,cfg.Persistent);active=true;
+  }else if(window.Persistent!=cfg.Persistent){
+   window.Start(cfg.Persistent?db.Get(key):new double[0],cfg.Laps,cfg.Persistent);
+  }else if(window.Limit!=cfg.Laps){
+   window.Resize(cfg.Laps);
   }
   bool blocked=d.LapInvalidated||d.IsInPitLane!=0||d.IsInPit!=0||d.Flag_FullCourseCaution!=0||d.Flag_OneLapToGreen!=0||d.Flag_Red!=0;
   if(race){
    var state=manager.GetPropertyValue("DataCorePlugin.GameRawData.Telemetry.SessionState");
    if(state==null || (state is string ? ((string)state!="4"&&!((string)state).EndsWith("Racing",StringComparison.OrdinalIgnoreCase)) : Convert.ToInt32(state)!=4))blocked=true;
   }
-  if(window.Tick(time,d.CurrentLap,p,d.Fuel,blocked))db.Save(key,window.Copy());
+  if(window.Tick(time,d.CurrentLap,p,d.Fuel,blocked)&&cfg.Persistent)db.Save(key,window.Copy());
   sample=window.Output;
  }
 }
 internal sealed class Window {
- readonly double[] values=new double[5];
+ readonly double[] values=new double[10];
+ internal int Limit=5;
+ internal bool Persistent=true;
  int count,current,lap;
  double start,prev,fuel,time;
  bool skip;
  internal string Output="";
  internal void Break(){prev=-1;start=double.NaN;skip=true;}
  internal bool Rewind(double t,int l){return prev>=0&&(t<time-0.5||l<lap);}
- internal void Start(double[] saved){
-  Break();count=saved.Length;current=0;Array.Copy(saved,values,count);Publish();
+ internal void Start(double[] saved,int limit=5,bool persistent=true){
+  Break();Limit=limit;Persistent=persistent;count=Math.Min(saved.Length,Limit);current=0;
+  Array.Copy(saved,saved.Length-count,values,0,count);Publish();
+ }
+ internal void Resize(int limit){
+  Limit=limit;
+  if(count>limit){Array.Copy(values,count-limit,values,0,limit);count=limit;current=Math.Min(current,count);}
+  Publish();
  }
  internal double[] Copy(){double[] a=new double[count];Array.Copy(values,a,count);return a;}
  void Publish(){
-  if(count==0){Output="0|5L AVG";return;}
+  string label=Limit.ToString(CultureInfo.InvariantCulture)+"L AVG";
+  if(count==0){Output="0|"+label;return;}
   double sum=0;for(int i=0;i<count;i++)sum+=values[i];
-  Output=(sum/count).ToString("R",CultureInfo.InvariantCulture)+"|"+(current==0?"HIST AVG":current<count?"MIX AVG":"5L AVG");
+  Output=(sum/count).ToString("R",CultureInfo.InvariantCulture)+"|"+(current==0?"HIST AVG":current<count?"MIX AVG":label);
  }
  internal bool Tick(double t,int l,double p,double f,bool blocked){
   bool added=false;
@@ -95,8 +110,8 @@ internal sealed class Window {
    double level=dist>0?fuel+(f-fuel)*(1-prev)/dist:f;
    double used=start-level;
    if(!skip&&!blocked&&used>0){
-    if(count==5){Array.Copy(values,1,values,0,4);count--;}
-    values[count++]=used;current=Math.Min(5,current+1);Publish();added=true;
+    if(count==Limit){Array.Copy(values,1,values,0,Limit-1);count--;}
+    values[count++]=used;current=Math.Min(Limit,current+1);Publish();added=true;
    }
    start=level;skip=blocked;
   }else if(prev<0&&p==0&&!blocked){start=f;skip=false;}
@@ -123,7 +138,7 @@ internal sealed class History {
   var map=JsonSerializer.Create(new JsonSerializerSettings{TypeNameHandling=TypeNameHandling.None}).Deserialize<Dictionary<string,double[]>>(new JsonTextReader(new StringReader(File.ReadAllText(file))));
   if(map==null)throw new InvalidDataException();
   foreach(var a in map.Values){
-   if(a==null||a.Length>5)throw new InvalidDataException();
+   if(a==null||a.Length>10)throw new InvalidDataException();
    foreach(var v in a)if(!(v>0&&v<10000))throw new InvalidDataException();
   }
   return map;
@@ -148,5 +163,3 @@ internal sealed class History {
  internal void Flush(){lock(gate){while(running)Monitor.Wait(gate);}}
 }
 }
-
-
