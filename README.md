@@ -31,15 +31,20 @@ The previews use sample telemetry. On both displays, **TIME LEFT** is the sessio
 
 ### Apex Rally
 
-![Apex Rally on Waykron 7 at low RPM, 85%, 90% and redline](docs/images/rally-shift.png)
+![Apex Rally on Waykron 7 at low RPM, 80%, 90% and redline](docs/images/rally-shift.png)
 
 ![Apex Rally on DT8 at redline](Apex%20Rally%20DT8/Apex%20Rally%20DT8.djson.01.png)
 
 The top timer uses SimHub’s current lap time in minutes, seconds and hundredths. In rally games this depends on the game supplying stage time through that channel. Gear fills the center and speed in km/h sits below it.
 
-Green lights appear at the outer edges at **85%** of the car’s configured redline. Yellow bands light at **90%**. The center turns red when SimHub signals redline. If the outer bands stay dark, check the car’s redline RPM in SimHub.
+Lights progress inward through three greens at **75%, 80% and 85%**, yellow at **90%**, orange at **95%** and red at the configured redline or SimHub shift signal. Check the car’s redline RPM if the outer bands stay dark.
 
-Rally works without the Apex plugin. Your driver profile and theme apply on standby. Shift colors stay fixed while driving.
+The standalone dashboards include the timer, gear, speed and Classic lights. Install the updated **Apex Dashboard** plugin for the following features. Enable game telemetry in SimHub, then open **Apex Dashboard → Rally** and save your settings.
+
+- **Shift alert** defaults to Classic. Full red fills the screen at redline. Flash alternates red and black every 300 ms.
+- **Countdown and GO** uses the stage clock in EA SPORTS WRC and DiRT Rally 2.0. Map the **RallyCountdown** action under **Controls and events** and press it at the co-driver’s five-second call. The games can hold the timer at zero before launch, so the countdown needs this manual cue. GO appears automatically during the first 0.65 seconds of a clean stage start, even without a mapped button. A jump directly to a penalty time suppresses GO and the elapsed time keeps the penalty. Follow the in-game start signal.
+- **Split differences** replace the timer for three seconds. Green means faster, yellow means slower, and white means tied. WRC compares the previous sector time at matching stage gates. DiRT compares elapsed time at each 1 km checkpoint, using interpolation between samples. These are Apex comparisons, independent of the leaderboard.
+- Your first pass records references for the stage and car as identified by telemetry. The plugin keeps up to 2,048 best splits in memory until SimHub exits or the cache fills. Replays use separate references. Missing split data leaves the stage timer visible.
 
 ## Installation
 
@@ -48,7 +53,7 @@ Rally works without the Apex plugin. Your driver profile and theme apply on stan
 1. Install [SimHub](https://www.simhubdash.com/download-2/) and exit it completely, including the system tray icon.
 2. Download and open [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe). This unsigned installer works offline. Its [source code](Installer/Setup.cs) is included.
 3. Check the SimHub folder. Use **Browse** to select the folder containing `SimHubWPF.exe` if needed.
-4. Select the dashboards you want. Leave **Apex Dashboard** selected for a shared driver profile, color theme and fuel settings. Select **Exo 2 Bold** if the font is missing.
+4. Select the dashboards you want. Leave **Apex Dashboard** selected for a shared driver profile, color theme, rally controls and fuel settings. Select **Exo 2 Bold** if the font is missing.
 5. Click **Install selected**. Start SimHub, enable **Apex Dashboard** when prompted and select your game.
 6. Open **Dash Studio** to preview the dashboard. In **Devices**, open your display’s configuration and choose the matching Apex dashboard. Setup leaves existing device assignments in place.
 
@@ -95,7 +100,7 @@ Profile settings are saved locally in `PluginsData/Common/ApexDashboard.json` in
 
 ## What the Apex Dashboard plugin does
 
-**Apex Dashboard** lets you manage both the DT8 and Waykron 7 from one panel in SimHub. It includes the fuel calculator previously called Apex Fuel. If you’re upgrading, your saved fuel history carries over.
+**Apex Dashboard** lets you manage both the DT8 and Waykron 7 from one panel in SimHub. It includes [Rally controls](#apex-rally) and the fuel calculator previously called Apex Fuel. If you’re upgrading, your saved fuel history carries over.
 
 ### One profile for both displays
 

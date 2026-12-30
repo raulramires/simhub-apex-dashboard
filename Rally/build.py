@@ -8,14 +8,17 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = 'SimHub.Plugins.OutputPlugins.GraphicalDash.Models.'
 RPM = """var reached=$prop('CarSettings_RPMRedLineReached');
-var red=(reached===true || reached===1 || reached==='1' || reached==='True' || reached==='true')?4:0;
 var limit=Number($prop('CarSettings_RedLineRPM'));
-if(!(limit>0 && isFinite(limit))) return red;
 var rpm=Number($prop('Rpms'));
-if(!(rpm>0 && isFinite(rpm))) return red;
-return red+(rpm*100>=limit*90?2:rpm*100>=limit*85?1:0);"""
+var pct=limit>0 && rpm>0 && isFinite(limit) && isFinite(rpm)?rpm*100/limit:0;
+if(pct>=100 || reached===true || reached===1 || reached==='1' || reached==='True' || reached==='true'){
+ var mode=Number($prop('ApexFuel.RallyShiftMode'));
+ if(mode===2)return Math.floor(Date.now()/300)%2?7:0;
+ return mode===1?7:6;
+}
+return pct>=95?5:pct>=90?4:pct>=85?3:pct>=80?2:pct>=75?1:0;"""
 BLACK='#FF000000'
-COLORS=['#FF228B22','#FFFFCA01','#FFCC0000']
+COLORS=['#FF106031','#FF228B22','#FF35D059','#FFFFCA01','#FFFF8000','#FFCC0000']
 
 def uid(name):
     return str(uuid.uuid5(uuid.NAMESPACE_URL,'apex-rally/'+name))
@@ -38,7 +41,8 @@ def preview(w,h,items,level):
     draw=ImageDraw.Draw(im)
     for j,i in enumerate(items):
         x,y,width,height=[i[k] for k in ('Left','Top','Width','Height')]
-        if j<3:
+        if i['Name'] in ('Start cue','Split difference'):continue
+        if j<6:
             draw.rectangle((x,y,x+width-1,y+height-1),fill='#'+(COLORS[j] if level>j else BLACK)[-6:])
             continue
         font=ImageFont.truetype(str(ROOT/'Installer/Exo2-Bold.ttf'),i['FontSize'])
@@ -64,7 +68,7 @@ def build(device):
     wide=w==1280
     d['Id']=uid(title)
     m=d['Metadata']
-    m.update(Title=title,Author='Apex',DashboardVersion='1.0.0',
+    m.update(Title=title,Author='Apex',DashboardVersion='1.1.0',
              Description=f'{w} x {h} | Rally timer, gear, speed and progressive shift lights')
     for settings in (d['SettingsBuilder'],m['SettingsBuilder']):
         for e in settings['Settings']:
@@ -75,16 +79,17 @@ def build(device):
     keep={'ApexPalette','ApexBase','ApexPanel','ApexValue','ApexGear','ApexLabel'}
     vs=d['Variables']['DashboardVariables']
     vs[:]=[v for v in vs if v['VariableName'] in keep]
-    vs.append(dict(VariableName='RallyShift',EvaluateOnlyOnce=False,
-                   OverrideWithParentDashboardVariableWhenAvailable=False,
-                   EvaluateBeforeScreenRoles=False,ValueExpression=dict(Interpreter=1,Expression=RPM)))
+    for name,expression in [('RallyShift',RPM),('StartCue',"return $prop('ApexFuel.RallyStart')||'';"),
+                            ('SplitText',"return $prop('ApexFuel.RallySplit')||'';")]:
+        vs.append(dict(VariableName=name,EvaluateOnlyOnce=False,
+                       OverrideWithParentDashboardVariableWhenAvailable=False,
+                       EvaluateBeforeScreenRoles=False,ValueExpression=dict(Interpreter=1,Expression=expression)))
     items=rally['Items']
-    for level,(edge,label,color) in enumerate(zip([0,190 if wide else 152,428 if wide else 342],
-            ['Green edges - 85%','Yellow bands - 90%','Red center - shift'],COLORS),1):
-        band=item('Rectangle',label,edge,0,w-edge*2,h)
-        condition = f'[variable.RallyShift] % 4 >= {level}' if level<3 else '[variable.RallyShift] >= 4'
+    for j,color in enumerate(COLORS):
+        edge=round((428 if wide else 342)*j/5)
+        band=item('Rectangle',f'RPM {75+j*5}%',edge,0,w-edge*2,h)
         band.update(BackgroundColor=BLACK,Bindings={'BackgroundColor':native(
-            f"if({condition},'{color}','{BLACK}')")})
+            f"if([variable.RallyShift]=7,'{COLORS[-1]}',if([variable.RallyShift]>={j+1},'{color}','{BLACK}'))")})
         items.append(band)
     timer=text('Stage time',w,0,68 if wide else 100,52 if wide else 70,'2:12.23')
     timer.update(UseMonospacedText=True,CharWidth=34 if wide else 44,SpecialChars=':.',SpecialCharsWidth=15 if wide else 20,
@@ -94,19 +99,29 @@ def build(device):
     speed=text('Speed',w,h-(72 if wide else 104),72 if wide else 104,62 if wide else 88,'126')
     speed.update(UseMonospacedText=True,CharWidth=41 if wide else 58,SpecialChars=':.',SpecialCharsWidth=16,
                  Bindings={'Text':dict(native('[SpeedKmh]'),FormatString='0')})
-    items.extend([timer,gear,speed])
+    timer['Bindings']['Visible']=native("[variable.SplitText]=''")
+    gear['Bindings']['Visible']=native("[variable.StartCue]=''")
+    cue=text('Start cue',w,0,h,270 if wide else 400,'5')
+    cue.update(Visible=False,Bindings={'Visible':native("[variable.StartCue]<>''"),'Text':native('[variable.StartCue]')})
+    delta=text('Split difference',w,timer['Top'],timer['Height'],timer['FontSize'],'-1.25')
+    delta.update(Visible=False,BackgroundColor=BLACK,UseMonospacedText=True,CharWidth=timer['CharWidth'],
+                 SpecialChars='.',SpecialCharsWidth=timer['SpecialCharsWidth'],
+                 Bindings={'Visible':native("[variable.SplitText]<>''"),'Text':native('[variable.SplitText]'),
+                 'TextColor':dict(Mode=2,Formula=dict(Interpreter=1,Expression=
+                 "var c=($prop('variable.SplitText')||'')[0];return c==='-'?'#FF35EF77':c==='+'?'#FFFFCA01':'#FFF7FBFF';"))})
+    items.extend([timer,gear,speed,cue,delta])
     for ext in ('.00.png','.ressources'):
         (folder/(stem+ext)).write_bytes(Path(str(src)+ext).read_bytes())
     for ext,obj in [('',d),('.metadata',m)]:
         (folder/(stem+ext)).write_bytes(json.dumps(obj,indent=2).encode())
-    im=preview(w,h,items,3)
+    im=preview(w,h,items,6)
     im.save(folder/(stem+'.01.png'))
     im.save(folder/(stem+'.png'))
     if not wide:
         strip=Image.new('RGB',(1036,612),'#273641')
-        for level in range(4):
+        for index,level in enumerate([0,2,4,6]):
             strip.paste(preview(w,h,items,level).resize((512,300),Image.Resampling.LANCZOS),
-                        ((level%2)*524,(level//2)*312))
+                        ((index%2)*524,(index//2)*312))
         strip.save(ROOT/'docs/images/rally-shift.png')
     with zipfile.ZipFile(ROOT/'packages'/(title+'.simhubdash'),'w') as z:
         for ext in ('','.metadata','.ressources','.00.png','.01.png','.png'):

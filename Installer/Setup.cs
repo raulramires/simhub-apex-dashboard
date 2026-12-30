@@ -95,7 +95,7 @@ internal static class Setup {
         var browse=new Button{Left=432,Top=96,Width=100,Height=30,Text="Browse…",FlatStyle=FlatStyle.Flat};
         browse.Click+=delegate{using(var b=new FolderBrowserDialog()){b.SelectedPath=location.Text;if(b.ShowDialog(f)==DialogResult.OK)location.Text=b.SelectedPath;}};
         var boxes=new List<CheckBox>();
-        foreach(var text in new[]{"Apex DT8     1280 × 400","Apex Waykron 7     1024 × 600","Apex Rally DT8     1280 × 400","Apex Rally Waykron 7     1024 × 600","Apex Dashboard     Driver, theme and fuel","Exo 2 Bold     Install for this Windows user"}){
+        foreach(var text in new[]{"Apex DT8     1280 × 400","Apex Waykron 7     1024 × 600","Apex Rally DT8     1280 × 400","Apex Rally Waykron 7     1024 × 600","Apex Dashboard     Driver, theme, fuel and rally","Exo 2 Bold     Install for this Windows user"}){
             var box=new CheckBox{Left=28,Width=505,Top=148+boxes.Count*32,Text=text,Checked=true};
             boxes.Add(box);f.Controls.Add(box);
         }
