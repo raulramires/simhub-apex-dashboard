@@ -2948,11 +2948,11 @@
           }
         },
         {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "Top": 338,
           "Left": 0,
           "Width": 1280,
           "Height": 62,
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "Name": "08  Ignition warning",
           "Text": "IGNITION OFF",
           "IsTextItem": true,
@@ -5655,7 +5655,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.31.0",
+    "DashboardVersion": "1.32.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
