@@ -58,6 +58,50 @@ class TestProfile {
    }
   }
  }
+ static void TestResults(){
+  const string t="DataCorePlugin.GameRawData.Telemetry.",s="DataCorePlugin.GameRawData.SessionData.";
+  const string prefix=s+"SessionInfo.Sessions03.",row=prefix+"ResultsPositions04.";
+  var path=Path.Combine(Path.GetTempPath(),"ApexResults-"+Guid.NewGuid(),"race.json");
+  var dict=new System.Collections.Generic.Dictionary<string,object>();
+  int reads=0;
+  Func<string,object> get=k=>{reads++;object v;dict.TryGetValue(k,out v);return v;};
+  var r=new RaceResults(path,get);
+  var id=Guid.NewGuid();
+  dict[t+"PlayerCarIdx"]=7;dict[t+"IsOnTrack"]=true;
+  dict[t+"PlayerCarPosition"]=4;dict[t+"PlayerCarMyIncidentCount"]=3;
+  dict[t+"LapCompleted"]=18;dict[t+"LapBestLapTime"]=137.384;
+  dict[t+"SessionFlags"]=0;dict[prefix+"SessionNum"]="2";
+  dict[s+"WeekendInfo.TrackDisplayName"]="Spa-Francorchamps";
+  for(int i=1;i<=3;i++)dict[prefix+"ResultsPositions0"+i+".CarIdx"]=i;
+  dict[row+"CarIdx"]="7";dict[row+"LapsComplete"]="18";
+  dict[row+"FastestTime"]="137.3840";dict[row+"Position"]="4";
+  dict[row+"ReasonOutId"]=0;dict[prefix+"ResultsOfficial"]=0;
+  r.Tick(id,2,"Spa",4,false,0);
+  reads=0;
+  for(int i=0;i<100000;i++)r.Tick(id,2,"Spa",4,false,i);
+  Assert(reads==0&&r.Current.Finish=="");
+  r.Tick(id,2,"Spa",5,false,100000);
+  Assert(r.Current.Finish=="");
+  dict[t+"SessionFlags"]=1;
+  r.Tick(id,2,"Spa",5,true,100500);
+  r.Flush();
+  var a=new RaceResults(path,get).Current;
+  Assert(a.Track=="Spa-Francorchamps"&&a.Finish=="P4"&&a.LapsText=="18"&&a.BestText=="2:17.384"&&a.IncidentsText=="3x");
+  dict[row+"Position"]=3;dict[prefix+"ResultsOfficial"]=1;
+  r.Tick(id,2,"Spa",6,false,101500);r.Flush();
+  Assert(new RaceResults(path,get).Current.Finish=="P3");
+  id=Guid.NewGuid();
+  r.Tick(id,2,"Spa",5,true,103000);
+  Assert(r.Current.Finish=="P3");
+  id=Guid.NewGuid();dict[t+"SessionFlags"]=0;
+  r.Tick(id,2,"Spa",4,false,104000);
+  r.Tick(id,2,"Spa",6,false,105000);
+  Assert(r.Current.Finish=="P3");
+  dict[row+"ReasonOutId"]=5;dict[t+"IsOnTrack"]=false;
+  r.Tick(id,2,"Spa",6,false,106000);r.Flush();
+  Assert(new RaceResults(path,get).Current.Finish=="DNF");
+  Console.WriteLine("Results: 100000 racing frames with zero extra lookups, flag, classification, reload, early exit and DNF passed");
+ }
  static void TestRally(){
   var r=new RallyTiming();
   Action<double,double,double,int> tick=(t,m,s,ms)=>r.Tick(true,false,"stage","car",1,1,4000,t,m,s,ms,true,true);
@@ -85,6 +129,7 @@ class TestProfile {
  }
  static void Run(){
   TestRally();
+  TestResults();
   if(Environment.GetEnvironmentVariable("APEX_TEST_REPLAYS")=="1")CheckReplays();
   string folder=Path.Combine(Path.GetTempPath(),"ApexTest-"+Guid.NewGuid());
   var plugin=new ApexFuel();plugin.configPath=Path.Combine(folder,"profile.json");

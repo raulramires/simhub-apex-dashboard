@@ -8,5 +8,5 @@ $temp=New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid()
 $choices=(Get-Content "$PSScriptRoot\..\Apex DT8\Apex DT8.djson" -Raw -Encoding UTF8|ConvertFrom-Json).SettingsBuilder.Settings
 $choices[0].Options|ConvertTo-Json|Set-Content "$temp\themes.json" -Encoding UTF8
 $choices[3].Options|ConvertTo-Json|Set-Content "$temp\flags.json" -Encoding UTF8
-& $csc /nologo /optimize+ /target:library "/out:$OutputPath" @refs "/resource:$temp\themes.json,Themes" "/resource:$temp\flags.json,Flags" "$PSScriptRoot\ApexFuel.cs" "$PSScriptRoot\Profile.cs" "$PSScriptRoot\Rally.cs"
+& $csc /nologo /optimize+ /target:library "/out:$OutputPath" @refs "/resource:$temp\themes.json,Themes" "/resource:$temp\flags.json,Flags" "$PSScriptRoot\ApexFuel.cs" "$PSScriptRoot\Profile.cs" "$PSScriptRoot\Rally.cs" "$PSScriptRoot\Results.cs"
 if($LASTEXITCODE){throw 'Plugin build failed'}

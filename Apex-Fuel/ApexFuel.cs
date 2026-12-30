@@ -8,7 +8,7 @@ using GameReaderCommon;
 using SimHub.Plugins;
 
 namespace Apex {
-[PluginDescription("Shared driver profile, rally telemetry and iRacing fuel strategy")]
+[PluginDescription("Shared driver profile, rally telemetry, iRacing fuel strategy and last race results")]
 [PluginName("Apex Dashboard")]
 [PluginAuthor("Apex")]
 public sealed partial class ApexFuel : IPlugin, IDataPlugin, IWPFSettingsV2 {
@@ -24,11 +24,12 @@ public sealed partial class ApexFuel : IPlugin, IDataPlugin, IWPFSettingsV2 {
   PluginManager=manager;
   RegisterSettings();
   RegisterRally(manager);
+  RegisterResults(manager);
   db=new History(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"PluginsData","Common","ApexFuelHistory.json"));
   this.AttachDelegate(name:"Sample",valueProvider:()=>sample);
   this.AttachDelegate(name:"Status",valueProvider:()=>settings.Persistent?db.Status:"Session only");
  }
- public void End(PluginManager manager){if(db!=null)db.Flush();}
+ public void End(PluginManager manager){if(db!=null)db.Flush();if(results!=null)results.Flush();}
  const string Telemetry="DataCorePlugin.GameRawData.Telemetry.";
  static double Read(PluginManager m,string prop){
   var value=m.GetPropertyValue(prop);
@@ -36,6 +37,14 @@ public sealed partial class ApexFuel : IPlugin, IDataPlugin, IWPFSettingsV2 {
   double v;
   if(value is string)return double.TryParse((string)value,NumberStyles.Float,CultureInfo.InvariantCulture,out v)?v:double.NaN;
   return Convert.ToDouble(value,CultureInfo.InvariantCulture);
+ }
+ static int RaceState(object value){
+  string text=value as string;
+  if(text==null)return value==null?0:Convert.ToInt32(value);
+  int n;if(int.TryParse(text,out n))return n;
+  if(text.EndsWith("Racing",StringComparison.OrdinalIgnoreCase))return 4;
+  if(text.EndsWith("Checkered",StringComparison.OrdinalIgnoreCase))return 5;
+  return text.EndsWith("CoolDown",StringComparison.OrdinalIgnoreCase)?6:0;
  }
  public void DataUpdate(PluginManager manager, ref GameData data){
   var d=data.NewData;
@@ -45,7 +54,7 @@ public sealed partial class ApexFuel : IPlugin, IDataPlugin, IWPFSettingsV2 {
      !string.Equals(data.GameName,"IRacing",StringComparison.OrdinalIgnoreCase)){
    active=false;sample="";return;
   }
-  if(data.GamePaused || data.GameInMenu){window.Break();sample="";return;}
+
   string mode=d.SessionTypeName;
   bool race=d.SessionIsRace==true||string.Equals(mode,"race",StringComparison.OrdinalIgnoreCase);
   bool practice=d.SessionIsPractice==true||string.Equals(mode,"practice",StringComparison.OrdinalIgnoreCase);
@@ -53,7 +62,17 @@ public sealed partial class ApexFuel : IPlugin, IDataPlugin, IWPFSettingsV2 {
      string.IsNullOrWhiteSpace(d.CarModel)||string.IsNullOrWhiteSpace(d.TrackName)){
    active=false;sample="";return;
   }
-  double p=Read(manager,Telemetry+"LapDistPct"), time=Read(manager,Telemetry+"SessionTime"), n=Read(manager,Telemetry+"SessionNum");
+  double n=Read(manager,Telemetry+"SessionNum");
+  int state=0;
+  if(race){
+   state=RaceState(manager.GetPropertyValue(Telemetry+"SessionState"));
+   if(results!=null&&!data.GamePaused&&d.SessionIsTesting!=true&&n>=0&&n<99){
+    try{results.Tick(data.SessionId,(int)n,d.TrackName,state,d.Flag_Checkered!=0,Environment.TickCount);}
+    catch(Exception e){results.Status="Scoring unavailable: "+e.Message;}
+   }
+  }
+  if(data.GamePaused || data.GameInMenu){window.Break();sample="";return;}
+  double p=Read(manager,Telemetry+"LapDistPct"), time=Read(manager,Telemetry+"SessionTime");
   if(!(p>=0&&p<=1&&time>=0&&n>=0&&d.Fuel>=0&&d.Fuel<10000)){window.Break();sample="";return;}
   string config=string.IsNullOrWhiteSpace(d.TrackConfig)?(d.TrackNameWithConfig??d.TrackIdWithConfig??""):d.TrackConfig;
   var cfg=settings;
@@ -67,10 +86,7 @@ public sealed partial class ApexFuel : IPlugin, IDataPlugin, IWPFSettingsV2 {
    window.Resize(cfg.Laps);
   }
   bool blocked=d.LapInvalidated||d.IsInPitLane!=0||d.IsInPit!=0||d.Flag_FullCourseCaution!=0||d.Flag_OneLapToGreen!=0||d.Flag_Red!=0;
-  if(race){
-   var state=manager.GetPropertyValue("DataCorePlugin.GameRawData.Telemetry.SessionState");
-   if(state==null || (state is string ? ((string)state!="4"&&!((string)state).EndsWith("Racing",StringComparison.OrdinalIgnoreCase)) : Convert.ToInt32(state)!=4))blocked=true;
-  }
+  if(race&&state!=4)blocked=true;
   if(window.Tick(time,d.CurrentLap,p,d.Fuel,blocked)&&cfg.Persistent)db.Save(key,window.Copy());
   sample=window.Output;
  }
