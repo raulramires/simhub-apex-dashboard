@@ -164,7 +164,7 @@ See [Fuel strategy across sessions](#fuel-strategy-across-sessions) for how the 
 
 ### Pit lane
 
-The pit panel appears when the limiter is active or you drive into pit lane. The limiter-off warning requires iRacing to report you in the car. The panel shows your speed, current gear, the pit speed limit in km/h and estimated distance to your box in metres.
+The pit panel appears when the limiter is active or you drive into pit lane. The limiter-off warning requires iRacing to report you in the car. Your current speed and gear appear in large digits, with the pit speed limit in smaller digits on the right. Both speeds are in km/h. The bottom row shows the estimated distance to your pit box in metres.
 
 | DT8 · Limiter off | Waykron 7 · At the box |
 | --- | --- |
