@@ -196,7 +196,7 @@ The pit panel appears when the limiter is active or you drive into pit lane. The
 
 ### Update notifications
 
-Existing users need to install **Apex Dashboard 1.0.0** or later once. Close SimHub, download [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe), and select just the plugin if the dashboards are already current.
+Existing users need to install **Apex Dashboard 1.0.1** or later once. Close SimHub, download [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe), and select just the plugin if the dashboards are already current.
 
 Open **Apex Dashboard → Updates** in SimHub. Automatic checks are enabled by default and run in the background once every 24 hours when no game is running. Use **Check now** for a fresh check. Beta releases are opt-in. Preferences save immediately. A failed check leaves your installation untouched and can retry after 30 minutes.
 

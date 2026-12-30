@@ -13,8 +13,8 @@ using System.Windows.Media;
 using Newtonsoft.Json;
 using SimHub.Plugins;
 
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
 
 namespace Apex {
 internal sealed class Release {
@@ -162,7 +162,7 @@ internal sealed class UpdateService : IDisposable {
   return o.Mask==0?null:o;
  }
  internal static async Task<byte[]> Fetch(string relative,int max,CancellationToken token){
-  using(var handler=new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false})
+  using(var handler=new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false,SslProtocols=System.Security.Authentication.SslProtocols.Tls12})
   using(var client=new HttpClient(handler)){
    client.Timeout=TimeSpan.FromSeconds(max>65536?60:12);
    client.MaxResponseContentBufferSize=max;
