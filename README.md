@@ -1,6 +1,6 @@
 # Apex for SimHub
 
-Two iRacing dashboards for Windows, built for the **SIMDT DT8** and **Waykron 7**. Both show live timing, fuel strategy, car settings and pit guidance. Each layout fits its display at native resolution.
+Choose a race or rally dashboard for the **SIMDT DT8** or **Waykron 7**. The iRacing layouts show timing, fuel strategy, car settings and pit guidance. Apex Rally shows stage time, gear and speed with full-screen shift lights.
 
 **[Download Apex Setup for Windows](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe)** · [Install](#installation) · [Customize](#customization) · [Apex Dashboard plugin](#what-the-apex-dashboard-plugin-does) · [Features](#features) · [Troubleshooting](#troubleshooting)
 
@@ -29,6 +29,18 @@ Two iRacing dashboards for Windows, built for the **SIMDT DT8** and **Waykron 7*
 
 The previews use sample telemetry. On both displays, **TIME LEFT** is the session clock and **LAPS LEFT** is the estimated range of the fuel in the tank.
 
+### Apex Rally
+
+![Apex Rally on Waykron 7 at low RPM, 85%, 90% and redline](docs/images/rally-shift.png)
+
+![Apex Rally on DT8 at redline](Apex%20Rally%20DT8/Apex%20Rally%20DT8.djson.01.png)
+
+The top timer uses SimHub’s current lap time in minutes, seconds and hundredths. In rally games this depends on the game supplying stage time through that channel. Gear fills the center and speed in km/h sits below it.
+
+Green lights appear at the outer edges at **85%** of the car’s configured redline. Yellow bands light at **90%**. The center turns red when SimHub signals redline. If the outer bands stay dark, check the car’s redline RPM in SimHub.
+
+Rally works without the Apex plugin. Your driver profile and theme apply on standby. Shift colors stay fixed while driving.
+
 ## Installation
 
 ### Windows installer
@@ -36,8 +48,8 @@ The previews use sample telemetry. On both displays, **TIME LEFT** is the sessio
 1. Install [SimHub](https://www.simhubdash.com/download-2/) and exit it completely, including the system tray icon.
 2. Download and open [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe). This unsigned installer works offline. Its [source code](Installer/Setup.cs) is included.
 3. Check the SimHub folder. Use **Browse** to select the folder containing `SimHubWPF.exe` if needed.
-4. Select one or both dashboards. Leave **Apex Dashboard** selected for a shared driver profile, color theme and fuel settings. Select **Exo 2 Bold** if the font is missing.
-5. Click **Install selected**. Start SimHub, enable **Apex Dashboard** when prompted and select iRacing.
+4. Select the dashboards you want. Leave **Apex Dashboard** selected for a shared driver profile, color theme and fuel settings. Select **Exo 2 Bold** if the font is missing.
+5. Click **Install selected**. Start SimHub, enable **Apex Dashboard** when prompted and select your game.
 6. Open **Dash Studio** to preview the dashboard. In **Devices**, open your display’s configuration and choose the matching Apex dashboard. Setup leaves existing device assignments in place.
 
 ### Manual installation
@@ -48,8 +60,10 @@ Already have SimHub and prefer to import a single dashboard? Download the matchi
 | --- | --- | --- |
 | SIMDT DT8 | 1280 × 400 | [Apex DT8](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex%20DT8.simhubdash) |
 | Waykron 7 | 1024 × 600 | [Apex Waykron 7](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex%20Waykron%207.simhubdash) |
+| SIMDT DT8 | 1280 × 400 | [Apex Rally DT8](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex%20Rally%20DT8.simhubdash) |
+| Waykron 7 | 1024 × 600 | [Apex Rally Waykron 7](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex%20Rally%20Waykron%207.simhubdash) |
 
-Standalone packages calculate fuel consumption from the current session. To add persistence later, close SimHub and run Apex Setup with only **Apex Dashboard** selected.
+Standalone iRacing packages calculate fuel consumption from the current session. To add persistence later, close SimHub and run Apex Setup with only **Apex Dashboard** selected.
 
 ## Customization
 
@@ -66,7 +80,7 @@ To use separate profiles, clear the sharing checkbox and save. You can then chan
 | **Nationality** | Choose from 249 country and territory flags, or use the checkered flag. | Checkered flag |
 | **Color theme** | Original Apex, Carbon & Papaya, Arctic Blue, British Racing Green or Endurance White | Original Apex |
 
-The name, number and flag appear on standby alongside the local clock. The theme applies to both screens. Warning colors stay consistent across themes. For layout edits, open the dashboard in the Dash Studio editor and save a separate copy before updating Apex.
+The name, number and flag appear on standby alongside the local clock. The theme applies to standby and the iRacing race screen. Warning colors stay consistent across themes. For layout edits, open the dashboard in the Dash Studio editor and save a separate copy before updating Apex.
 
 ### Fuel settings in the sidebar
 
@@ -108,6 +122,8 @@ The plugin records valid iRacing practice and race laps. It skips qualifying, fo
 Both dashboards still provide timing, pit guidance, alerts and per-display customization through Dash Studio. Fuel estimates start after the first full valid lap of each session and use up to five current-session laps. The low-fuel warning defaults to 10 L and the reserve to 0 L.
 
 ## Features
+
+The following features apply to the iRacing layouts. See [Apex Rally](#apex-rally) for the rally versions.
 
 ### Race and lap timing
 
@@ -170,7 +186,9 @@ Close SimHub and run the latest installer to update. Setup backs up files it rep
 
 ## Building and testing
 
-With SimHub installed under Program Files (x86), run `./Installer/build.ps1` in PowerShell, then `./Installer/Test.ps1`. The build uses both public dashboard packages and compiles Apex Dashboard against the local SimHub libraries. The test exercises the installer in a temporary directory without registering fonts. Run `./Apex-Fuel/TestProfile.ps1` to test saving profiles and rolling averages, and `node Apex-Fuel/test-dashboard.cjs` to check both dashboard integrations.
+To regenerate both rally packages and previews, run `python Rally/build.py` with Pillow installed. Run `./Rally/Test.ps1` in PowerShell 7 to verify the shift thresholds, font and timer.
+
+With SimHub installed under Program Files (x86), run `./Installer/build.ps1` in PowerShell, then `./Installer/Test.ps1`. The build uses all four public dashboard packages and compiles Apex Dashboard against the local SimHub libraries. The test exercises the installer in a temporary directory without registering fonts. Run `./Apex-Fuel/TestProfile.ps1` to test saving profiles and rolling averages, and `node Apex-Fuel/test-dashboard.cjs` to check both dashboard integrations.
 
 ## Credits and licenses
 

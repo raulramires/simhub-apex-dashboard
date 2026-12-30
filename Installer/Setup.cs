@@ -27,13 +27,15 @@ internal static class Setup {
             }
         }
     }
-    internal static string Install(string dir,bool dt,bool way,bool plugin){
+    internal static string Install(string dir,bool dt,bool way,bool rallyDt,bool rallyWay,bool plugin){
         dir=Path.GetFullPath(dir);
         if(!File.Exists(Path.Combine(dir,"SimHubWPF.exe"))||!File.Exists(Path.Combine(dir,"SimHub.Plugins.dll")))
             throw new IOException("Select the SimHub folder containing SimHubWPF.exe.");
-        if(!dt&&!way&&!plugin)throw new IOException("Choose a dashboard or Apex Dashboard.");
+        if(!dt&&!way&&!rallyDt&&!rallyWay&&!plugin)throw new IOException("Choose a dashboard or Apex Dashboard.");
         var files=new Dictionary<string,byte[]>();
         if(dt)AddDash(files,"Apex DT8","DT8");
+        if(rallyDt)AddDash(files,"Apex Rally DT8","RallyDT8");
+        if(rallyWay)AddDash(files,"Apex Rally Waykron 7","RallyWaykron");
         if(way)AddDash(files,"Apex Waykron 7","Waykron");
         if(plugin)files.Add("ApexFuel.Plugin.dll",Bytes(Resource("Fuel")));
         foreach(var license in new[]{"LICENSE","FLAG-LICENSE.txt","OFL.txt"})
@@ -84,7 +86,7 @@ internal static class Setup {
     }
     [STAThread] static void Main(){
         Application.EnableVisualStyles();
-        var f=new Form{Text="Apex  |  SimHub setup",ClientSize=new Size(560,426),StartPosition=FormStartPosition.CenterScreen,
+        var f=new Form{Text="Apex  |  SimHub setup",ClientSize=new Size(560,490),StartPosition=FormStartPosition.CenterScreen,
             Font=new Font("Segoe UI",10),AutoScaleMode=AutoScaleMode.Dpi,FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,
             BackColor=Color.FromArgb(17,25,33),ForeColor=Color.White};
         var header=new Label{Text="APEX   /   DASHBOARDS",Left=24,Top=18,Width=510,Height=42,Font=new Font("Segoe UI",18,FontStyle.Bold),ForeColor=Color.FromArgb(205,255,56)};
@@ -93,24 +95,24 @@ internal static class Setup {
         var browse=new Button{Left=432,Top=96,Width=100,Height=30,Text="Browse…",FlatStyle=FlatStyle.Flat};
         browse.Click+=delegate{using(var b=new FolderBrowserDialog()){b.SelectedPath=location.Text;if(b.ShowDialog(f)==DialogResult.OK)location.Text=b.SelectedPath;}};
         var boxes=new List<CheckBox>();
-        foreach(var text in new[]{"Apex DT8     1280 × 400","Apex Waykron 7     1024 × 600","Apex Dashboard     Driver, theme and fuel","Exo 2 Bold     Install for this Windows user"}){
+        foreach(var text in new[]{"Apex DT8     1280 × 400","Apex Waykron 7     1024 × 600","Apex Rally DT8     1280 × 400","Apex Rally Waykron 7     1024 × 600","Apex Dashboard     Driver, theme and fuel","Exo 2 Bold     Install for this Windows user"}){
             var box=new CheckBox{Left=28,Width=505,Top=148+boxes.Count*32,Text=text,Checked=true};
             boxes.Add(box);f.Controls.Add(box);
         }
         using(var fonts=new System.Drawing.Text.InstalledFontCollection()){
             foreach(var family in fonts.Families)if(family.Name=="Exo 2"&&family.IsStyleAvailable(FontStyle.Bold)){
-                boxes[3].Checked=false;boxes[3].Text="Exo 2 Bold     Already installed";boxes[3].Enabled=false;break;
+                boxes[5].Checked=false;boxes[5].Text="Exo 2 Bold     Already installed";boxes[5].Enabled=false;break;
             }
         }
-        var info=new Label{Left=26,Top=292,Width=510,Height=62,Text="Existing Apex files are backed up before replacement.\nFuel history and device assignments are kept."};
-        var run=new Button{Left=354,Top=358,Width=178,Height=42,Text="Install selected",BackColor=header.ForeColor,ForeColor=f.BackColor,FlatStyle=FlatStyle.Flat};
+        var info=new Label{Left=26,Top=356,Width=510,Height=62,Text="Existing Apex files are backed up before replacement.\nFuel history and device assignments are kept."};
+        var run=new Button{Left=354,Top=422,Width=178,Height=42,Text="Install selected",BackColor=header.ForeColor,ForeColor=f.BackColor,FlatStyle=FlatStyle.Flat};
         run.Click+=delegate{
             try{
                 if(Process.GetProcessesByName("SimHubWPF").Length>0)throw new IOException("Exit SimHub from its tray icon and try again.");
-                string backup=Install(location.Text.Trim().Trim('"'),boxes[0].Checked,boxes[1].Checked,boxes[2].Checked);
-                string msg="Installation complete. Start SimHub."+(boxes[2].Checked?" Enable Apex Dashboard when prompted.":"")+(boxes[2].Checked?"\nOpen Apex Dashboard in the sidebar and save your profile.":"\nEdit your driver in Dash Studio.");
+                string backup=Install(location.Text.Trim().Trim('"'),boxes[0].Checked,boxes[1].Checked,boxes[2].Checked,boxes[3].Checked,boxes[4].Checked);
+                string msg="Installation complete. Start SimHub."+(boxes[4].Checked?" Enable Apex Dashboard when prompted.":"")+(boxes[4].Checked?"\nOpen Apex Dashboard in the sidebar and save your profile.":"\nEdit your driver in Dash Studio.");
                 if(backup!="")msg+="\n\nBackup folder\n"+backup;
-                if(boxes[3].Checked)try{FontInstall();}catch(Exception err){msg+="\n\nInstall Exo 2 Bold separately. "+err.Message;}
+                if(boxes[5].Checked)try{FontInstall();}catch(Exception err){msg+="\n\nInstall Exo 2 Bold separately. "+err.Message;}
                 MessageBox.Show(f,msg,"Apex setup");f.Close();
             }catch(Exception e){MessageBox.Show(f,e.Message,"Apex setup",MessageBoxButtons.OK,MessageBoxIcon.Warning);}
         };

@@ -2,7 +2,7 @@ $ErrorActionPreference='Stop'
 Push-Location $PSScriptRoot
 try {
   Add-Type -AssemblyName System.IO.Compression.FileSystem
-  foreach($name in 'Apex DT8','Apex Waykron 7'){
+  foreach($name in 'Apex DT8','Apex Waykron 7','Apex Rally DT8','Apex Rally Waykron 7'){
     $zip=[IO.Compression.ZipFile]::OpenRead((Resolve-Path "..\packages\$name.simhubdash"))
     try {
       $reader=[IO.StreamReader]::new($zip.GetEntry("$name/$name.djson").Open())
@@ -19,6 +19,6 @@ try {
   $dll=Join-Path $temp.FullName "ApexFuel.Plugin.dll"
   & ..\Apex-Fuel\compile.ps1 -OutputPath $dll
   if($LASTEXITCODE){throw 'Fuel build failed'}
-  & $csc /nologo /optimize+ /target:winexe /out:..\packages\Apex-Setup.exe /r:System.IO.Compression.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll "/resource:..\packages\Apex DT8.simhubdash,DT8" "/resource:..\packages\Apex Waykron 7.simhubdash,Waykron" "/resource:$dll,Fuel" /resource:Exo2-Bold.ttf,Font /resource:OFL.txt,OFL.txt /resource:..\FLAG-LICENSE.txt,FLAG-LICENSE.txt /resource:..\LICENSE,LICENSE Setup.cs
+  & $csc /nologo /optimize+ /target:winexe /out:..\packages\Apex-Setup.exe /r:System.IO.Compression.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll "/resource:..\packages\Apex DT8.simhubdash,DT8" "/resource:..\packages\Apex Waykron 7.simhubdash,Waykron" "/resource:..\packages\Apex Rally DT8.simhubdash,RallyDT8" "/resource:..\packages\Apex Rally Waykron 7.simhubdash,RallyWaykron" "/resource:$dll,Fuel" /resource:Exo2-Bold.ttf,Font /resource:OFL.txt,OFL.txt /resource:..\FLAG-LICENSE.txt,FLAG-LICENSE.txt /resource:..\LICENSE,LICENSE Setup.cs
   if($LASTEXITCODE){throw 'Installer build failed'}
 } finally {Pop-Location}
