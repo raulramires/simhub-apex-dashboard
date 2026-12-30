@@ -1,4 +1,5 @@
 $ErrorActionPreference='Stop'
+& "$PSScriptRoot\TestScreens.ps1"
 Push-Location $PSScriptRoot
 try {
   $exe=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path ..\packages\Apex-Setup.exe)))
