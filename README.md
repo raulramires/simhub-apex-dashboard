@@ -132,9 +132,9 @@ The following features apply to the iRacing layouts. See [Apex Rally](#apex-rall
 
 ### Race and lap timing
 
-- **Race header** shows position, current lap, live delta against your session best and time remaining. In timed races, `12/~28` means lap 12 of roughly 28, estimated from your best lap, current progress and remaining time.
+- **Race header** shows position, current lap, live delta against your session best and time remaining. In timed races, `12/~28` means lap 12 of roughly 28, estimated from your best lap, current progress and remaining time. The LAP estimate rounds up (15.1 becomes 16), while LAPS LEFT keeps one decimal of fuel range.
 - **Live delta** shows gains in green and losses in red, to the nearest millisecond.
-- **PRED, LAST and BEST** show predicted, previous and session-best lap times. A faster prediction is green and a slower one is yellow. The last lap turns green when it matches or sets your best, and yellow when slower.
+- **PRED, LAST and BEST** show predicted, previous and session-best lap times. A faster prediction is green and a slower one is yellow. The last lap turns green when it matches or sets your best, and yellow when slower. PRED uses SimHub’s session estimate first, then its all-time estimate for the car and track when available. Without a session best, the prediction stays neutral. Missing times display `--:--:---`.
 - **Center panel** shows gear, speed in km/h and your personal incident count. Fixed-width digits keep changing values aligned.
 - **Flag alerts** temporarily replace the delta. Supported signals are red, black, orange, yellow, checkered, blue, white and green.
 
@@ -155,7 +155,7 @@ See [Fuel strategy across sessions](#fuel-strategy-across-sessions) for how the 
 
 ### Pit lane
 
-The pit panel replaces gear and speed when the limiter is active or the car enters pit lane. It shows your speed, the pit speed limit in km/h and estimated distance to your box in metres.
+The pit panel appears when the limiter is active or you drive into pit lane. The limiter-off warning requires iRacing to report you in the car. The panel shows your speed, current gear, the pit speed limit in km/h and estimated distance to your box in metres.
 
 | DT8 · Limiter off | Waykron 7 · At the box |
 | --- | --- |
