@@ -1721,6 +1721,227 @@
               "CharWidth": 59,
               "SpecialChars": ":.",
               "SpecialCharsWidth": 24
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+              "Name": "Track conditions",
+              "Group": true,
+              "Repetitions": 0,
+              "Visible": true,
+              "Left": 336,
+              "Top": 100,
+              "Width": 84,
+              "Height": 261,
+              "BackgroundColor": "#00FFFFFF",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Bindings": {
+                "Visible": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]!=='1';"
+                  }
+                }
+              },
+              "Childrens": [
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Name": "Air caption",
+                  "Text": "AIR",
+                  "Left": 336,
+                  "Top": 100,
+                  "Width": 84,
+                  "Height": 34,
+                  "TextColor": "#FFA6BBCB",
+                  "BackgroundColor": "#00000000",
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 16,
+                  "Visible": true,
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 1000,
+                  "Bindings": {
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexLabel]"
+                      }
+                    }
+                  }
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Name": "Air reading",
+                  "Text": "21\u00b0C",
+                  "Left": 336,
+                  "Top": 131,
+                  "Width": 84,
+                  "Height": 42,
+                  "TextColor": "#FFF7FBFF",
+                  "BackgroundColor": "#00000000",
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 29,
+                  "Visible": true,
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 1000,
+                  "Bindings": {
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexValue]"
+                      }
+                    },
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "function read(key){\n var v=$prop('DataCorePlugin.GameRawData.Telemetry.'+key);\n if(v==null || typeof v==='boolean'||String(v).trim()==='')return NaN;\n var n=Number(v);\n return n>=-80 && n<=120?n:NaN;\n}\nvar t=read('AirTemp');\nreturn isFinite(t)?Math.round(t)+'\u00b0C':'\u2014';",
+                        "Interpreter": 1
+                      }
+                    }
+                  }
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Name": "Track caption",
+                  "Text": "TRACK",
+                  "Left": 336,
+                  "Top": 187,
+                  "Width": 84,
+                  "Height": 34,
+                  "TextColor": "#FFA6BBCB",
+                  "BackgroundColor": "#00000000",
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 16,
+                  "Visible": true,
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 1000,
+                  "Bindings": {
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexLabel]"
+                      }
+                    }
+                  }
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Name": "Track reading",
+                  "Text": "32\u00b0C",
+                  "Left": 336,
+                  "Top": 218,
+                  "Width": 84,
+                  "Height": 42,
+                  "TextColor": "#FFF7FBFF",
+                  "BackgroundColor": "#00000000",
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 29,
+                  "Visible": true,
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 1000,
+                  "Bindings": {
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexValue]"
+                      }
+                    },
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "function read(key){\n var v=$prop('DataCorePlugin.GameRawData.Telemetry.'+key);\n if(v==null || typeof v==='boolean'||String(v).trim()==='')return NaN;\n var n=Number(v);\n return n>=-80 && n<=120?n:NaN;\n}\nvar t=read('TrackTempCrew');\nif(!isFinite(t))t=read('TrackTemp');\nreturn isFinite(t)?Math.round(t)+'\u00b0C':'\u2014';",
+                        "Interpreter": 1
+                      }
+                    }
+                  }
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Name": "Surface caption",
+                  "Text": "SURFACE",
+                  "Left": 336,
+                  "Top": 274,
+                  "Width": 84,
+                  "Height": 34,
+                  "TextColor": "#FFA6BBCB",
+                  "BackgroundColor": "#00000000",
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 16,
+                  "Visible": true,
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 1000,
+                  "Bindings": {
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexLabel]"
+                      }
+                    }
+                  }
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Name": "Surface reading",
+                  "Text": "DRY",
+                  "Left": 336,
+                  "Top": 305,
+                  "Width": 84,
+                  "Height": 42,
+                  "TextColor": "#FFF7FBFF",
+                  "BackgroundColor": "#00000000",
+                  "Font": "Exo 2",
+                  "FontWeight": "Bold",
+                  "FontSize": 29,
+                  "Visible": true,
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 1000,
+                  "Bindings": {
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "[variable.ApexValue]"
+                      }
+                    },
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "var raw=$prop('DataCorePlugin.GameRawData.Telemetry.TrackWetness');\nif(raw==null||typeof raw==='boolean')return '\u2014';\nvar level=Number(raw);\nif(!isFinite(level)){\n var key=String(raw).replace(/^.*TrackWetness_/i,'').replace(/[ _-]/g,'').toLowerCase();\n level=['','dry','mostlydry','verylightlywet','lightlywet','moderatelywet','verywet','extremelywet'].indexOf(key);\n}\nreturn ['\u2014','DRY','M.DRY','TRACE','DAMP','WET','V.WET','X.WET'][level]||'\u2014';",
+                        "Interpreter": 1
+                      }
+                    },
+                    "FontSize": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Expression": "var n=$prop('DataCorePlugin.GameRawData.Telemetry.TrackWetness');return n==1||n==5||n==='Dry'||n==='ModeratelyWet'?29:24;",
+                        "Interpreter": 1
+                      }
+                    }
+                  }
+                }
+              ]
             }
           ],
           "Bindings": {
@@ -5970,7 +6191,7 @@
     "Title": "Apex Waykron 7",
     "Author": "Apex Waykron 7",
     "Description": "Waykron 7 | 1024 x 600 | Race and standby",
-    "DashboardVersion": "1.20.0",
+    "DashboardVersion": "1.21.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
