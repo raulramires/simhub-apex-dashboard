@@ -12,6 +12,10 @@ foreach($path in $Packages){
         $entry=$zip.Entries | Where-Object FullName -like '*.djson'
         $reader=[IO.StreamReader]::new($entry.Open())
         try {$doc=[Newtonsoft.Json.Linq.JObject]::Parse($reader.ReadToEnd())}finally{$reader.Dispose()}
+        $strict=$doc.GetValue('UseStrictJSIsolation')
+        if($null -eq $strict -or $strict.Type.ToString() -ne 'Boolean' -or $strict.ToString() -ne 'False'){
+            throw "Expected shared JavaScript engine in $path"
+        }
         if($doc['Screens'].Count -ne 2){throw "Expected two screens in $path"}
         foreach($screen in $doc['Screens']){
             $json=$screen['Items'].ToString([Newtonsoft.Json.Formatting]::None)
