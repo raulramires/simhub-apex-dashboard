@@ -9,7 +9,7 @@ using System.Windows.Forms;
 using Microsoft.Win32;
 using System.Runtime.InteropServices;
 
-internal static class Setup {
+internal static partial class Setup {
     static Stream Resource(string name){
         var s=Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
         if(s==null)throw new IOException("Missing resource "+name);
@@ -28,6 +28,9 @@ internal static class Setup {
         }
     }
     internal static string Install(string dir,bool dt,bool way,bool rallyDt,bool rallyWay,bool plugin){
+        return InstallCore(dir,dt,way,rallyDt,rallyWay,plugin,false);
+    }
+    internal static string InstallCore(string dir,bool dt,bool way,bool rallyDt,bool rallyWay,bool plugin,bool update){
         dir=Path.GetFullPath(dir);
         if(!File.Exists(Path.Combine(dir,"SimHubWPF.exe"))||!File.Exists(Path.Combine(dir,"SimHub.Plugins.dll")))
             throw new IOException("Select the SimHub folder containing SimHubWPF.exe.");
@@ -38,6 +41,7 @@ internal static class Setup {
         if(rallyWay)AddDash(files,"Apex Rally Waykron 7","RallyWaykron");
         if(way)AddDash(files,"Apex Waykron 7","Waykron");
         if(plugin)files.Add("ApexFuel.Plugin.dll",Bytes(Resource("Fuel")));
+        if(update)PrepareUpdate(dir,files);
         foreach(var license in new[]{"LICENSE","FLAG-LICENSE.txt","OFL.txt"})
             files.Add(Path.Combine("ApexLicenses",license),Bytes(Resource(license)));
         var backup=Path.Combine(dir,"ApexBackups",DateTime.Now.ToString("yyyyMMdd-HHmmss-fff")+"-"+Guid.NewGuid().ToString("N").Substring(0,6));
@@ -84,7 +88,9 @@ internal static class Setup {
         }
         AddFontResource(file);
     }
-    [STAThread] static void Main(){
+    [STAThread] static void Main(string[] args){
+        int mask=0;
+        if(args.Length>0&&(args.Length!=2||args[0]!="--update"||!int.TryParse(args[1],out mask)||mask<=0||mask>31))return;
         Application.EnableVisualStyles();
         var f=new Form{Text="Apex  |  SimHub setup",ClientSize=new Size(560,490),StartPosition=FormStartPosition.CenterScreen,
             Font=new Font("Segoe UI",10),AutoScaleMode=AutoScaleMode.Dpi,FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,
@@ -106,7 +112,8 @@ internal static class Setup {
         }
         var info=new Label{Left=26,Top=356,Width=510,Height=62,Text="Existing Apex files are backed up before replacement.\nFuel history and device assignments are kept."};
         var run=new Button{Left=354,Top=422,Width=178,Height=42,Text="Install selected",BackColor=header.ForeColor,ForeColor=f.BackColor,FlatStyle=FlatStyle.Flat};
-        run.Click+=delegate{
+        if(mask!=0)Review(f,location,browse,boxes,info,run,instructions,mask);
+        else run.Click+=delegate{
             try{
                 if(Process.GetProcessesByName("SimHubWPF").Length>0)throw new IOException("Exit SimHub from its tray icon and try again.");
                 string backup=Install(location.Text.Trim().Trim('"'),boxes[0].Checked,boxes[1].Checked,boxes[2].Checked,boxes[3].Checked,boxes[4].Checked);

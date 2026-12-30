@@ -194,7 +194,23 @@ The pit panel appears when the limiter is active or you drive into pit lane. The
 
 ## Updates and backups
 
-Close SimHub and run the latest installer to update. Setup backs up files it replaces under `ApexBackups` inside the SimHub folder. To restore a version, close SimHub and copy the matching files back to their original relative paths. Updating leaves fuel history and device assignments intact.
+### Update notifications
+
+Existing users need to install **Apex Dashboard 1.0.0** or later once. Close SimHub, download [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe), and select just the plugin if the dashboards are already current.
+
+Open **Apex Dashboard → Updates** in SimHub. Automatic checks are enabled by default and run in the background once every 24 hours when no game is running. Use **Check now** for a fresh check. Beta releases are opt-in. Preferences save immediately. A failed check leaves your installation untouched and can retry after 30 minutes.
+
+Apex compares installed versions of the plugin, DT8, Waykron 7 and both Rally dashboards. It checks the standard dashboard folders and skips missing components. A notification lists the available versions and release notes.
+
+1. Choose **Later** to defer a day, **Skip this release** to suppress that build, or **Download and review** to open Setup. **Check now** can revisit a skipped release.
+2. Choose the components to update. Setup asks for confirmation before installation. Dashboard edits will be replaced. Save a separate copy of layouts you want to keep.
+3. Exit SimHub normally, including the tray icon. You can cancel the queued update before SimHub exits. Start SimHub again after Setup reports success.
+
+The plugin retrieves a signed catalog from this GitHub repository. It verifies the publisher signature and checks the downloaded installer's SHA-256 before opening it. The Windows executable itself does not have an Authenticode signature. Inventory comparisons stay on your PC. No telemetry, profile or dashboard files are uploaded. Update preferences and downloads are in `%LOCALAPPDATA%\ApexDashboard\Updates`.
+
+### Backups
+
+Setup backs up files it replaces under `ApexBackups` inside the SimHub folder. To restore a version, close SimHub and copy the matching files back to their original relative paths. Updating leaves fuel history and device assignments intact.
 
 [Browse version tags](https://github.com/raulramires/simhub-apex-dashboard/tags) for earlier dashboard packages.
 
@@ -203,6 +219,8 @@ Close SimHub and run the latest installer to update. Setup backs up files it rep
 To regenerate both rally packages and previews, run `python Rally/build.py` with Pillow installed. Run `./Rally/Test.ps1` in PowerShell 7 to verify the shift thresholds, font and timer.
 
 With SimHub installed under Program Files (x86), run `./Installer/build.ps1` in PowerShell, then `./Installer/Test.ps1`. The build uses all four public dashboard packages and compiles Apex Dashboard against the local SimHub libraries. The test exercises the installer in a temporary directory without registering fonts. Run `./Apex-Fuel/TestProfile.ps1` to test saving profiles and rolling averages, and `node Apex-Fuel/test-dashboard.cjs` to check both dashboard integrations.
+
+For the release process and update tests, see [Publishing updates](Updates/README.md).
 
 ## Credits and licenses
 

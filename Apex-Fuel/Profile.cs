@@ -140,6 +140,34 @@ internal sealed class DashboardPanel : UserControl {
    }catch(Exception e){status.Text=e.Message;status.Foreground=Brushes.Salmon;}
   };
   body.Children.Add(save);body.Children.Add(status);
+  if(plugin.updates!=null)AddUpdates(plugin.updates);
+ }
+ void AddUpdates(UpdateService service){
+  body.Children.Add(Text("Updates  /  Apex Dashboard "+UpdateService.PluginVersion.ToString(3),20,Brushes.White));
+  var automatic=new CheckBox{Content="Check GitHub every 24 hours when no game is running",IsChecked=service.Prefs.Automatic,Foreground=Brushes.White,Margin=new Thickness(0,8,0,6)};
+  var beta=new CheckBox{Content="Include beta releases",IsChecked=service.Prefs.Beta,Foreground=Brushes.White,Margin=new Thickness(0,4,0,8)};
+  body.Children.Add(automatic);body.Children.Add(beta);
+  body.Children.Add(Text("These options save immediately. Setup always asks before installing.",13,Muted));
+  var check=new Button{MinHeight=36,Width=170,HorizontalAlignment=HorizontalAlignment.Left};
+  var line=Text("",14,Muted);
+  var review=new Button{Content="Review updates",MinHeight=36,Width=170,Margin=new Thickness(10,0,0,0)};
+  var actions=new WrapPanel();
+  actions.Children.Add(check);actions.Children.Add(review);
+  body.Children.Add(actions);body.Children.Add(line);
+  Action sync=delegate{
+   check.Content="Check now";
+   review.Visibility=service.Available==null?Visibility.Collapsed:Visibility.Visible;
+   review.IsEnabled=!service.Busy;
+   check.IsEnabled=!service.Busy;
+   line.Text=service.Status+(service.Prefs.CheckedUtc==DateTime.MinValue?"":"\nLast checked "+service.Prefs.CheckedUtc.ToLocalTime().ToString("g"));
+  };
+  RoutedEventHandler change=delegate{service.Options(automatic.IsChecked==true,beta.IsChecked==true);};
+  automatic.Click+=change;beta.Click+=change;
+  check.Click+=delegate{service.Check(true);};
+  review.Click+=delegate{service.Review();};
+  Loaded+=delegate{service.Changed+=sync;sync();};
+  Unloaded+=delegate{service.Changed-=sync;};
+  sync();
  }
 }
 }

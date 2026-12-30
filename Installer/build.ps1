@@ -19,6 +19,9 @@ try {
   $dll=Join-Path $temp.FullName "ApexFuel.Plugin.dll"
   & ..\Apex-Fuel\compile.ps1 -OutputPath $dll
   if($LASTEXITCODE){throw 'Fuel build failed'}
-  & $csc /nologo /optimize+ /target:winexe /out:..\packages\Apex-Setup.exe /r:System.IO.Compression.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll "/resource:..\packages\Apex DT8.simhubdash,DT8" "/resource:..\packages\Apex Waykron 7.simhubdash,Waykron" "/resource:..\packages\Apex Rally DT8.simhubdash,RallyDT8" "/resource:..\packages\Apex Rally Waykron 7.simhubdash,RallyWaykron" "/resource:$dll,Fuel" /resource:Exo2-Bold.ttf,Font /resource:OFL.txt,OFL.txt /resource:..\FLAG-LICENSE.txt,FLAG-LICENSE.txt /resource:..\LICENSE,LICENSE Setup.cs
+  $version=[Reflection.AssemblyName]::GetAssemblyName($dll).Version
+  $stamp=Join-Path $temp.FullName 'Version.cs'
+  ('[assembly:System.Reflection.AssemblyVersion("'+$version+'")]')|Set-Content -LiteralPath $stamp -Encoding ASCII
+  & $csc /nologo /r:System.Web.Extensions.dll /optimize+ /target:winexe /out:..\packages\Apex-Setup.exe /r:System.IO.Compression.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll "/resource:..\packages\Apex DT8.simhubdash,DT8" "/resource:..\packages\Apex Waykron 7.simhubdash,Waykron" "/resource:..\packages\Apex Rally DT8.simhubdash,RallyDT8" "/resource:..\packages\Apex Rally Waykron 7.simhubdash,RallyWaykron" "/resource:$dll,Fuel" /resource:Exo2-Bold.ttf,Font /resource:OFL.txt,OFL.txt /resource:..\FLAG-LICENSE.txt,FLAG-LICENSE.txt /resource:..\LICENSE,LICENSE Setup.cs Update.cs $stamp
   if($LASTEXITCODE){throw 'Installer build failed'}
 } finally {Pop-Location}

@@ -13,6 +13,7 @@ namespace Apex {
 [PluginAuthor("Apex")]
 public sealed partial class ApexFuel : IPlugin, IDataPlugin, IWPFSettingsV2 {
  public PluginManager PluginManager {get;set;}
+ internal UpdateService updates;
  internal History db;
  internal readonly Window window=new Window();
  string game,car,track,layout,kind,key;
@@ -25,11 +26,12 @@ public sealed partial class ApexFuel : IPlugin, IDataPlugin, IWPFSettingsV2 {
   RegisterSettings();
   RegisterRally(manager);
   RegisterResults(manager);
+  updates=new UpdateService(manager,AppDomain.CurrentDomain.BaseDirectory);
   db=new History(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"PluginsData","Common","ApexFuelHistory.json"));
   this.AttachDelegate(name:"Sample",valueProvider:()=>sample);
   this.AttachDelegate(name:"Status",valueProvider:()=>settings.Persistent?db.Status:"Session only");
  }
- public void End(PluginManager manager){if(db!=null)db.Flush();if(results!=null)results.Flush();}
+ public void End(PluginManager manager){if(updates!=null)updates.Dispose();if(db!=null)db.Flush();if(results!=null)results.Flush();}
  const string Telemetry="DataCorePlugin.GameRawData.Telemetry.";
  static double Read(PluginManager m,string prop){
   var value=m.GetPropertyValue(prop);

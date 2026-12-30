@@ -58,6 +58,60 @@ class TestProfile {
    }
   }
  }
+ static void TestUpdates(){
+  string repo=Environment.GetEnvironmentVariable("APEX_TEST_CATALOG");
+  if(String.IsNullOrEmpty(repo))return;
+  var now=DateTime.UtcNow;
+  var prefs=new UpdatePrefs();
+  Assert(UpdateService.Due(prefs,now));
+  prefs.CheckedUtc=now.AddHours(-23);
+  Assert(!UpdateService.Due(prefs,now));
+  prefs.CheckedUtc=now.AddHours(-24);
+  Assert(UpdateService.Due(prefs,now));
+  prefs.Automatic=false;Assert(!UpdateService.Due(prefs,now));
+  prefs.Automatic=true;prefs.LaterUtc=now.AddHours(1);
+  Assert(!UpdateService.Due(prefs,now));
+  var json=File.ReadAllText(Path.Combine(repo,@"Updates\catalog.json"));
+  var c=UpdateService.Verify(json);
+  if(Environment.GetEnvironmentVariable("APEX_LIVE_FEED")=="1"){
+   var raw=UpdateService.Fetch("Updates/catalog.json",65536,System.Threading.CancellationToken.None).GetAwaiter().GetResult();
+   var remote=UpdateService.Verify(System.Text.Encoding.UTF8.GetString(raw));
+   Assert(remote.Stable.Sha256==c.Stable.Sha256);
+   var package=UpdateService.Fetch("packages/Apex-Setup.exe",64*1024*1024,System.Threading.CancellationToken.None).GetAwaiter().GetResult();
+   Assert(UpdateService.Hash(package)==remote.Stable.Sha256);
+   Console.WriteLine("GitHub catalog and installer verified through the plugin HTTP client.");
+  }
+  var pkg=File.ReadAllBytes(Path.Combine(repo,@"packages\Apex-Setup.exe"));
+  Assert(c.Stable.Sha256==UpdateService.Hash(pkg));
+  pkg[0]^=1;Assert(c.Stable.Sha256!=UpdateService.Hash(pkg));
+  var bad=Newtonsoft.Json.JsonConvert.DeserializeObject<Envelope>(json);
+  var bytes=Convert.FromBase64String(bad.Payload);bytes[3]^=1;
+  bad.Payload=Convert.ToBase64String(bytes);
+  bool rejected=false;
+  try{UpdateService.Verify(Newtonsoft.Json.JsonConvert.SerializeObject(bad));}
+  catch(InvalidDataException){rejected=true;}
+  Assert(rejected);
+  string warning;
+  var local=UpdateService.Installed(@"C:\Program Files (x86)\SimHub",out warning);
+  Assert(warning=="");
+  var reference=new Version[5];
+  for(int i=0;i<5;i++)reference[i]=UpdateService.Parse(c.Stable.Versions[i]);
+  Assert(UpdateService.Compare(c.Stable,reference,false)==null);
+  for(int i=0;i<5;i++){
+   var test=(Version[])reference.Clone();
+   test[i]=new Version(0,0,0,0);
+   var found=UpdateService.Compare(c.Stable,test,false);
+   Assert(found.Mask==(1<<i)&&found.Summary.Contains(UpdateService.Names[i]));
+   test[i]=null;Assert(UpdateService.Compare(c.Stable,test,false)==null);
+   test[i]=new Version(100,0,0,0);Assert(UpdateService.Compare(c.Stable,test,false)==null);
+  }
+  var offer=UpdateService.Compare(c.Stable,new[]{new Version(0,0,0,0),null,null,null,new Version(0,0,0,0)},true);
+  var prompt=new WindowNotice(offer);
+  Assert(offer.Mask==17&&prompt.Choice==0);
+  prompt.Close();
+  Console.WriteLine("Live inventory: "+string.Join<Version>(", ",local));
+  Console.WriteLine("Signature, tampering, payload, component selection, schedule, skip defaults and prompt passed");
+ }
  static void TestResults(){
   const string t="DataCorePlugin.GameRawData.Telemetry.",s="DataCorePlugin.GameRawData.SessionData.";
   const string prefix=s+"SessionInfo.Sessions03.",row=prefix+"ResultsPositions04.";
@@ -130,6 +184,7 @@ class TestProfile {
  static void Run(){
   TestRally();
   TestResults();
+  TestUpdates();
   if(Environment.GetEnvironmentVariable("APEX_TEST_REPLAYS")=="1")CheckReplays();
   string folder=Path.Combine(Path.GetTempPath(),"ApexTest-"+Guid.NewGuid());
   var plugin=new ApexFuel();plugin.configPath=Path.Combine(folder,"profile.json");
