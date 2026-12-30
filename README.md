@@ -144,6 +144,7 @@ The following features apply to the iRacing layouts. See [Apex Rally](#apex-rall
 - **Live delta** shows gains in green and losses in red, to the nearest millisecond.
 - **PRED, LAST and BEST** show predicted, previous and session-best lap times. A faster prediction is green and a slower one is yellow. The last lap turns green when it matches or sets your best, and yellow when slower. PRED uses SimHub’s session estimate first, then its all-time estimate for the car and track when available. Without a session best, the prediction stays neutral. BEST turns purple when your scored time leads the entire iRacing grid across all classes. LAST also turns purple if it matches that time. Missing times display `--:--:---`.
 - **Center panel** shows gear, speed in km/h and your personal incident count. Fixed-width digits keep changing values aligned.
+- **Track conditions** appear to the left of the gear. AIR and TRACK use whole degrees Celsius. TRACK uses the crew reading when available and falls back to the track temperature. SURFACE shows [iRacing track wetness](https://sajax.github.io/irsdkdocs/telemetry/trackwetness.html) as DRY, M.DRY (mostly dry), TRACE (very lightly wet), DAMP (lightly wet), WET (moderately wet), V.WET (very wet) or X.WET (extremely wet). Readings refresh once a second and show a dash when unavailable.
 - **Flag alerts** temporarily replace the delta. Supported signals are red, black, orange, yellow, checkered, blue, white and green.
 
 ### Fuel strategy
