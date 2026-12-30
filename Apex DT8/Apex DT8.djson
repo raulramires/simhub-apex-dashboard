@@ -99,14 +99,14 @@
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var s=String($prop('Settings.DriverName')||'').trim().replace(/\\s+/g,' ').slice(0,32)||\"DRIVER NAME\";return s;"
+                    "Expression": "var s=String($prop('ApexFuel.DriverName')||$prop('Settings.DriverName')||'').trim().replace(/\\s+/g,' ').slice(0,32)||\"DRIVER NAME\";return s;"
                   }
                 },
                 "FontSize": {
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var s=String($prop('Settings.DriverName')||'').trim().replace(/\\s+/g,' ').slice(0,32)||\"DRIVER NAME\";if(root.last===s)return root.size;\nvar widths=root.widths||(root.widths=[22, 31, 38, 71, 58, 91, 76, 22, 36, 36, 46, 54, 24, 42, 24, 55, 63, 44, 57, 56, 64, 56, 59, 53, 62, 59, 25, 26, 52, 58, 52, 52, 77, 66, 64, 59, 69, 57, 56, 65, 69, 29, 37, 63, 54, 92, 72, 69, 62, 69, 65, 58, 61, 69, 64, 98, 64, 61, 59, 35, 55, 35, 46, 45, 35, 58, 59, 51, 59, 57, 40, 58, 60, 28, 27, 56, 33, 88, 60, 59, 60, 59, 43, 54, 40, 59, 57, 85, 57, 57, 53, 33, 26, 34, 52]);\nvar len=0;for(var i=0;i<s.length;i++)len+=widths[s.charCodeAt(i)-32]||110;\nroot.last=s;return root.size=Math.min(48,Math.floor(92800/len));"
+                    "Expression": "var s=String($prop('ApexFuel.DriverName')||$prop('Settings.DriverName')||'').trim().replace(/\\s+/g,' ').slice(0,32)||\"DRIVER NAME\";if(root.last===s)return root.size;\nvar widths=root.widths||(root.widths=[22, 31, 38, 71, 58, 91, 76, 22, 36, 36, 46, 54, 24, 42, 24, 55, 63, 44, 57, 56, 64, 56, 59, 53, 62, 59, 25, 26, 52, 58, 52, 52, 77, 66, 64, 59, 69, 57, 56, 65, 69, 29, 37, 63, 54, 92, 72, 69, 62, 69, 65, 58, 61, 69, 64, 98, 64, 61, 59, 35, 55, 35, 46, 45, 35, 58, 59, 51, 59, 57, 40, 58, 60, 28, 27, 56, 33, 88, 60, 59, 60, 59, 43, 54, 40, 59, 57, 85, 57, 57, 53, 33, 26, 34, 52]);\nvar len=0;for(var i=0;i<s.length;i++)len+=widths[s.charCodeAt(i)-32]||110;\nroot.last=s;return root.size=Math.min(48,Math.floor(92800/len));"
                   }
                 }
               }
@@ -151,7 +151,7 @@
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var v=$prop('Settings.DriverNumber');var n=String(v==null?'':v).replace(/[^0-9]/g,'').slice(0,3)||'00';return n;"
+                    "Expression": "var v=$prop('ApexFuel.DriverNumber')||$prop('Settings.DriverNumber');var n=String(v==null?'':v).replace(/[^0-9]/g,'').slice(0,3)||'00';return n;"
                   }
                 }
               }
@@ -174,7 +174,7 @@
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "return 'Flag_'+($prop('Settings.DriverFlag.Key')||'checkered');"
+                    "Expression": "return 'Flag_'+($prop('ApexFuel.Country')||$prop('Settings.DriverFlag.Key')||'checkered');"
                   }
                 }
               }
@@ -5526,7 +5526,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "function numberAt(key) {\n    var value = $prop(key);\n    return value == null || value === '' ? NaN : Number(value);\n}\nfunction raw(key) { return numberAt('DataCorePlugin.GameRawData.Telemetry.' + key); }\nvar tank = numberAt('Fuel'), lap = numberAt('CurrentLap'), progress = raw('LapDistPct');\nvar session = String($prop('SessionTypeName')).toLowerCase();\nfunction rollingAverage() {\n    var key = [session, $prop('CarModel'), $prop('TrackName'), raw('SessionNum'),\n        $prop('DataCorePlugin.GameRawData.SessionData.WeekendInfo.SubSessionID')].join('|');\n    var time = raw('SessionTime'), s = root.apexFuel;\n    if (!s || s.key !== key || time < s.time - 0.5 || lap < s.lap) {\n        s = root.apexFuel = {key:key, history:[], start:null, skip:true};\n    }\n    if (!(tank >= 0 && isFinite(tank) && progress >= 0 && progress <= 1 && lap >= 0)) {\n        s.start = null; s.skip = true; s.p = null;\n        return NaN;\n    }\n    var pit = raw('OnPitRoad') === 1 || numberAt('IsInPitLane') === 1;\n    var invalid = numberAt('LapInvalidated') === 1;\n    var changed = tank > s.level + 0.01;\n    var crossed = s.p != null && s.p > 0.85 && progress < 0.15;\n    var gap = lap > s.lap + 1 || time - s.time > 5 ||\n        (s.p != null && !crossed && Math.abs(progress-s.p)>0.3);\n    if (gap) {s.start=null; s.skip=true;}\n    if (crossed && !gap) {\n        // Interpolate the fuel level at the line between the two samples.\n        var distance = 1-s.p+progress;\n        var line = distance>0 ? s.level+(tank-s.level)*(1-s.p)/distance : tank;\n        var used = s.start-line;\n        if (s.start!=null && !s.skip && !pit && !changed && used>0 && lap>=1) {\n            s.history.push(used);\n            if (s.history.length>5) s.history.shift();\n            var sum=0;\n            for(var j=0;j<s.history.length;j++) sum+=s.history[j];\n            s.rate=sum/s.history.length;\n        }\n        s.start=line;\n        s.skip=pit || changed || lap<1;\n    } else if (s.p == null && progress===0 && lap>=1 && !pit) {\n        s.start=tank; s.skip=false;\n    }\n    if (invalid || pit || changed || lap<1) s.skip=true;\n    s.level=tank; s.p=progress; s.time=time; s.lap=lap;\n    return s.rate || NaN;\n}\nvar shared=$prop('ApexFuel.Sample');\nvar cut=typeof shared==='string'?shared.indexOf('|'):-1;\nvar rate=cut>0?Number(shared.slice(0,cut)):rollingAverage();\nvar label=cut>0?shared.slice(cut+1):'5L AVG';\nfunction fuelToAdd() {\n    if (session!=='race' || !(rate>0 && lap>=1)) return NaN;\n    var total=raw('SessionLapsTotal'), seconds=raw('SessionTimeRemain'), pace=raw('LapBestLapTime');\n    var left=Infinity;\n    if (total>0 && total<10000) left=total-lap+1-progress;\n    if (seconds>=0 && seconds<604800 && pace>0) {\n        left=Math.min(left,Math.max(1,Math.ceil(seconds/pace+progress))-progress);\n    }\n    if (!isFinite(left)) return NaN;\n    return Math.max(0,Math.round((left*rate-tank)*100+1e-7)/100);\n}\nvar add=fuelToAdd();\nreturn [isFinite(add)?'+'+add.toFixed(2):'\u2014',!isFinite(add)?'#FFA6BBCB':(add>0?'#FFFF655D':'#FF49FBA6'),rate>0?rate.toFixed(2):'\u2014',rate>0?(tank/rate).toFixed(1):'\u2014',label,(tank>=0 && tank<10)?1:0].join('|');"
+          "Expression": "function numberAt(key) {\n    var value = $prop(key);\n    return value == null || value === '' ? NaN : Number(value);\n}\nfunction raw(key) { return numberAt('DataCorePlugin.GameRawData.Telemetry.' + key); }\nvar tank = numberAt('Fuel'), lap = numberAt('CurrentLap'), progress = raw('LapDistPct');\nvar session = String($prop('SessionTypeName')).toLowerCase();\nfunction rollingAverage() {\n    var key = [session, $prop('CarModel'), $prop('TrackName'), raw('SessionNum'),\n        $prop('DataCorePlugin.GameRawData.SessionData.WeekendInfo.SubSessionID')].join('|');\n    var time = raw('SessionTime'), s = root.apexFuel;\n    if (!s || s.key !== key || time < s.time - 0.5 || lap < s.lap) {\n        s = root.apexFuel = {key:key, history:[], start:null, skip:true};\n    }\n    if (!(tank >= 0 && isFinite(tank) && progress >= 0 && progress <= 1 && lap >= 0)) {\n        s.start = null; s.skip = true; s.p = null;\n        return NaN;\n    }\n    var pit = raw('OnPitRoad') === 1 || numberAt('IsInPitLane') === 1;\n    var invalid = numberAt('LapInvalidated') === 1;\n    var changed = tank > s.level + 0.01;\n    var crossed = s.p != null && s.p > 0.85 && progress < 0.15;\n    var gap = lap > s.lap + 1 || time - s.time > 5 ||\n        (s.p != null && !crossed && Math.abs(progress-s.p)>0.3);\n    if (gap) {s.start=null; s.skip=true;}\n    if (crossed && !gap) {\n        // Interpolate the fuel level at the line between the two samples.\n        var distance = 1-s.p+progress;\n        var line = distance>0 ? s.level+(tank-s.level)*(1-s.p)/distance : tank;\n        var used = s.start-line;\n        if (s.start!=null && !s.skip && !pit && !changed && used>0 && lap>=1) {\n            s.history.push(used);\n            if (s.history.length>5) s.history.shift();\n            var sum=0;\n            for(var j=0;j<s.history.length;j++) sum+=s.history[j];\n            s.rate=sum/s.history.length;\n        }\n        s.start=line;\n        s.skip=pit || changed || lap<1;\n    } else if (s.p == null && progress===0 && lap>=1 && !pit) {\n        s.start=tank; s.skip=false;\n    }\n    if (invalid || pit || changed || lap<1) s.skip=true;\n    s.level=tank; s.p=progress; s.time=time; s.lap=lap;\n    return s.rate || NaN;\n}\nvar options=$prop('ApexFuel.FuelOptions')||'10|0';\nif(root.fuelOptions!==options){\n    var fields=options.split('|');\n    root.low=Number(fields[0]);root.reserve=Number(fields[1]);\n    root.fuelOptions=options;\n}\nvar shared=$prop('ApexFuel.Sample');\nvar cut=typeof shared==='string'?shared.indexOf('|'):-1;\nvar rate=cut>0?Number(shared.slice(0,cut)):rollingAverage();\nvar label=cut>0?shared.slice(cut+1):'5L AVG';\nfunction fuelToAdd() {\n    if (session!=='race' || !(rate>0 && lap>=1)) return NaN;\n    var total=raw('SessionLapsTotal'), seconds=raw('SessionTimeRemain'), pace=raw('LapBestLapTime');\n    var left=Infinity;\n    if (total>0 && total<10000) left=total-lap+1-progress;\n    if (seconds>=0 && seconds<604800 && pace>0) {\n        left=Math.min(left,Math.max(1,Math.ceil(seconds/pace+progress))-progress);\n    }\n    if (!isFinite(left)) return NaN;\n    return Math.max(0,Math.round((left*rate+root.reserve-tank)*100+1e-7)/100);\n}\nvar add=fuelToAdd();\nreturn [isFinite(add)?'+'+add.toFixed(2):'\u2014',!isFinite(add)?'#FFA6BBCB':(add>0?'#FFFF655D':'#FF49FBA6'),rate>0?rate.toFixed(2):'\u2014',rate>0?(tank/rate).toFixed(1):'\u2014',label,(tank>=0 && tank<root.low)?1:0].join('|');"
         }
       },
       {
@@ -5536,7 +5536,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "var k=$prop('Settings.ApexTheme.Key');\nif(root.colors && root.key===k)return root.colors;\nroot.key=k;\nswitch(k){case 'carbon':root.colors='#FF090A0B#FF191A1C#FF261E19#FF151618#FFFFA34F#FFFFF7ED#FFFFF7ED#FFFF881F#FF87E0FF#FFFFA34F';break;case 'arctic':root.colors='#FF020915#FF0A1C34#FF103159#FF09172B#FF9EC9EC#FFF1FAFF#FFEAF7FF#FF54E2FF#FF54E2FF#FF9EC9EC';break;case 'british':root.colors='#FF03110F#FF0A2521#FF10372F#FF081B1B#FFE4C780#FFFFF8E3#FFFFF8E3#FFF4CA64#FF82ECDB#FFE4C780';break;case 'white':root.colors='#FF090D13#FF1A2129#FFE3E9F0#FF11171F#FFBCC9D7#FF101923#FFF7FAFF#FFFFFFFF#FFA8D8FF#FF384956';break;default:root.colors='#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB';}return root.colors;"
+          "Expression": "var k=$prop('ApexFuel.Theme')||$prop('Settings.ApexTheme.Key');\nif(root.colors && root.key===k)return root.colors;\nroot.key=k;\nswitch(k){case 'carbon':root.colors='#FF090A0B#FF191A1C#FF261E19#FF151618#FFFFA34F#FFFFF7ED#FFFFF7ED#FFFF881F#FF87E0FF#FFFFA34F';break;case 'arctic':root.colors='#FF020915#FF0A1C34#FF103159#FF09172B#FF9EC9EC#FFF1FAFF#FFEAF7FF#FF54E2FF#FF54E2FF#FF9EC9EC';break;case 'british':root.colors='#FF03110F#FF0A2521#FF10372F#FF081B1B#FFE4C780#FFFFF8E3#FFFFF8E3#FFF4CA64#FF82ECDB#FFE4C780';break;case 'white':root.colors='#FF090D13#FF1A2129#FFE3E9F0#FF11171F#FFBCC9D7#FF101923#FFF7FAFF#FFFFFFFF#FFA8D8FF#FF384956';break;default:root.colors='#FF05080B#FF111921#FF111921#FF1B2B38#FFA6BBCB#FFF7FBFF#FFF7FBFF#FFCDFF38#FF58D9FF#FFA6BBCB';}return root.colors;"
         }
       },
       {
@@ -5655,7 +5655,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.33.0",
+    "DashboardVersion": "1.34.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
