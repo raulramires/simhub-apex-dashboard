@@ -102,6 +102,14 @@ Profile settings are saved locally in `PluginsData/Common/ApexDashboard.json` in
 
 **Apex Dashboard** lets you manage both the DT8 and Waykron 7 from one panel in SimHub. It includes [Rally controls](#apex-rally) and the fuel calculator previously called Apex Fuel. If you’re upgrading, your saved fuel history carries over.
 
+### Last iRacing result
+
+With the updated Apex Dashboard plugin and Apex DT8 v1.37 or Waykron 7 v1.20, the standby screen shows the track, overall finish, completed laps, best lap and incidents below the clock. Gold, silver and bronze mark the podium. Other finishes use the theme accent and DNF is red.
+
+Keep SimHub running through the checkered flag. Apex uses player telemetry and updates the result as scoring settles. A retirement needs confirmation from the results. Leaving early without a recorded finish keeps the previous result. Practice, qualifying, spectator sessions and replays do not replace it.
+
+Apex saves one result locally in `PluginsData/Common/ApexLastRace.json`. The screen shows **WAITING FOR TELEMETRY** until the first recorded race or when the plugin is unavailable. To check the save status, inspect `ApexFuel.LastRaceStatus` in SimHub.
+
 ### One profile for both displays
 
 Open **Apex Dashboard** in SimHub’s sidebar, enter your driver name and number, choose a flag and color theme, then click **Save settings**. Both standby screens show your driver details, and the theme applies to standby and racing. You can make these changes without opening Dash Studio.

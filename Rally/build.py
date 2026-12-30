@@ -74,6 +74,11 @@ def build(device):
         for e in settings['Settings']:
             e['Id']=uid(title+'/'+e['PropertyName'])
     idle,rally=d['Screens']
+    # Rally keeps its existing standby screen, independent of iRacing results.
+    idle['Items']=[i for i in idle['Items'] if i['Name']!='Last race']
+    for i in idle['Items']:
+        if i['Name']=='Telemetry status':
+            i['Bindings'].pop('Visible',None)
     idle['ScreenId']=uid(title+'/Standby')
     rally.update(Name='Rally',ScreenId=uid(title+'/Rally'),BackgroundColor=BLACK,Items=[])
     keep={'ApexPalette','ApexBase','ApexPanel','ApexValue','ApexGear','ApexLabel'}
