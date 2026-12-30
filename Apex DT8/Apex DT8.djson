@@ -257,8 +257,410 @@
               "Formula": {
                 "Expression": "[variable.ApexLabel]"
               }
+            },
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "return !$prop('ApexFuel.LastRaceFinish');",
+                "Interpreter": 1
+              }
             }
           }
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Name": "Last race",
+          "Group": true,
+          "Repetitions": 0,
+          "Visible": false,
+          "Left": 0,
+          "Top": 314,
+          "Width": 1280,
+          "Height": 86,
+          "BackgroundColor": "#00000000",
+          "RenderingSkip": 0,
+          "MinimumRefreshIntervalMS": 500,
+          "Bindings": {
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "return !!$prop('ApexFuel.LastRaceFinish');",
+                "Interpreter": 1
+              }
+            }
+          },
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Name": "Result Track caption",
+              "Left": 0,
+              "Width": 428,
+              "Top": 314,
+              "Height": 31,
+              "Text": "LAST RACE",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 500,
+              "BackgroundColor": "#FF0B1015",
+              "TextColor": "#FFA6BBCB",
+              "FontSize": 20,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexPanel]"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexLabel]"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Name": "Result Track value",
+              "Left": 0,
+              "Width": 428,
+              "Top": 345,
+              "Height": 55,
+              "Text": "Spa-Francorchamps",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 500,
+              "BackgroundColor": "#FF0B1015",
+              "TextColor": "#FFF7FBFF",
+              "FontSize": 37,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexPanel]"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexValue]"
+                  }
+                },
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "var name=String($prop('ApexFuel.LastRaceTrack')||'');\nif(root.track===name)return root.label;\nroot.track=name;\nvar width=0,end=0;\nfor(var i=0;i<name.length;i++){\n var c=name[i];\n width+=/[ilI1 .,'-]/.test(c)?0.34:/[mMWw@]/.test(c)?0.95:/[A-Z]/.test(c)?0.70:0.58;\n if(width<=10.15)end=i+1;\n if(width>11.05)break;\n}\nroot.label=width>11.05?name.slice(0,end).trim()+'\u2026':name;\nreturn root.label;",
+                    "Interpreter": 1
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Name": "Result Finish caption",
+              "Left": 432,
+              "Width": 164,
+              "Top": 314,
+              "Height": 31,
+              "Text": "FINISH",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 500,
+              "BackgroundColor": "#FF0B1015",
+              "TextColor": "#FFA6BBCB",
+              "FontSize": 20,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexPanel]"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexLabel]"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Name": "Result Finish value",
+              "Left": 432,
+              "Width": 164,
+              "Top": 345,
+              "Height": 55,
+              "Text": "P4",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 500,
+              "BackgroundColor": "#FF0B1015",
+              "TextColor": "#FFCDFF38",
+              "FontSize": 44,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexPanel]"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "switch($prop('ApexFuel.LastRaceFinish')){\n case 'P1': return '#FFFFD447';\n case 'P2': return '#FFC9D3DF';\n case 'P3': return '#FFE49656';\n case 'DNF': return '#FFFF3030';\n default: return $prop('variable.ApexGear')||'#FFCDFF38';\n}",
+                    "Interpreter": 1
+                  }
+                },
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[ApexFuel.LastRaceFinish]"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Name": "Result Laps caption",
+              "Left": 600,
+              "Width": 148,
+              "Top": 314,
+              "Height": 31,
+              "Text": "LAPS",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 500,
+              "BackgroundColor": "#FF0B1015",
+              "TextColor": "#FFA6BBCB",
+              "FontSize": 20,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexPanel]"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexLabel]"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Name": "Result Laps value",
+              "Left": 600,
+              "Width": 148,
+              "Top": 345,
+              "Height": 55,
+              "Text": "18",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 500,
+              "BackgroundColor": "#FF0B1015",
+              "TextColor": "#FFF7FBFF",
+              "FontSize": 44,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexPanel]"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexValue]"
+                  }
+                },
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[ApexFuel.LastRaceLaps]"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Name": "Result Best caption",
+              "Left": 752,
+              "Width": 304,
+              "Top": 314,
+              "Height": 31,
+              "Text": "BEST LAP",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 500,
+              "BackgroundColor": "#FF0B1015",
+              "TextColor": "#FFA6BBCB",
+              "FontSize": 20,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexPanel]"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexLabel]"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Name": "Result Best value",
+              "Left": 752,
+              "Width": 304,
+              "Top": 345,
+              "Height": 55,
+              "Text": "2:17.384",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 500,
+              "BackgroundColor": "#FF0B1015",
+              "TextColor": "#FFF7FBFF",
+              "FontSize": 44,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexPanel]"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexValue]"
+                  }
+                },
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[ApexFuel.LastRaceBest]"
+                  }
+                }
+              },
+              "UseMonospacedText": true,
+              "CharWidth": 30,
+              "SpecialChars": ":.",
+              "SpecialCharsWidth": 12
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Name": "Result Incidents caption",
+              "Left": 1060,
+              "Width": 220,
+              "Top": 314,
+              "Height": 31,
+              "Text": "INCIDENTS",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 500,
+              "BackgroundColor": "#FF0B1015",
+              "TextColor": "#FFA6BBCB",
+              "FontSize": 20,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexPanel]"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexLabel]"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Exo 2",
+              "FontWeight": "Bold",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "Name": "Result Incidents value",
+              "Left": 1060,
+              "Width": 220,
+              "Top": 345,
+              "Height": 55,
+              "Text": "3x",
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 500,
+              "BackgroundColor": "#FF0B1015",
+              "TextColor": "#FFFFBB59",
+              "FontSize": 44,
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexPanel]"
+                  }
+                },
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[ApexFuel.LastRaceIncidents]"
+                  }
+                }
+              }
+            }
+          ]
         }
       ],
       "ScreenEnabledExpression": {
@@ -5737,7 +6139,7 @@
     "Title": "Apex DT8",
     "Author": "Apex DT8",
     "Description": "1280 x 400 | Race and standby",
-    "DashboardVersion": "1.36.0",
+    "DashboardVersion": "1.37.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
