@@ -2,7 +2,7 @@
 
 Two iRacing dashboards for Windows, built for the **SIMDT DT8** and **Waykron 7**. Both show live timing, fuel strategy, car settings and pit guidance. Each layout fits its display at native resolution.
 
-**[Download Apex Setup for Windows](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe)** · [Install](#installation) · [Customize](#customization) · [Apex Fuel](#what-apex-fuel-does) · [Features](#features) · [Troubleshooting](#troubleshooting)
+**[Download Apex Setup for Windows](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe)** · [Install](#installation) · [Customize](#customization) · [Apex Dashboard plugin](#what-the-apex-dashboard-plugin-does) · [Features](#features) · [Troubleshooting](#troubleshooting)
 
 ## Screenshots
 
@@ -79,23 +79,33 @@ The name, number and flag appear on standby alongside the local clock. The theme
 
 Profile settings are saved locally in `PluginsData/Common/ApexDashboard.json` inside SimHub. The fuel settings apply to both displays even when the driver profiles are separate.
 
-## What Apex Fuel does
+## What the Apex Dashboard plugin does
 
-**Apex Fuel is the fuel calculator in the optional Apex Dashboard plugin.** It shares one rolling average between the DT8 and Waykron 7. Both dashboards use that average to estimate **LAPS LEFT** and, during a race, **TO ADD**. The plugin never changes your pit service settings.
+**Apex Dashboard** lets you manage both the DT8 and Waykron 7 from one panel in SimHub. It includes the fuel calculator previously called Apex Fuel. If you’re upgrading, your saved fuel history carries over.
 
-With the default five-lap window, if yesterday’s five valid laps averaged **2.75 L/lap**, you can start today’s race with that estimate in the same car on the same track layout. The label tells you where the average comes from.
+### One profile for both displays
 
-1. **HIST AVG** — You start with saved laps from previous sessions.
-2. **MIX AVG** — Each new valid lap joins the average. Once there are five samples, the oldest drops out as each new one comes in.
-3. **5L AVG** — After five valid laps today, only the current session contributes.
+Open **Apex Dashboard** in SimHub’s sidebar, enter your driver name and number, choose a flag and color theme, then click **Save settings**. Both standby screens show your driver details, and the theme applies to standby and racing. You can make these changes without opening Dash Studio.
 
-**Without the plugin**, both dashboards still calculate fuel estimates after the first complete valid lap of each session. The same applies when you drive a new car and track combination for the first time. Timing, pit guidance, alerts and customization work independently of Apex Fuel.
+Prefer a different theme or driver on each display? Clear **Use one driver profile and theme on both displays** and save. Each display will use its own Dash Studio profile. Fuel settings still apply to both.
 
-### What gets saved
+### Fuel strategy across sessions
 
-The plugin keeps the selected number of fuel consumption values per car and track layout from iRacing practice and race sessions. It skips qualifying, formation, pit, refueling, invalidated and full-course caution laps.
+Choose a rolling average of **1–10 valid laps**, set the low-fuel warning threshold and add an optional reserve to **TO ADD**. The average also determines **LAPS LEFT**. The reserve only changes the refueling estimate. The plugin never changes your pit service settings.
 
-When persistence is enabled, Apex Fuel saves the updated history in the background to `PluginsData/Common/ApexFuelHistory.json` inside the SimHub folder. It also keeps a `.bak` backup. To check whether the plugin is saving data, open **Available properties** in SimHub and search for `ApexFuel.Status`.
+With **Keep fuel history between sessions** enabled, you can start a race with an estimate from your last outing in the same car on the same track layout. Suppose yesterday’s five valid laps averaged **2.75 L/lap**. With the default five-lap setting, the display changes as you drive.
+
+| Label | Which laps count |
+| --- | --- |
+| **HIST AVG** | You start at 2.75 L/lap using yesterday’s saved laps. |
+| **MIX AVG** | Each new valid lap replaces the oldest saved lap. |
+| **5L AVG** | After five valid laps, only the current session contributes. If you choose three laps instead, this becomes **3L AVG** after three valid laps. |
+
+The plugin records valid iRacing practice and race laps. It skips qualifying, formation, pit, refueling, invalidated and full-course caution laps. With history enabled, it saves consumption values in the background to `PluginsData/Common/ApexFuelHistory.json` under SimHub and keeps a `.bak` backup. Turning history off starts a fresh average and leaves saved laps on disk.
+
+### Using the dashboards without the plugin
+
+Both dashboards still provide timing, pit guidance, alerts and per-display customization through Dash Studio. Fuel estimates start after the first full valid lap of each session and use up to five current-session laps. The low-fuel warning defaults to 10 L and the reserve to 0 L.
 
 ## Features
 
@@ -120,7 +130,7 @@ When persistence is enabled, Apex Fuel saves the updated history in the backgrou
 
 **TO ADD** multiplies estimated laps remaining by average consumption, then subtracts the fuel on board. For example, 10 laps at 2.70 L/lap with 20 L in the tank gives **+7.00 L**. The estimate includes the remaining fraction of the current lap and adds your configured reserve. With a 2 L reserve, this example becomes **+9.00 L**. It does not change your pit service settings.
 
-See [What Apex Fuel does](#what-apex-fuel-does) for how the average carries over between sessions.
+See [Fuel strategy across sessions](#fuel-strategy-across-sessions) for how the average carries over between sessions.
 
 ### Pit lane
 
