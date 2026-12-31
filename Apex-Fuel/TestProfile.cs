@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Reflection;
 using System.Windows;
@@ -16,8 +16,17 @@ class TestProfile {
   try {Run();} catch(Exception e){Console.WriteLine(e);Environment.ExitCode=1;}
  }
  static void Assert(bool value){if(!value)throw new Exception("Profile check failed");}
- static T Field<T>(StackPanel body,int index,int side) where T:Control{
-  return (T)((StackPanel)((UniformGrid)body.Children[index]).Children[side]).Children[1];
+ static void Click(Button b){b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));}
+ static void Draw(DashboardPanel panel,string file,int width=1040){
+  var area=new Size(width,880);
+  panel.Measure(area);panel.Arrange(new Rect(area));panel.UpdateLayout();
+  var bmp=new System.Windows.Media.Imaging.RenderTargetBitmap(width,880,96,96,System.Windows.Media.PixelFormats.Pbgra32);
+  bmp.Render(panel);
+  var folder=Environment.GetEnvironmentVariable("APEX_RENDER");
+  if(folder==null)return;
+  var png=new System.Windows.Media.Imaging.PngBitmapEncoder();
+  png.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bmp));
+  using(var output=File.Create(Path.Combine(folder,"Native"+file+".png")))png.Save(output);
  }
  class RallyData:GameReaderCommon.StatusDataBase {
   public object packet;
@@ -191,25 +200,40 @@ class TestProfile {
   plugin.settings=Profile.Load(plugin.configPath);
   Assert(plugin.PictureIcon!=null && ApexFuel.Flags.Length==250 && ApexFuel.Themes.Length==5);
   var panel=(DashboardPanel)plugin.GetWPFSettingsControl(null);
-  var body=(StackPanel)((ScrollViewer)panel.Content).Content;
-  Field<TextBox>(body,3,0).Text="Test Driver";
-  Field<TextBox>(body,3,1).Text="007";
-  Field<ComboBox>(body,4,0).SelectedValue="jp";
-  Field<ComboBox>(body,4,1).SelectedValue="carbon";
-  Field<ComboBox>(body,8,0).SelectedIndex=2;
-  Field<TextBox>(body,8,1).Text="8,5";
-  ((TextBox)((StackPanel)body.Children[9]).Children[1]).Text="1.2";
-  Field<ComboBox>(body,12,0).SelectedIndex=2;
-  Field<CheckBox>(body,12,1).IsChecked=false;
-  var save=(Button)body.Children[15];
-  save.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-  Console.WriteLine(((TextBlock)body.Children[16]).Text);
+  Assert(panel.preview.Flag!=null);
+  Draw(panel,"Driver");
+  Assert(((ScrollViewer)panel.Content).ScrollableWidth==0);
+  int count=panel.preview.Draws;
+  Draw(panel,"Idle");
+  Assert(count>0&&panel.preview.Draws==count);
+  for(int i=0;i<panel.themes.Length;i++){
+   Click(panel.themes[i]);Assert(panel.preview.Theme==ApexFuel.Themes[i].Key);
+  }
+  var originalFlag=panel.preview.Flag;
+  panel.driver.Text="Test Driver";panel.number.Text="007";panel.country.SelectedValue="jp";
+  Assert(panel.preview.Flag!=originalFlag);
+  Click(panel.themes[2]);
+  Click(panel.devices.options[1]);Click(panel.views.options[1]);Assert(panel.preview.Race&&panel.preview.Way);
+  Draw(panel,"Race");
+  Draw(panel,"Compact",630);
+  Click(panel.views.options[0]);Draw(panel,"WayStandby");
+  Click(panel.devices.options[0]);Click(panel.views.options[1]);Draw(panel,"DT8Race");
+  Assert(panel.preview.Race&&!panel.preview.Way);
+  Assert(PreviewData.Sample.Way.Length>30&&PreviewData.Sample.DT.Length>30);
+  panel.Open(1);panel.laps.SelectedIndex=2;panel.low.Text="8,5";panel.margin.Text="1.2";Draw(panel,"Fuel");
+  panel.Open(2);Click(panel.shift.options[2]);panel.start.IsChecked=false;Draw(panel,"Rally");
+  panel.Open(3);Draw(panel,"Updates");
+  Assert(!File.Exists(plugin.configPath));
+  panel.Open(0);Click(panel.themes[1]);
+  Click(panel.save);
   var p=Profile.Load(plugin.configPath);
   Assert(p.RallyShift==2&&!p.RallyStart&&p.RallySplits);
   Assert(p.DriverName=="Test Driver"&&p.DriverNumber=="007"&&p.Theme=="carbon"&&p.Country=="jp"&&p.Laps==3&&p.FuelOptions=="8.5|1.2");
-  Field<TextBox>(body,3,1).Text="abc";
-  save.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+  panel.number.Text="abc";
+  Click(panel.save);
   Assert(plugin.settings.DriverNumber=="007"&&Profile.Load(plugin.configPath).DriverNumber=="007");
+  Click(panel.reset);Assert(panel.number.Text=="007");panel.low.Text="201";Click(panel.save);Assert(plugin.settings.Low==8.5);
+  Console.WriteLine("WPF settings, validation, themes, reset and idle drawing verified.");
   var w=new Apex.Window();
   w.Start(new double[]{9,7,2,3,4},3,true);
   Assert(w.Output=="3|HIST AVG");

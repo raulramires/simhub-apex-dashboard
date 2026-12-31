@@ -72,16 +72,27 @@ Standalone iRacing packages calculate fuel consumption from the current session.
 
 ## Customization
 
-Open **Apex Dashboard** in SimHub’s left sidebar. Keep **Use one driver profile and theme on both displays** checked, enter your details and click **Save settings**. Both dashboards read the same profile. You can change it without opening Dash Studio.
+Open **Apex Dashboard** in the SimHub sidebar. Version **1.1.0** puts the controls in four tabs.
+
+![Apex Dashboard 1.1.0 showing the driver profile, DT8 standby preview and five color palettes](docs/images/plugin.png)
+
+| Tab | What you can do |
+| --- | --- |
+| **Driver & theme** | Enter a name and number, pick a flag and try all five palettes. Switch between DT8 and Waykron 7, then between Standby and Race. The preview uses sample times and results. |
+| **Fuel strategy** | Set the averaging window, history, warning and reserve. The example shows how the reserve changes **TO ADD**. |
+| **Rally** | Preview the shift alert at redline and turn the countdown or split differences on or off. The Flash preview stays still. |
+| **Updates** | See installed versions, check for updates and review available releases before installing. |
+
+Choose **Save changes** to apply edits across the first three tabs. **Reset changes** restores your last saved settings. Update preferences save immediately.
 
 If you upgraded from Apex Fuel, the plugin keeps the same DLL and history file. If the new sidebar entry is hidden, open **Additional plugins** and enable **Apex Dashboard** in the main menu. Upgrade the dashboard packages too. Shared settings require DT8 v1.34 or Waykron 7 v1.17 or later.
 
-To use separate profiles, clear the sharing checkbox and save. You can then change each dashboard’s own settings in **Dash Studio**. This also works without the plugin.
+To use separate profiles, turn off **Share profile and theme** and save. You can then change each dashboard’s own settings in **Dash Studio**. This also works without the plugin.
 
 | Setting | What to enter or select | Default |
 | --- | --- | --- |
 | **Driver name** | Up to 32 characters. Longer names use a smaller font. | DRIVER NAME |
-| **Driver number** | One to three digits. Leading zeros are preserved, including `007`. | 00 |
+| **Number** | One to three digits. Leading zeros are preserved, including `007`. | 00 |
 | **Nationality** | Choose from 249 country and territory flags, or use the checkered flag. | Checkered flag |
 | **Color theme** | Original Apex, Carbon & Papaya, Arctic Blue, British Racing Green or Endurance White | Original Apex |
 
@@ -91,10 +102,10 @@ The name, number and flag appear on standby alongside the local clock. The theme
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| Keep fuel history between sessions | On | Turn off to start a session-only average. Existing history stays on disk. |
+| Keep fuel history | On | Turn off to start a session-only average. Existing history stays on disk. |
 | Rolling average | 5 laps | Choose 1–10 valid laps. The label follows your selection, such as 3L AVG. |
 | Low fuel warning | 10 L | Set to 0 to disable the warning. |
-| Extra fuel included in TO ADD | 0 L | Add a reserve to the estimated fuel requirement before subtracting fuel on board. |
+| Extra fuel reserve | 0 L | Add a reserve to the estimated fuel requirement before subtracting fuel on board. |
 
 Profile settings are saved locally in `PluginsData/Common/ApexDashboard.json` inside SimHub. The fuel settings apply to both displays even when the driver profiles are separate.
 
@@ -112,9 +123,9 @@ Apex saves one result locally in `PluginsData/Common/ApexLastRace.json`. The scr
 
 ### One profile for both displays
 
-Open **Apex Dashboard** in SimHub’s sidebar, enter your driver name and number, choose a flag and color theme, then click **Save settings**. Both standby screens show your driver details, and the theme applies to standby and racing. You can make these changes without opening Dash Studio.
+Open **Driver & theme**, enable **Share profile and theme**, enter your details and click **Save changes**. Both standby screens show your driver details, and the theme applies to standby and racing. You can make these changes without opening Dash Studio.
 
-Prefer a different theme or driver on each display? Clear **Use one driver profile and theme on both displays** and save. Each display will use its own Dash Studio profile. Fuel settings still apply to both.
+Prefer a different theme or driver on each display? Turn off **Share profile and theme** and save. Each display will use its own Dash Studio profile. Fuel settings still apply to both.
 
 ### Fuel strategy across sessions
 
@@ -196,7 +207,7 @@ The pit panel appears when the limiter is active or you drive into pit lane. The
 
 ### Update notifications
 
-Existing users need to install **Apex Dashboard 1.0.1** or later once. Close SimHub, download [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe), and select just the plugin if the dashboards are already current.
+Already using **1.0.1**? Open **Apex Dashboard → Updates → Check now** to get the new panel. If your plugin lacks a working update checker, install **1.1.0** manually. Close SimHub, download [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe), and select just the plugin if the dashboards are already current.
 
 Open **Apex Dashboard → Updates** in SimHub. Automatic checks are enabled by default and run in the background once every 24 hours when no game is running. Use **Check now** for a fresh check. Beta releases are opt-in. Preferences save immediately. A failed check leaves your installation untouched and can retry after 30 minutes.
 
@@ -218,7 +229,7 @@ Setup backs up files it replaces under `ApexBackups` inside the SimHub folder. T
 
 To regenerate both rally packages and previews, run `python Rally/build.py` with Pillow installed. Run `./Rally/Test.ps1` in PowerShell 7 to verify the shift thresholds, font and timer.
 
-With SimHub installed under Program Files (x86), run `./Installer/build.ps1` in PowerShell, then `./Installer/Test.ps1`. The build uses all four public dashboard packages and compiles Apex Dashboard against the local SimHub libraries. The test exercises the installer in a temporary directory without registering fonts. Run `./Apex-Fuel/TestProfile.ps1` to test saving profiles and rolling averages, and `node Apex-Fuel/test-dashboard.cjs` to check both dashboard integrations.
+With SimHub installed under Program Files (x86), run `./Installer/build.ps1` in PowerShell 7, then `./Installer/Test.ps1`. The build uses all four public dashboard packages and compiles Apex Dashboard against the local SimHub libraries. The test exercises the installer in a temporary directory without registering fonts. Run `./Apex-Fuel/TestProfile.ps1` to test the WPF settings panel, previews, fuel history, rolling averages, rally timing and race results, and `node Apex-Fuel/test-dashboard.cjs` to check both dashboard integrations.
 
 For the release process and update tests, see [Publishing updates](Updates/README.md).
 
