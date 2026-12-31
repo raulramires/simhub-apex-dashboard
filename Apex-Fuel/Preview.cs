@@ -9,6 +9,11 @@ using Newtonsoft.Json;
 
 namespace Apex {
 internal sealed class PreviewData {
+ internal sealed class Band {
+  public int X{get;set;} public int Y{get;set;} public int W{get;set;} public int H{get;set;}
+  public int Step{get;set;}
+ }
+ public Band[][] RallyDT{get;set;} public Band[][] RallyWay{get;set;}
  internal sealed class Cell {
   public double X{get;set;} public double Y{get;set;} public double W{get;set;} public double H{get;set;}
   public string Text{get;set;} public double Size{get;set;} public bool Left{get;set;}
@@ -39,6 +44,23 @@ internal sealed class DashPreview : FrameworkElement {
  string[] palette;
  internal string Driver,Number,Theme;
  internal bool Race,Way;
+ internal int Layout=-1,Scheme,Level,Mode;
+ void DrawLights(DrawingContext dc){
+  var colors=RallyStyles.All.Colors[Scheme];
+  bool full=Level==6&&(Mode!=0||Layout!=0);
+  dc.DrawRectangle(full?ColorOf(Mode==0?colors[5]:"#CC0000"):Brushes.Black,null,new Rect(0,0,Width,Height));
+  if(!full){
+   var data=PreviewData.Sample;
+   foreach(var band in (Way?data.RallyWay:data.RallyDT)[Layout])
+    if(Layout==0||Level>band.Step)dc.DrawRectangle(Level>band.Step?ColorOf(colors[band.Step]):Brushes.Black,null,new Rect(band.X,band.Y,band.W,band.H));
+  }
+  double rail=Layout==4?Math.Round(Height*.13):0,edge=Layout==5?Math.Round(Height*.063):0;
+  double speed=Way?104:72;
+  const string ink="#F7FBFF";
+  Label(dc,"2:12.23",0,rail+edge,Width,Way?100:68,Way?70:52,ink);
+  Label(dc,"4",0,rail,Width,Height-rail,(Way?500:330)*(Layout>=4 ? .81 : 1),ink);
+  Label(dc,"126",0,Height-speed-edge,Width,speed,Way?88:62,ink);
+ }
  internal ImageSource Flag;
  internal int Draws;
  Brush ColorOf(string key){
@@ -56,6 +78,7 @@ internal sealed class DashPreview : FrameworkElement {
   dc.DrawText(t,new Point(left?x+10:x+(w-t.Width)/2,y+(left?7:(h-t.Extent)/2)-top));
  }
  protected override void OnRender(DrawingContext dc){
+  if(Layout>=0){Draws++;DrawLights(dc);return;}
   if(Theme==null)return;
   Draws++;
   var data=PreviewData.Sample;

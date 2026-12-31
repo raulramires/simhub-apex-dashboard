@@ -6,9 +6,28 @@ using GameReaderCommon;
 using SimHub.Plugins;
 
 namespace Apex {
+internal sealed class RallyStyles {
+ public string[] Layouts{get;set;}
+ public string[] Names{get;set;}
+ public string[][] Colors{get;set;}
+ internal static readonly RallyStyles All=Read();
+ static RallyStyles Read(){
+  using(var reader=new System.IO.StreamReader(typeof(RallyStyles).Assembly.GetManifestResourceStream("RallyStyles")))
+   return Newtonsoft.Json.JsonConvert.DeserializeObject<RallyStyles>(reader.ReadToEnd(),
+    new Newtonsoft.Json.JsonSerializerSettings{TypeNameHandling=Newtonsoft.Json.TypeNameHandling.None});
+ }
+}
 public sealed partial class ApexFuel {
  readonly RallyTiming rally=new RallyTiming();
  void RegisterRally(PluginManager manager){
+  this.AttachDelegate(name:"RallyLayout",valueProvider:()=>settings.RallyLayout);
+  this.AttachDelegate(name:"RallyPalette",valueProvider:()=>settings.RallyPalette);
+  // Resolve the palette once at load. Each band reads an existing color string.
+  var palettes=RallyStyles.All.Colors;
+  for(int i=0;i<6;i++){
+   int step=i;
+   this.AttachDelegate(name:"RallyColor"+step,valueProvider:()=>palettes[settings.RallyPalette][step]);
+  }
   this.AttachDelegate(name:"RallyShiftMode",valueProvider:()=>settings.RallyShift);
   this.AttachDelegate(name:"RallyStart",valueProvider:()=>settings.RallyStart?rally.Cue:"");
   this.AttachDelegate(name:"RallySplit",valueProvider:()=>settings.RallySplits?rally.Delta:"");

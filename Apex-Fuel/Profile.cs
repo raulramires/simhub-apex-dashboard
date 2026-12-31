@@ -17,7 +17,7 @@ internal sealed class Choice {
 internal sealed class Profile {
  public bool Shared=true, Persistent=true;
  public string DriverName="DRIVER NAME", DriverNumber="00", Country="checkered", Theme="original";
- public int Laps=5, RallyShift=0;
+ public int Laps=5, RallyShift=0, RallyPalette=0, RallyLayout=0;
  public bool RallyStart=true,RallySplits=true;
  public double Low=10, Margin=0;
  [JsonIgnore] public string FuelOptions;
@@ -27,6 +27,8 @@ internal sealed class Profile {
   if(!System.Text.RegularExpressions.Regex.IsMatch(DriverNumber??"", @"^[0-9]{1,3}$"))throw new ArgumentException("Use one to three digits for the driver number.");
   if(!ApexFuel.Flags.Any(x=>x.Key==Country)||!ApexFuel.Themes.Any(x=>x.Key==Theme))throw new ArgumentException("Select a flag and theme.");
   if(Laps<1||Laps>10||!(Low>=0&&Low<=200)||!(Margin>=0&&Margin<=200))throw new ArgumentException("Use 1 to 10 laps and 0 to 200 litres.");
+  if(RallyPalette<0||RallyPalette>=RallyStyles.All.Colors.Length)RallyPalette=0;
+  if(RallyLayout<0||RallyLayout>=RallyStyles.All.Layouts.Length)RallyLayout=0;
   if(RallyShift<0||RallyShift>2)RallyShift=0;
   FuelOptions=Low.ToString("R",CultureInfo.InvariantCulture)+"|"+Margin.ToString("R",CultureInfo.InvariantCulture);
  }

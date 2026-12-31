@@ -221,12 +221,39 @@ class TestProfile {
   Assert(panel.preview.Race&&!panel.preview.Way);
   Assert(PreviewData.Sample.Way.Length>30&&PreviewData.Sample.DT.Length>30);
   panel.Open(1);panel.laps.SelectedIndex=2;panel.low.Text="8,5";panel.margin.Text="1.2";Draw(panel,"Fuel");
-  panel.Open(2);Click(panel.shift.options[2]);panel.start.IsChecked=false;Draw(panel,"Rally");
+  panel.Open(2);
+  Assert(panel.layout.SelectedIndex==0&&panel.scheme.SelectedIndex==0);
+  Assert(RallyStyles.All.Colors.Length==6&&RallyStyles.All.Layouts.Length==6);
+  for(int d=0;d<2;d++){
+   Click(panel.rallyDevice.options[d]);
+   for(int layout=0;layout<6;layout++){
+    panel.layout.SelectedIndex=layout;
+    for(int palette=0;palette<6;palette++){
+     panel.scheme.SelectedIndex=palette;
+     Assert(panel.lights.Scheme==palette&&panel.lights.Layout==layout&&panel.lights.Way==(d==1));
+    }
+   }
+  }
+  panel.rpm.Value=95;
+  Draw(panel,"Frame");Assert(panel.lights.Level==5);
+  Click(panel.rallyDevice.options[0]);panel.scheme.SelectedIndex=1;panel.layout.SelectedIndex=3;
+  panel.rpm.Value=90;Draw(panel,"Rally");
+  int idle=panel.lights.Draws;Draw(panel,"RallyIdle");Assert(idle>0&&panel.lights.Draws==idle);
+  Click(panel.shift.options[2]);panel.start.IsChecked=false;panel.rpm.Value=100;
+  Assert(panel.lights.Level==6&&panel.lights.Mode==2);
+  Draw(panel,"Flash");
+  Assert(plugin.settings.RallyLayout==0&&plugin.settings.RallyPalette==0);
+  Console.WriteLine("Rally selectors, preview steps and idle drawing passed.");
   panel.Open(3);Draw(panel,"Updates");
   Assert(!File.Exists(plugin.configPath));
   panel.Open(0);Click(panel.themes[1]);
   Click(panel.save);
   var p=Profile.Load(plugin.configPath);
+  Assert(p.RallyPalette==1&&p.RallyLayout==3);
+  panel.layout.SelectedIndex=2;panel.scheme.SelectedIndex=4;Click(panel.reset);
+  Assert(panel.scheme.SelectedIndex==1&&panel.layout.SelectedIndex==3);
+  var invalid=new Profile{RallyPalette=-1,RallyLayout=6};invalid.Validate();
+  Assert(invalid.RallyPalette==0&&invalid.RallyLayout==0);
   Assert(p.RallyShift==2&&!p.RallyStart&&p.RallySplits);
   Assert(p.DriverName=="Test Driver"&&p.DriverNumber=="007"&&p.Theme=="carbon"&&p.Country=="jp"&&p.Laps==3&&p.FuelOptions=="8.5|1.2");
   panel.number.Text="abc";

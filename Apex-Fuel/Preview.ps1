@@ -27,7 +27,17 @@ foreach($m in [regex]::Matches($expression,"(?:case '(\w+)':)?root.colors='([^']
 }
 foreach($option in $choices[0].Options){if($colors[$option.Key].Count -ne 10){throw "Invalid palette $($option.Key)"}}
 $way=Get-Content "$PSScriptRoot\..\Apex Waykron 7\Apex Waykron 7.djson" -Raw -Encoding UTF8|ConvertFrom-Json
-@{Colors=$colors;DT=@(Get-PreviewItems $dt.Screens[1].Items[1..5]);Way=@(Get-PreviewItems $way.Screens[1].Items[1..5])} |
+function Get-RallyBands($name){
+ $doc=Get-Content "$PSScriptRoot\..\$name\$name.djson" -Raw -Encoding UTF8 | ConvertFrom-Json
+ foreach($layer in $doc.Screens[1].Items[0..5]){
+  $bands=foreach($band in $layer.Childrens){
+   if($band.Name -notmatch '^RPM (\d+)%'){throw "Missing RPM step in $name"}
+   @{X=$band.Left;Y=$band.Top;W=$band.Width;H=$band.Height;Step=([int]$Matches[1]-75)/5}
+  }
+  ,@($bands)
+ }
+}
+@{RallyDT=@(Get-RallyBands 'Apex Rally DT8');RallyWay=@(Get-RallyBands 'Apex Rally Waykron 7');Colors=$colors;DT=@(Get-PreviewItems $dt.Screens[1].Items[1..5]);Way=@(Get-PreviewItems $way.Screens[1].Items[1..5])} |
  ConvertTo-Json -Depth 6 -Compress | Set-Content "$temp\preview.json" -Encoding UTF8
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip=[IO.Compression.ZipFile]::OpenRead("$PSScriptRoot\..\Apex DT8\Apex DT8.djson.ressources")

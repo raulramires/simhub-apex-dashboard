@@ -35,13 +35,34 @@ The previews use sample telemetry. On both displays, **TIME LEFT** is the sessio
 
 ![Apex Rally on DT8 at redline](Apex%20Rally%20DT8/Apex%20Rally%20DT8.djson.01.png)
 
-The top timer uses SimHub’s current lap time in minutes, seconds and hundredths. In rally games this depends on the game supplying stage time through that channel. Gear fills the center and speed in km/h sits below it.
+The top timer shows stage time in minutes, seconds and hundredths. Gear fills the center and speed in km/h sits below it. In DiRT Rally 2.0, if the clock drops to zero near the finish, Apex holds the last timed sample and uses the reported finish time when available and consistent with that sample. The held time can differ slightly from the official result.
 
-Lights progress inward through three greens at **75%, 80% and 85%**, yellow at **90%**, orange at **95%** and red at the configured redline or SimHub shift signal. Check the car’s redline RPM if the outer bands stay dark.
+The standalone dashboards use the **Original** palette and layout. Lights build inward at **75%, 80%, 85%, 90% and 95%** of redline. The final step triggers at redline or on the SimHub shift signal. Check the car’s redline RPM if the outer bands stay dark.
 
-The standalone dashboards include the timer, gear, speed and Classic lights. Install the updated **Apex Dashboard** plugin for the following features. Enable game telemetry in SimHub, then open **Apex Dashboard → Rally** and save your settings.
+#### Customize the shift lights
 
-- **Shift alert** defaults to Classic. Full red fills the screen at redline. Flash alternates red and black every 300 ms.
+1. Install **Apex Dashboard 1.2.0** and **Apex Rally 1.2.0** for your display. Enable game telemetry in SimHub.
+2. Open **Apex Dashboard → Rally**. Choose a **Color palette** and **RPM layout** independently. Both default to **Original**.
+3. Select **DT8** or **Waykron 7** in **RPM preview** and move the slider from 70% to 100%. The display selector changes only the preview.
+4. Click **Save changes**. Both rally dashboards share these settings. The iRacing color theme stays separate.
+
+![Rally settings with Glacier and Segmented at 90% RPM on DT8](docs/images/rally-settings.png)
+
+Mix any of the six palettes (**Original**, **Glacier**, **Forest**, **Sunset**, **Night Stage** and **Apex Lime**) with any layout for 36 combinations.
+
+| RPM layout | How the lights build |
+| --- | --- |
+| Original | Bands move inward from both sides. |
+| Center Out | Bands expand from the gear toward the edges. |
+| Twin Towers | Two vertical bars rise from the bottom. |
+| Segmented | Five separated blocks per side light up toward the center. |
+| Top Rail | Lights converge from both ends of a strip above the timer. |
+| Frame | Lights follow the edges around the gear. |
+
+**Shift alert** defaults to **Classic**. At redline, Original lights the center band. The other layouts fill the screen with the final palette color. **Full red** overrides that color, and **Flash** alternates red and black every 300 ms. The preview pauses the flash on red.
+
+#### Stage starts and splits
+
 - **Countdown and GO** uses the stage clock in EA SPORTS WRC and DiRT Rally 2.0. Map the **RallyCountdown** action under **Controls and events** and press it at the co-driver’s five-second call. The games can hold the timer at zero before launch, so the countdown needs this manual cue. GO appears automatically during the first 0.65 seconds of a clean stage start, even without a mapped button. A jump directly to a penalty time suppresses GO and the elapsed time keeps the penalty. Follow the in-game start signal.
 - **Split differences** replace the timer for three seconds. Green means faster, yellow means slower, and white means tied. WRC compares the previous sector time at matching stage gates. DiRT compares elapsed time at each 1 km checkpoint, using interpolation between samples. These are Apex comparisons, independent of the leaderboard.
 - Your first pass records references for the stage and car as identified by telemetry. The plugin keeps up to 2,048 best splits in memory until SimHub exits or the cache fills. Replays use separate references. Missing split data leaves the stage timer visible.
@@ -72,15 +93,15 @@ Standalone iRacing packages calculate fuel consumption from the current session.
 
 ## Customization
 
-Open **Apex Dashboard** in the SimHub sidebar. Version **1.1.0** puts the controls in four tabs.
+Open **Apex Dashboard** in the SimHub sidebar. Version **1.2.0** groups the controls into four tabs.
 
-![Apex Dashboard 1.1.0 showing the driver profile, DT8 standby preview and five color palettes](docs/images/plugin.png)
+![Apex Dashboard showing the driver profile, DT8 standby preview and five color palettes](docs/images/plugin.png)
 
 | Tab | What you can do |
 | --- | --- |
 | **Driver & theme** | Enter a name and number, pick a flag and try all five palettes. Switch between DT8 and Waykron 7, then between Standby and Race. The preview uses sample times and results. |
 | **Fuel strategy** | Set the averaging window, history, warning and reserve. The example shows how the reserve changes **TO ADD**. |
-| **Rally** | Preview the shift alert at redline and turn the countdown or split differences on or off. The Flash preview stays still. |
+| **Rally** | [Customize shift lights](#customize-the-shift-lights), preview RPM levels and toggle the countdown or split differences. |
 | **Updates** | See installed versions, check for updates and review available releases before installing. |
 
 Choose **Save changes** to apply edits across the first three tabs. **Reset changes** restores your last saved settings. Update preferences save immediately.
@@ -207,7 +228,7 @@ The pit panel appears when the limiter is active or you drive into pit lane. The
 
 ### Update notifications
 
-Already using **1.0.1**? Open **Apex Dashboard → Updates → Check now** to get the new panel. If your plugin lacks a working update checker, install **1.1.0** manually. Close SimHub, download [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe), and select just the plugin if the dashboards are already current.
+For the new Rally controls, open **Apex Dashboard → Updates → Check now** and update both the plugin and your installed rally dashboards to **1.2.0**. The iRacing dashboards are unchanged. If your plugin lacks a working update checker, close SimHub, download [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe) and select the plugin and the rally dashboards you use.
 
 Open **Apex Dashboard → Updates** in SimHub. Automatic checks are enabled by default and run in the background once every 24 hours when no game is running. Use **Check now** for a fresh check. Beta releases are opt-in. Preferences save immediately. A failed check leaves your installation untouched and can retry after 30 minutes.
 
@@ -227,7 +248,7 @@ Setup backs up files it replaces under `ApexBackups` inside the SimHub folder. T
 
 ## Building and testing
 
-To regenerate both rally packages and previews, run `python Rally/build.py` with Pillow installed. Run `./Rally/Test.ps1` in PowerShell 7 to verify the shift thresholds, font and timer.
+To regenerate both rally packages and previews, run `python Rally/build.py` with Pillow installed. Run `./Rally/Test.ps1` in PowerShell 7 to verify the 36 palette and layout combinations on each display, standalone defaults, shift thresholds, font and timer.
 
 With SimHub installed under Program Files (x86), run `./Installer/build.ps1` in PowerShell 7, then `./Installer/Test.ps1`. The build uses all four public dashboard packages and compiles Apex Dashboard against the local SimHub libraries. The test exercises the installer in a temporary directory without registering fonts. Run `./Apex-Fuel/TestProfile.ps1` to test the WPF settings panel, previews, fuel history, rolling averages, rally timing and race results, and `node Apex-Fuel/test-dashboard.cjs` to check both dashboard integrations.
 

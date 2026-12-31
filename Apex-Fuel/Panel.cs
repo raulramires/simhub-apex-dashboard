@@ -91,7 +91,12 @@ internal sealed class DashboardPanel : UserControl {
  internal readonly Button[] themes=new Button[ApexFuel.Themes.Length];
  readonly TextBlock[] ticks=new TextBlock[ApexFuel.Themes.Length];
  readonly UniformGrid palettes=new UniformGrid{Columns=5,Margin=new Thickness(-6,16,-6,0)};
- readonly Border redline=Box(null,Brushes.Red);
+ internal readonly DashPreview lights=new DashPreview{Width=1280,Height=400,ClipToBounds=true};
+ internal readonly ComboBox scheme=new ComboBox{ItemsSource=RallyStyles.All.Names,Padding=new Thickness(13,0,25,0)};
+ internal readonly ComboBox layout=new ComboBox{ItemsSource=RallyStyles.All.Layouts,Padding=new Thickness(13,0,25,0)};
+ internal readonly Slider rpm=new Slider{Minimum=70,Maximum=100,SmallChange=5,LargeChange=5,TickFrequency=5,IsSnapToTickEnabled=true,Value=90,VerticalAlignment=VerticalAlignment.Center};
+ internal Selector rallyDevice;
+ readonly TextBlock percent=Text("",14,Accent,true);
  readonly Grid columns=new Grid();
  readonly Viewbox screen=new Viewbox{Stretch=Stretch.Uniform};
  internal readonly Selector shift;
@@ -244,22 +249,31 @@ internal sealed class DashboardPanel : UserControl {
   example.Text=Litres(margin.Text,out reserve)?"Example at 2.7 L/lap  •  10 laps left  •  14 L in tank     →     TO ADD  +"+(13+reserve).ToString("F2")+" L":"Enter a reserve between 0 and 200 L.";
  }
  FrameworkElement RallyPage(){
-  var gear=Heading("4");gear.FontSize=86;gear.HorizontalAlignment=HorizontalAlignment.Center;
-  redline.Child=gear;redline.Height=100;redline.Margin=Gap(20);modeNote.Margin=Gap(5);
-  return Page("Rally","EA SPORTS WRC · DiRT Rally 2.0",Row("Shift alert",null,shift),Divider(),redline,modeNote,
+  var fields=new UniformGrid{Columns=2,Margin=Gap(16)};
+  var left=Field("Color palette",scheme);left.Margin=new Thickness(0,0,14,0);
+  fields.Children.Add(left);fields.Children.Add(Field("RPM layout",layout));
+  var sample=new Viewbox{Child=lights,MaxHeight=170,Margin=new Thickness(0,10,0,10)};
+  rallyDevice=new Selector(i=>{
+   lights.Way=i==1;lights.Width=i==1?1024:1280;lights.Height=i==1?600:400;lights.InvalidateVisual();
+  },"DT8","Waykron 7");
+  var tools=Pair(Text("RPM preview",15,White,true),rallyDevice);tools.Margin=Gap(12);
+  percent.Margin=new Thickness(15,0,0,0);percent.Width=80;
+  Describe(rpm,"Preview RPM percentage");modeNote.Margin=Gap(6);
+  rpm.ValueChanged+=delegate{RenderShift();};
+  scheme.SelectionChanged+=delegate{if(!loading){RenderShift();Changed();}};
+  layout.SelectionChanged+=delegate{if(!loading){RenderShift();Changed();}};
+  return Page("Rally","EA SPORTS WRC · DiRT Rally 2.0",fields,Row("Shift alert",null,shift),Divider(),
+   tools,sample,Pair(rpm,percent),modeNote,Divider(14),
    Row("Countdown and GO","Map RallyCountdown in Controls and events. Press at the five-second call. GO follows the game clock.",start),Divider(),
    Row("Split differences","Compare WRC sectors or DiRT 1 km checkpoints with your best this session.",splits));
  }
  void RenderShift(){
-  var gradient=new LinearGradientBrush{StartPoint=new Point(0,0),EndPoint=new Point(1,0)};
-  var colors=new[]{"#218B21","#FFCC00","#CC0000","#FFCC00","#218B21"};
-  double[] stops={0,.15,.33,.67,.85,1};
-  for(int i=0;i<5;i++){
-   var c=((SolidColorBrush)Paint(colors[i])).Color;
-   gradient.GradientStops.Add(new GradientStop(c,stops[i]));gradient.GradientStops.Add(new GradientStop(c,stops[i+1]));
-  }
-  redline.Background=shift.Index==0?gradient:Paint("#CC0000");
-  modeNote.Text=shift.Index==2?"Alternates red and black every 300 ms. Preview paused.":"Preview at redline";
+  if(layout.SelectedIndex<0||scheme.SelectedIndex<0)return;
+  lights.Layout=layout.SelectedIndex;lights.Scheme=scheme.SelectedIndex;
+  lights.Level=(int)(rpm.Value-70)/5;lights.Mode=shift.Index;
+  percent.Text=rpm.Value.ToString("0")+"% RPM";
+  modeNote.Text=shift.Index==2?"Flash alternates red and black at redline. Preview paused.":"Move the slider to preview the lights. Shift alert starts at 100%.";
+  lights.InvalidateVisual();
  }
  FrameworkElement UpdatesPage(){
   var service=plugin.updates;
@@ -309,6 +323,7 @@ internal sealed class DashboardPanel : UserControl {
   driver.Text=p.DriverName;number.Text=p.DriverNumber;country.SelectedValue=p.Country;share.IsChecked=p.Shared;
   Theme(Array.FindIndex(ApexFuel.Themes,t=>t.Key==p.Theme));
   laps.SelectedIndex=p.Laps-1;low.Text=p.Low.ToString();margin.Text=p.Margin.ToString();persist.IsChecked=p.Persistent;
+  layout.SelectedIndex=p.RallyLayout;scheme.SelectedIndex=p.RallyPalette;
   shift.Select(p.RallyShift);RenderShift();start.IsChecked=p.RallyStart;splits.IsChecked=p.RallySplits;
   status.Text=plugin.warning!=""?plugin.warning:"Preview uses sample race data.";
   status.Foreground=plugin.warning!=""?Brushes.Salmon:Muted;loading=false;
@@ -321,6 +336,7 @@ internal sealed class DashboardPanel : UserControl {
    }
    var next=new Profile{Shared=share.IsChecked==true,DriverName=driver.Text,DriverNumber=number.Text.Trim(),
     Country=(string)country.SelectedValue,Theme=preview.Theme,Persistent=persist.IsChecked==true,
+    RallyLayout=layout.SelectedIndex,RallyPalette=scheme.SelectedIndex,
     RallyShift=shift.Index,RallyStart=start.IsChecked==true,RallySplits=splits.IsChecked==true,
     Laps=laps.SelectedIndex+1,Low=warning,Margin=reserve};
    try{next.Validate();}catch(ArgumentException){Open(0);throw;}

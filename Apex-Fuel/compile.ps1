@@ -12,6 +12,7 @@ $choices[0].Options|ConvertTo-Json|Set-Content "$temp\themes.json" -Encoding UTF
 $choices[3].Options|ConvertTo-Json|Set-Content "$temp\flags.json" -Encoding UTF8
 $pluginInputs=@("@$temp\flags.rsp",
   "/resource:$temp\preview.json,Preview",
+  "/resource:$PSScriptRoot\..\Rally\Styles.json,RallyStyles",
   "/resource:$PSScriptRoot\Panel.xaml,Panel",
   "$PSScriptRoot\Panel.cs",
   "$PSScriptRoot\Preview.cs",
