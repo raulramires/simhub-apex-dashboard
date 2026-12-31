@@ -292,127 +292,1756 @@
       "BackgroundColor": "#FF000000",
       "Items": [
         {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
-          "IsRectangleItem": true,
-          "Name": "RPM 75%",
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 0,
+          "Name": "Original",
           "Left": 0,
           "Top": 0,
           "Width": 1024,
           "Height": 600,
-          "Visible": true,
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
           "BackgroundColor": "#FF000000",
+          "Visible": true,
           "Bindings": {
-            "BackgroundColor": {
+            "Visible": {
               "Mode": 2,
               "Formula": {
-                "Expression": "if([variable.RallyShift]=7,'#FFCC0000',if([variable.RallyShift]>=1,'#FF106031','#FF000000'))"
+                "Expression": "[variable.RallyLayout]<=0"
               }
             }
-          }
+          },
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 75% 1",
+              "Left": 0,
+              "Top": 0,
+              "Width": 1024,
+              "Height": 600,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>0,if([variable.RallyLayout]<0,'#FF106031',[ApexFuel.RallyColor0]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 80% 2",
+              "Left": 68,
+              "Top": 0,
+              "Width": 888,
+              "Height": 600,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>1,if([variable.RallyLayout]<0,'#FF228B22',[ApexFuel.RallyColor1]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 85% 3",
+              "Left": 137,
+              "Top": 0,
+              "Width": 750,
+              "Height": 600,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>2,if([variable.RallyLayout]<0,'#FF35D059',[ApexFuel.RallyColor2]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 90% 4",
+              "Left": 205,
+              "Top": 0,
+              "Width": 614,
+              "Height": 600,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>3,if([variable.RallyLayout]<0,'#FFFFCA01',[ApexFuel.RallyColor3]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 95% 5",
+              "Left": 274,
+              "Top": 0,
+              "Width": 476,
+              "Height": 600,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>4,if([variable.RallyLayout]<0,'#FFFF8000',[ApexFuel.RallyColor4]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 100% 6",
+              "Left": 342,
+              "Top": 0,
+              "Width": 340,
+              "Height": 600,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>5,if([variable.RallyLayout]<0,'#FFCC0000',[ApexFuel.RallyColor5]),'#FF000000')"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 0,
+          "Name": "Center Out",
+          "Left": 0,
+          "Top": 0,
+          "Width": 1024,
+          "Height": 600,
+          "BackgroundColor": "#FF000000",
+          "Visible": false,
+          "Bindings": {
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.RallyLayout]=1"
+              }
+            }
+          },
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 75% 1",
+              "Left": 410,
+              "Top": 0,
+              "Width": 102,
+              "Height": 600,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>0,if([variable.RallyLayout]<0,'#FF106031',[ApexFuel.RallyColor0]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 75% 2",
+              "Left": 512,
+              "Top": 0,
+              "Width": 102,
+              "Height": 600,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>0,if([variable.RallyLayout]<0,'#FF106031',[ApexFuel.RallyColor0]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 80% 3",
+              "Left": 307,
+              "Top": 0,
+              "Width": 103,
+              "Height": 600,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>1,if([variable.RallyLayout]<0,'#FF228B22',[ApexFuel.RallyColor1]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 80% 4",
+              "Left": 614,
+              "Top": 0,
+              "Width": 103,
+              "Height": 600,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>1,if([variable.RallyLayout]<0,'#FF228B22',[ApexFuel.RallyColor1]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 85% 5",
+              "Left": 205,
+              "Top": 0,
+              "Width": 102,
+              "Height": 600,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>2,if([variable.RallyLayout]<0,'#FF35D059',[ApexFuel.RallyColor2]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 85% 6",
+              "Left": 717,
+              "Top": 0,
+              "Width": 102,
+              "Height": 600,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>2,if([variable.RallyLayout]<0,'#FF35D059',[ApexFuel.RallyColor2]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 90% 7",
+              "Left": 102,
+              "Top": 0,
+              "Width": 103,
+              "Height": 600,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>3,if([variable.RallyLayout]<0,'#FFFFCA01',[ApexFuel.RallyColor3]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 90% 8",
+              "Left": 819,
+              "Top": 0,
+              "Width": 103,
+              "Height": 600,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>3,if([variable.RallyLayout]<0,'#FFFFCA01',[ApexFuel.RallyColor3]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 95% 9",
+              "Left": 0,
+              "Top": 0,
+              "Width": 102,
+              "Height": 600,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>4,if([variable.RallyLayout]<0,'#FFFF8000',[ApexFuel.RallyColor4]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 95% 10",
+              "Left": 922,
+              "Top": 0,
+              "Width": 102,
+              "Height": 600,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>4,if([variable.RallyLayout]<0,'#FFFF8000',[ApexFuel.RallyColor4]),'#FF000000')"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 0,
+          "Name": "Twin Towers",
+          "Left": 0,
+          "Top": 0,
+          "Width": 1024,
+          "Height": 600,
+          "BackgroundColor": "#FF000000",
+          "Visible": false,
+          "Bindings": {
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.RallyLayout]=2"
+              }
+            }
+          },
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 75% 1",
+              "Left": 0,
+              "Top": 480,
+              "Width": 189,
+              "Height": 120,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>0,if([variable.RallyLayout]<0,'#FF106031',[ApexFuel.RallyColor0]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 75% 2",
+              "Left": 835,
+              "Top": 480,
+              "Width": 189,
+              "Height": 120,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>0,if([variable.RallyLayout]<0,'#FF106031',[ApexFuel.RallyColor0]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 80% 3",
+              "Left": 0,
+              "Top": 360,
+              "Width": 189,
+              "Height": 120,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>1,if([variable.RallyLayout]<0,'#FF228B22',[ApexFuel.RallyColor1]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 80% 4",
+              "Left": 835,
+              "Top": 360,
+              "Width": 189,
+              "Height": 120,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>1,if([variable.RallyLayout]<0,'#FF228B22',[ApexFuel.RallyColor1]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 85% 5",
+              "Left": 0,
+              "Top": 240,
+              "Width": 189,
+              "Height": 120,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>2,if([variable.RallyLayout]<0,'#FF35D059',[ApexFuel.RallyColor2]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 85% 6",
+              "Left": 835,
+              "Top": 240,
+              "Width": 189,
+              "Height": 120,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>2,if([variable.RallyLayout]<0,'#FF35D059',[ApexFuel.RallyColor2]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 90% 7",
+              "Left": 0,
+              "Top": 120,
+              "Width": 189,
+              "Height": 120,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>3,if([variable.RallyLayout]<0,'#FFFFCA01',[ApexFuel.RallyColor3]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 90% 8",
+              "Left": 835,
+              "Top": 120,
+              "Width": 189,
+              "Height": 120,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>3,if([variable.RallyLayout]<0,'#FFFFCA01',[ApexFuel.RallyColor3]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 95% 9",
+              "Left": 0,
+              "Top": 0,
+              "Width": 189,
+              "Height": 120,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>4,if([variable.RallyLayout]<0,'#FFFF8000',[ApexFuel.RallyColor4]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 95% 10",
+              "Left": 835,
+              "Top": 0,
+              "Width": 189,
+              "Height": 120,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>4,if([variable.RallyLayout]<0,'#FFFF8000',[ApexFuel.RallyColor4]),'#FF000000')"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 0,
+          "Name": "Segmented",
+          "Left": 0,
+          "Top": 0,
+          "Width": 1024,
+          "Height": 600,
+          "BackgroundColor": "#FF000000",
+          "Visible": false,
+          "Bindings": {
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.RallyLayout]=3"
+              }
+            }
+          },
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 75% 1",
+              "Left": 4,
+              "Top": 5,
+              "Width": 58,
+              "Height": 590,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>0,if([variable.RallyLayout]<0,'#FF106031',[ApexFuel.RallyColor0]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 75% 2",
+              "Left": 962,
+              "Top": 5,
+              "Width": 58,
+              "Height": 590,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>0,if([variable.RallyLayout]<0,'#FF106031',[ApexFuel.RallyColor0]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 80% 3",
+              "Left": 70,
+              "Top": 5,
+              "Width": 58,
+              "Height": 590,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>1,if([variable.RallyLayout]<0,'#FF228B22',[ApexFuel.RallyColor1]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 80% 4",
+              "Left": 896,
+              "Top": 5,
+              "Width": 58,
+              "Height": 590,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>1,if([variable.RallyLayout]<0,'#FF228B22',[ApexFuel.RallyColor1]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 85% 5",
+              "Left": 136,
+              "Top": 5,
+              "Width": 58,
+              "Height": 590,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>2,if([variable.RallyLayout]<0,'#FF35D059',[ApexFuel.RallyColor2]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 85% 6",
+              "Left": 830,
+              "Top": 5,
+              "Width": 58,
+              "Height": 590,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>2,if([variable.RallyLayout]<0,'#FF35D059',[ApexFuel.RallyColor2]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 90% 7",
+              "Left": 202,
+              "Top": 5,
+              "Width": 58,
+              "Height": 590,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>3,if([variable.RallyLayout]<0,'#FFFFCA01',[ApexFuel.RallyColor3]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 90% 8",
+              "Left": 764,
+              "Top": 5,
+              "Width": 58,
+              "Height": 590,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>3,if([variable.RallyLayout]<0,'#FFFFCA01',[ApexFuel.RallyColor3]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 95% 9",
+              "Left": 268,
+              "Top": 5,
+              "Width": 58,
+              "Height": 590,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>4,if([variable.RallyLayout]<0,'#FFFF8000',[ApexFuel.RallyColor4]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 95% 10",
+              "Left": 698,
+              "Top": 5,
+              "Width": 58,
+              "Height": 590,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>4,if([variable.RallyLayout]<0,'#FFFF8000',[ApexFuel.RallyColor4]),'#FF000000')"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 0,
+          "Name": "Top Rail",
+          "Left": 0,
+          "Top": 0,
+          "Width": 1024,
+          "Height": 600,
+          "BackgroundColor": "#FF000000",
+          "Visible": false,
+          "Bindings": {
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.RallyLayout]=4"
+              }
+            }
+          },
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 75% 1",
+              "Left": 3,
+              "Top": 0,
+              "Width": 96,
+              "Height": 78,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>0,if([variable.RallyLayout]<0,'#FF106031',[ApexFuel.RallyColor0]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 75% 2",
+              "Left": 925,
+              "Top": 0,
+              "Width": 96,
+              "Height": 78,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>0,if([variable.RallyLayout]<0,'#FF106031',[ApexFuel.RallyColor0]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 80% 3",
+              "Left": 105,
+              "Top": 0,
+              "Width": 97,
+              "Height": 78,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>1,if([variable.RallyLayout]<0,'#FF228B22',[ApexFuel.RallyColor1]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 80% 4",
+              "Left": 822,
+              "Top": 0,
+              "Width": 97,
+              "Height": 78,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>1,if([variable.RallyLayout]<0,'#FF228B22',[ApexFuel.RallyColor1]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 85% 5",
+              "Left": 208,
+              "Top": 0,
+              "Width": 96,
+              "Height": 78,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>2,if([variable.RallyLayout]<0,'#FF35D059',[ApexFuel.RallyColor2]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 85% 6",
+              "Left": 720,
+              "Top": 0,
+              "Width": 96,
+              "Height": 78,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>2,if([variable.RallyLayout]<0,'#FF35D059',[ApexFuel.RallyColor2]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 90% 7",
+              "Left": 310,
+              "Top": 0,
+              "Width": 97,
+              "Height": 78,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>3,if([variable.RallyLayout]<0,'#FFFFCA01',[ApexFuel.RallyColor3]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 90% 8",
+              "Left": 617,
+              "Top": 0,
+              "Width": 97,
+              "Height": 78,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>3,if([variable.RallyLayout]<0,'#FFFFCA01',[ApexFuel.RallyColor3]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 95% 9",
+              "Left": 413,
+              "Top": 0,
+              "Width": 96,
+              "Height": 78,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>4,if([variable.RallyLayout]<0,'#FFFF8000',[ApexFuel.RallyColor4]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 95% 10",
+              "Left": 515,
+              "Top": 0,
+              "Width": 96,
+              "Height": 78,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>4,if([variable.RallyLayout]<0,'#FFFF8000',[ApexFuel.RallyColor4]),'#FF000000')"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.Layer, SimHub.Plugins",
+          "Group": true,
+          "Repetitions": 0,
+          "Name": "Frame",
+          "Left": 0,
+          "Top": 0,
+          "Width": 1024,
+          "Height": 600,
+          "BackgroundColor": "#FF000000",
+          "Visible": false,
+          "Bindings": {
+            "Visible": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "[variable.RallyLayout]=5"
+              }
+            }
+          },
+          "Childrens": [
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 75% 1",
+              "Left": 0,
+              "Top": 0,
+              "Width": 102,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>0,if([variable.RallyLayout]<0,'#FF106031',[ApexFuel.RallyColor0]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 75% 2",
+              "Left": 922,
+              "Top": 0,
+              "Width": 102,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>0,if([variable.RallyLayout]<0,'#FF106031',[ApexFuel.RallyColor0]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 75% 3",
+              "Left": 0,
+              "Top": 562,
+              "Width": 102,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>0,if([variable.RallyLayout]<0,'#FF106031',[ApexFuel.RallyColor0]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 75% 4",
+              "Left": 922,
+              "Top": 562,
+              "Width": 102,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>0,if([variable.RallyLayout]<0,'#FF106031',[ApexFuel.RallyColor0]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 75% 5",
+              "Left": 0,
+              "Top": 480,
+              "Width": 38,
+              "Height": 82,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>0,if([variable.RallyLayout]<0,'#FF106031',[ApexFuel.RallyColor0]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 75% 6",
+              "Left": 986,
+              "Top": 480,
+              "Width": 38,
+              "Height": 82,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>0,if([variable.RallyLayout]<0,'#FF106031',[ApexFuel.RallyColor0]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 80% 7",
+              "Left": 102,
+              "Top": 0,
+              "Width": 103,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>1,if([variable.RallyLayout]<0,'#FF228B22',[ApexFuel.RallyColor1]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 80% 8",
+              "Left": 819,
+              "Top": 0,
+              "Width": 103,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>1,if([variable.RallyLayout]<0,'#FF228B22',[ApexFuel.RallyColor1]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 80% 9",
+              "Left": 102,
+              "Top": 562,
+              "Width": 103,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>1,if([variable.RallyLayout]<0,'#FF228B22',[ApexFuel.RallyColor1]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 80% 10",
+              "Left": 819,
+              "Top": 562,
+              "Width": 103,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>1,if([variable.RallyLayout]<0,'#FF228B22',[ApexFuel.RallyColor1]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 80% 11",
+              "Left": 0,
+              "Top": 360,
+              "Width": 38,
+              "Height": 120,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>1,if([variable.RallyLayout]<0,'#FF228B22',[ApexFuel.RallyColor1]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 80% 12",
+              "Left": 986,
+              "Top": 360,
+              "Width": 38,
+              "Height": 120,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>1,if([variable.RallyLayout]<0,'#FF228B22',[ApexFuel.RallyColor1]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 85% 13",
+              "Left": 205,
+              "Top": 0,
+              "Width": 102,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>2,if([variable.RallyLayout]<0,'#FF35D059',[ApexFuel.RallyColor2]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 85% 14",
+              "Left": 717,
+              "Top": 0,
+              "Width": 102,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>2,if([variable.RallyLayout]<0,'#FF35D059',[ApexFuel.RallyColor2]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 85% 15",
+              "Left": 205,
+              "Top": 562,
+              "Width": 102,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>2,if([variable.RallyLayout]<0,'#FF35D059',[ApexFuel.RallyColor2]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 85% 16",
+              "Left": 717,
+              "Top": 562,
+              "Width": 102,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>2,if([variable.RallyLayout]<0,'#FF35D059',[ApexFuel.RallyColor2]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 85% 17",
+              "Left": 0,
+              "Top": 240,
+              "Width": 38,
+              "Height": 120,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>2,if([variable.RallyLayout]<0,'#FF35D059',[ApexFuel.RallyColor2]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 85% 18",
+              "Left": 986,
+              "Top": 240,
+              "Width": 38,
+              "Height": 120,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>2,if([variable.RallyLayout]<0,'#FF35D059',[ApexFuel.RallyColor2]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 90% 19",
+              "Left": 307,
+              "Top": 0,
+              "Width": 103,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>3,if([variable.RallyLayout]<0,'#FFFFCA01',[ApexFuel.RallyColor3]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 90% 20",
+              "Left": 614,
+              "Top": 0,
+              "Width": 103,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>3,if([variable.RallyLayout]<0,'#FFFFCA01',[ApexFuel.RallyColor3]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 90% 21",
+              "Left": 307,
+              "Top": 562,
+              "Width": 103,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>3,if([variable.RallyLayout]<0,'#FFFFCA01',[ApexFuel.RallyColor3]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 90% 22",
+              "Left": 614,
+              "Top": 562,
+              "Width": 103,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>3,if([variable.RallyLayout]<0,'#FFFFCA01',[ApexFuel.RallyColor3]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 90% 23",
+              "Left": 0,
+              "Top": 120,
+              "Width": 38,
+              "Height": 120,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>3,if([variable.RallyLayout]<0,'#FFFFCA01',[ApexFuel.RallyColor3]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 90% 24",
+              "Left": 986,
+              "Top": 120,
+              "Width": 38,
+              "Height": 120,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>3,if([variable.RallyLayout]<0,'#FFFFCA01',[ApexFuel.RallyColor3]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 95% 25",
+              "Left": 410,
+              "Top": 0,
+              "Width": 102,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>4,if([variable.RallyLayout]<0,'#FFFF8000',[ApexFuel.RallyColor4]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 95% 26",
+              "Left": 512,
+              "Top": 0,
+              "Width": 102,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>4,if([variable.RallyLayout]<0,'#FFFF8000',[ApexFuel.RallyColor4]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 95% 27",
+              "Left": 410,
+              "Top": 562,
+              "Width": 102,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>4,if([variable.RallyLayout]<0,'#FFFF8000',[ApexFuel.RallyColor4]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 95% 28",
+              "Left": 512,
+              "Top": 562,
+              "Width": 102,
+              "Height": 38,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>4,if([variable.RallyLayout]<0,'#FFFF8000',[ApexFuel.RallyColor4]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 95% 29",
+              "Left": 0,
+              "Top": 38,
+              "Width": 38,
+              "Height": 82,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>4,if([variable.RallyLayout]<0,'#FFFF8000',[ApexFuel.RallyColor4]),'#FF000000')"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
+              "IsRectangleItem": true,
+              "Name": "RPM 95% 30",
+              "Left": 986,
+              "Top": 38,
+              "Width": 38,
+              "Height": 82,
+              "Visible": true,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#FF000000",
+              "Bindings": {
+                "BackgroundColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.RallyShift]>4,if([variable.RallyLayout]<0,'#FFFF8000',[ApexFuel.RallyColor4]),'#FF000000')"
+                  }
+                }
+              }
+            }
+          ]
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
           "IsRectangleItem": true,
-          "Name": "RPM 80%",
-          "Left": 68,
+          "Name": "Shift alert",
+          "Left": 0,
           "Top": 0,
-          "Width": 888,
+          "Width": 1024,
           "Height": 600,
-          "Visible": true,
+          "Visible": false,
           "RenderingSkip": 0,
           "MinimumRefreshIntervalMS": 0,
-          "BackgroundColor": "#FF000000",
+          "BackgroundColor": "#FFCC0000",
           "Bindings": {
-            "BackgroundColor": {
+            "Visible": {
               "Mode": 2,
               "Formula": {
-                "Expression": "if([variable.RallyShift]=7,'#FFCC0000',if([variable.RallyShift]>=2,'#FF228B22','#FF000000'))"
+                "Expression": "[variable.RallyShift]=7 or ([variable.RallyShift]=6 and [variable.RallyLayout]>0)"
               }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
-          "IsRectangleItem": true,
-          "Name": "RPM 85%",
-          "Left": 137,
-          "Top": 0,
-          "Width": 750,
-          "Height": 600,
-          "Visible": true,
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "BackgroundColor": "#FF000000",
-          "Bindings": {
+            },
             "BackgroundColor": {
               "Mode": 2,
               "Formula": {
-                "Expression": "if([variable.RallyShift]=7,'#FFCC0000',if([variable.RallyShift]>=3,'#FF35D059','#FF000000'))"
-              }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
-          "IsRectangleItem": true,
-          "Name": "RPM 90%",
-          "Left": 205,
-          "Top": 0,
-          "Width": 614,
-          "Height": 600,
-          "Visible": true,
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "BackgroundColor": "#FF000000",
-          "Bindings": {
-            "BackgroundColor": {
-              "Mode": 2,
-              "Formula": {
-                "Expression": "if([variable.RallyShift]=7,'#FFCC0000',if([variable.RallyShift]>=4,'#FFFFCA01','#FF000000'))"
-              }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
-          "IsRectangleItem": true,
-          "Name": "RPM 95%",
-          "Left": 274,
-          "Top": 0,
-          "Width": 476,
-          "Height": 600,
-          "Visible": true,
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "BackgroundColor": "#FF000000",
-          "Bindings": {
-            "BackgroundColor": {
-              "Mode": 2,
-              "Formula": {
-                "Expression": "if([variable.RallyShift]=7,'#FFCC0000',if([variable.RallyShift]>=5,'#FFFF8000','#FF000000'))"
-              }
-            }
-          }
-        },
-        {
-          "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
-          "IsRectangleItem": true,
-          "Name": "RPM 100%",
-          "Left": 342,
-          "Top": 0,
-          "Width": 340,
-          "Height": 600,
-          "Visible": true,
-          "RenderingSkip": 0,
-          "MinimumRefreshIntervalMS": 0,
-          "BackgroundColor": "#FF000000",
-          "Bindings": {
-            "BackgroundColor": {
-              "Mode": 2,
-              "Formula": {
-                "Expression": "if([variable.RallyShift]=7,'#FFCC0000',if([variable.RallyShift]>=6,'#FFCC0000','#FF000000'))"
+                "Expression": "if([variable.RallyShift]=7,'#FFCC0000',if([variable.RallyLayout]<0,'#FFCC0000',[ApexFuel.RallyColor5]))"
               }
             }
           }
@@ -444,14 +2073,19 @@
             "Text": {
               "Mode": 2,
               "Formula": {
-                "Expression": "[CurrentLapTime]"
-              },
-              "FormatString": "m\\:ss\\.ff"
+                "Expression": "[variable.StageClock]"
+              }
             },
             "Visible": {
               "Mode": 2,
               "Formula": {
                 "Expression": "[variable.SplitText]=''"
+              }
+            },
+            "Top": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if([variable.RallyLayout]=4,78,if([variable.RallyLayout]=5,38,0))"
               }
             }
           }
@@ -487,6 +2121,24 @@
               "Formula": {
                 "Expression": "[variable.StartCue]=''"
               }
+            },
+            "Top": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if([variable.RallyLayout]=4,78,if([variable.RallyLayout]=5,0,0))"
+              }
+            },
+            "Height": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if([variable.RallyLayout]=4,522,if([variable.RallyLayout]=5,600,600))"
+              }
+            },
+            "FontSize": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if([variable.RallyLayout]=4,405,if([variable.RallyLayout]=5,405,500))"
+              }
             }
           }
         },
@@ -520,6 +2172,12 @@
                 "Expression": "[SpeedKmh]"
               },
               "FormatString": "0"
+            },
+            "Top": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if([variable.RallyLayout]=4,496,if([variable.RallyLayout]=5,458,496))"
+              }
             }
           }
         },
@@ -553,6 +2211,24 @@
               "Mode": 2,
               "Formula": {
                 "Expression": "[variable.StartCue]"
+              }
+            },
+            "Top": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if([variable.RallyLayout]=4,78,if([variable.RallyLayout]=5,0,0))"
+              }
+            },
+            "Height": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if([variable.RallyLayout]=4,522,if([variable.RallyLayout]=5,600,600))"
+              }
+            },
+            "FontSize": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if([variable.RallyLayout]=4,324,if([variable.RallyLayout]=5,324,400))"
               }
             }
           }
@@ -598,6 +2274,12 @@
               "Formula": {
                 "Interpreter": 1,
                 "Expression": "var c=($prop('variable.SplitText')||'')[0];return c==='-'?'#FF35EF77':c==='+'?'#FFFFCA01':'#FFF7FBFF';"
+              }
+            },
+            "Top": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if([variable.RallyLayout]=4,78,if([variable.RallyLayout]=5,38,0))"
               }
             }
           }
@@ -3186,6 +4868,26 @@
         }
       },
       {
+        "VariableName": "RallyLayout",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "var v=$prop('ApexFuel.RallyLayout');\nreturn v!=null && v!=='' && v!==false && v>=0 && v<6 ? Number(v) : -1;"
+        }
+      },
+      {
+        "VariableName": "StageClock",
+        "EvaluateOnlyOnce": false,
+        "OverrideWithParentDashboardVariableWhenAvailable": false,
+        "EvaluateBeforeScreenRoles": false,
+        "ValueExpression": {
+          "Interpreter": 1,
+          "Expression": "var live=$prop('CurrentLapTime');\nvar t=live==null?0:timespantoseconds(live);\nif(!(t>=0 && t<86400))t=0;\nif($prop('DataCorePlugin.CurrentGame')==='CodemastersDirtRally2'){\n var len=Number($prop('DataCorePlugin.GameRawData.TrackLength'));\n var m=Number($prop('DataCorePlugin.GameRawData.LapDistance'));\n if(len>0 && len!==root.len){\n  root.finish=0;\n  root.len=len;\n }\n if(t>0){\n  root.finish=0;\n  root.beyond=false;\n  if(len>100 && m>=len-50 && m<=len+200){\n   root.finish=t;\n   root.reported=0;\n   root.stage=$prop('TrackNameWithConfig');\n  }\n }else if(root.finish>0){\n  var stage=$prop('TrackNameWithConfig');\n  if((stage && root.stage && stage!==root.stage) || (m>0 && m<root.len-50) ||\n     (root.beyond && m<=0 && len>0) || $prop('ApexFuel.RallyStart')){\n   root.finish=0;\n  }else{\n   if(m>=root.len-50)root.beyond=true;\n   // Prefer a reported result close to the crossing, including late packets.\n   var result=Number($prop('DataCorePlugin.GameRawData.PreviousLapTime'));\n   if(result>=root.finish && result-root.finish<2)root.reported=result;\n   t=root.reported || root.finish;\n  }\n }\n}else root.finish=0;\nvar cs=Math.floor(t*100+0.000001);\nif(root.cs!==cs){\n root.cs=cs;\n root.text=Math.floor(cs/6000)+':'+('0'+Math.floor(cs/100)%60).slice(-2)+'.'+('0'+cs%100).slice(-2);\n}\nreturn root.text;"
+        }
+      },
+      {
         "VariableName": "StartCue",
         "EvaluateOnlyOnce": false,
         "OverrideWithParentDashboardVariableWhenAvailable": false,
@@ -3211,7 +4913,7 @@
     "Title": "Apex Rally Waykron 7",
     "Author": "Apex",
     "Description": "1024 x 600 | Rally timer, gear, speed and progressive shift lights",
-    "DashboardVersion": "1.1.0",
+    "DashboardVersion": "1.2.0",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
