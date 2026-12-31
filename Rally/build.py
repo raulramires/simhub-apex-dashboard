@@ -17,8 +17,107 @@ if(pct>=100 || reached===true || reached===1 || reached==='1' || reached==='True
  return mode===1?7:6;
 }
 return pct>=95?5:pct>=90?4:pct>=85?3:pct>=80?2:pct>=75?1:0;"""
+# The DiRT clock may drop to zero immediately after the flying finish.
+# Keep the last timed sample only near the line, never a previous stage's best.
+TIMER = """var live=$prop('CurrentLapTime');
+var t=live==null?0:timespantoseconds(live);
+if(!(t>=0 && t<86400))t=0;
+if($prop('DataCorePlugin.CurrentGame')==='CodemastersDirtRally2'){
+ var len=Number($prop('DataCorePlugin.GameRawData.TrackLength'));
+ var m=Number($prop('DataCorePlugin.GameRawData.LapDistance'));
+ if(len>0 && len!==root.len){
+  root.finish=0;
+  root.len=len;
+ }
+ if(t>0){
+  root.finish=0;
+  root.beyond=false;
+  if(len>100 && m>=len-50 && m<=len+200){
+   root.finish=t;
+   root.reported=0;
+   root.stage=$prop('TrackNameWithConfig');
+  }
+ }else if(root.finish>0){
+  var stage=$prop('TrackNameWithConfig');
+  if((stage && root.stage && stage!==root.stage) || (m>0 && m<root.len-50) ||
+     (root.beyond && m<=0 && len>0) || $prop('ApexFuel.RallyStart')){
+   root.finish=0;
+  }else{
+   if(m>=root.len-50)root.beyond=true;
+   // Prefer a reported result close to the crossing, including late packets.
+   var result=Number($prop('DataCorePlugin.GameRawData.PreviousLapTime'));
+   if(result>=root.finish && result-root.finish<2)root.reported=result;
+   t=root.reported || root.finish;
+  }
+ }
+}else root.finish=0;
+var cs=Math.floor(t*100+0.000001);
+if(root.cs!==cs){
+ root.cs=cs;
+ root.text=Math.floor(cs/6000)+':'+('0'+Math.floor(cs/100)%60).slice(-2)+'.'+('0'+cs%100).slice(-2);
+}
+return root.text;"""
 BLACK='#FF000000'
-COLORS=['#FF106031','#FF228B22','#FF35D059','#FFFFCA01','#FFFF8000','#FFCC0000']
+STYLES=json.loads((ROOT/'Rally/Styles.json').read_bytes())
+COLORS=STYLES['Colors'][0]
+LAYOUT="""var v=$prop('ApexFuel.RallyLayout');
+return v!=null && v!=='' && v!==false && v>=0 && v<6 ? Number(v) : -1;"""
+
+def geometry(w,h,layout):
+    # Static rectangles, stored as [RPM step, x, y, width, height].
+    if layout==0:
+        # Six nested bands preserve the original drawing cost and black center.
+        for j in range(6):
+            a=round((428 if w==1280 else 342)*j/5)
+            yield [j,a,0,w-2*a,h]
+        return
+    for j in range(5):
+        if layout==1:
+            a,b=round(w*j/10),round(w*(j+1)/10)
+            x,y,d,t=w//2-b,0,b-a,h
+        elif layout==2:
+            x,y,d,t=0,h*(4-j)//5,round(w*.185),h//5
+        elif layout==3:
+            a=int(w*.065)
+            x,y,d,t=j*a+4,5,a-8,h-10
+        elif layout==4:
+            a,b=round(w*j/10),round(w*(j+1)/10)
+            x,y,d,t=a+3,0,b-a-6,round(h*.13)
+        else:
+            a,b=round(w*j/10),round(w*(j+1)/10)
+            edge=round(h*.063)
+            for top in (0,h-edge):
+                for left in (a,w-b):
+                    yield [j,left,top,b-a,edge]
+            # Keep the corners owned by the horizontal strips.
+            y=max(edge,h*(4-j)//5)
+            x,d,t=0,edge,min(h-edge,h*(5-j)//5)-y
+        for left in (x,w-x-d):
+            yield [j,left,y,d,t]
+
+def paint(step):
+    return f"if([variable.RallyLayout]<0,'{COLORS[step]}',[ApexFuel.RallyColor{step}])"
+
+def lights(w,h):
+    for layout,label in enumerate(STYLES['Layouts']):
+        children=[]
+        for j,x,y,d,t in geometry(w,h,layout):
+            band=item('Rectangle',f'RPM {75+j*5}% {len(children)+1}',x,y,d,t)
+            band.update(BackgroundColor=BLACK,Bindings={'BackgroundColor':native(
+                f"if([variable.RallyShift]>{j},{paint(j)},'{BLACK}')")})
+            children.append(band)
+        visible='[variable.RallyLayout]<=0' if layout==0 else f'[variable.RallyLayout]={layout}'
+        yield {'$type':MODEL+'Layer, SimHub.Plugins','Group':True,'Repetitions':0,
+               'Name':label,'Left':0,'Top':0,'Width':w,'Height':h,'BackgroundColor':BLACK,
+               'Visible':layout==0,'Bindings':{'Visible':native(visible)},'Childrens':children}
+    cover=item('Rectangle','Shift alert',0,0,w,h)
+    cover.update(Visible=False,BackgroundColor=COLORS[-1],Bindings={
+        'Visible':native('[variable.RallyShift]=7 or ([variable.RallyShift]=6 and [variable.RallyLayout]>0)'),
+        'BackgroundColor':native(f"if([variable.RallyShift]=7,'{COLORS[-1]}',{paint(5)})")})
+    yield cover
+
+def position(obj,prop,rail,frame):
+    obj['Bindings'][prop]=native(f"if([variable.RallyLayout]=4,{rail},if([variable.RallyLayout]=5,{frame},{obj[prop]}))")
 
 def uid(name):
     return str(uuid.uuid5(uuid.NAMESPACE_URL,'apex-rally/'+name))
@@ -39,12 +138,11 @@ def text(name,width,y,h,size,sample):
 def preview(w,h,items,level):
     im=Image.new('RGB',(w,h),'black')
     draw=ImageDraw.Draw(im)
-    for j,i in enumerate(items):
+    for j,x,y,d,t in geometry(w,h,0):
+        draw.rectangle((x,y,x+d-1,y+t-1),fill='#'+(COLORS[j] if level>j else BLACK)[-6:])
+    for i in items[-5:]:
         x,y,width,height=[i[k] for k in ('Left','Top','Width','Height')]
         if i['Name'] in ('Start cue','Split difference'):continue
-        if j<6:
-            draw.rectangle((x,y,x+width-1,y+height-1),fill='#'+(COLORS[j] if level>j else BLACK)[-6:])
-            continue
         font=ImageFont.truetype(str(ROOT/'Installer/Exo2-Bold.ttf'),i['FontSize'])
         s=i['Text']
         steps=[(i['SpecialCharsWidth'] if c in ':.' else i['CharWidth']) for c in s] if i.get('UseMonospacedText') else [font.getlength(s)]
@@ -63,12 +161,14 @@ def build(device):
     folder.mkdir(exist_ok=True)
     stem=title+'.djson'
     src=ROOT/base/(base+'.djson')
-    d=json.loads(src.read_bytes())
+    # Retain Rally's own standby palette when the race dashboard changes.
+    template=folder/stem
+    d=json.loads((template if template.exists() else src).read_bytes())
     w,h=d['BaseWidth'],d['BaseHeight']
     wide=w==1280
     d['Id']=uid(title)
     m=d['Metadata']
-    m.update(Title=title,Author='Apex',DashboardVersion='1.1.0',
+    m.update(Title=title,Author='Apex',DashboardVersion='1.2.0',
              Description=f'{w} x {h} | Rally timer, gear, speed and progressive shift lights')
     for settings in (d['SettingsBuilder'],m['SettingsBuilder']):
         for e in settings['Settings']:
@@ -84,21 +184,16 @@ def build(device):
     keep={'ApexPalette','ApexBase','ApexPanel','ApexValue','ApexGear','ApexLabel'}
     vs=d['Variables']['DashboardVariables']
     vs[:]=[v for v in vs if v['VariableName'] in keep]
-    for name,expression in [('RallyShift',RPM),('StartCue',"return $prop('ApexFuel.RallyStart')||'';"),
+    for name,expression in [('RallyShift',RPM),('RallyLayout',LAYOUT),('StageClock',TIMER),('StartCue',"return $prop('ApexFuel.RallyStart')||'';"),
                             ('SplitText',"return $prop('ApexFuel.RallySplit')||'';")]:
         vs.append(dict(VariableName=name,EvaluateOnlyOnce=False,
                        OverrideWithParentDashboardVariableWhenAvailable=False,
                        EvaluateBeforeScreenRoles=False,ValueExpression=dict(Interpreter=1,Expression=expression)))
     items=rally['Items']
-    for j,color in enumerate(COLORS):
-        edge=round((428 if wide else 342)*j/5)
-        band=item('Rectangle',f'RPM {75+j*5}%',edge,0,w-edge*2,h)
-        band.update(BackgroundColor=BLACK,Bindings={'BackgroundColor':native(
-            f"if([variable.RallyShift]=7,'{COLORS[-1]}',if([variable.RallyShift]>={j+1},'{color}','{BLACK}'))")})
-        items.append(band)
+    items.extend(lights(w,h))
     timer=text('Stage time',w,0,68 if wide else 100,52 if wide else 70,'2:12.23')
     timer.update(UseMonospacedText=True,CharWidth=34 if wide else 44,SpecialChars=':.',SpecialCharsWidth=15 if wide else 20,
-        Bindings={'Text':dict(native('[CurrentLapTime]'),FormatString=r'm\:ss\.ff')})
+        Bindings={'Text':native('[variable.StageClock]')})
     gear=text('Current gear',w,0,h,330 if wide else 500,'4')
     gear['Bindings']={'Text':native('[Gear]')}
     speed=text('Speed',w,h-(72 if wide else 104),72 if wide else 104,62 if wide else 88,'126')
@@ -114,6 +209,15 @@ def build(device):
                  Bindings={'Visible':native("[variable.SplitText]<>''"),'Text':native('[variable.SplitText]'),
                  'TextColor':dict(Mode=2,Formula=dict(Interpreter=1,Expression=
                  "var c=($prop('variable.SplitText')||'')[0];return c==='-'?'#FF35EF77':c==='+'?'#FFFFCA01':'#FFF7FBFF';"))})
+    rail,frame=round(h*.13),round(h*.063)
+    for obj in (timer,delta):
+        position(obj,'Top',rail,frame)
+    for obj in (gear,cue):
+        position(obj,'Top',rail,0)
+        position(obj,'Height',h-rail,h)
+        small=round(obj['FontSize']*.81)
+        position(obj,'FontSize',small,small)
+    position(speed,'Top',speed['Top'],speed['Top']-frame)
     items.extend([timer,gear,speed,cue,delta])
     for ext in ('.00.png','.ressources'):
         (folder/(stem+ext)).write_bytes(Path(str(src)+ext).read_bytes())

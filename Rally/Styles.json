@@ -1,0 +1,68 @@
+{
+  "Layouts": [
+    "Original",
+    "Center Out",
+    "Twin Towers",
+    "Segmented",
+    "Top Rail",
+    "Frame"
+  ],
+  "Names": [
+    "Original",
+    "Glacier",
+    "Forest",
+    "Sunset",
+    "Night Stage",
+    "Apex Lime"
+  ],
+  "Colors": [
+    [
+      "#FF106031",
+      "#FF228B22",
+      "#FF35D059",
+      "#FFFFCA01",
+      "#FFFF8000",
+      "#FFCC0000"
+    ],
+    [
+      "#FF103B79",
+      "#FF006BC2",
+      "#FF00C9F5",
+      "#FFFFC226",
+      "#FFFF6C16",
+      "#FFC40019"
+    ],
+    [
+      "#FF004C45",
+      "#FF00876C",
+      "#FF20DF99",
+      "#FFC4ED39",
+      "#FFFFAC19",
+      "#FFAF1027"
+    ],
+    [
+      "#FF39166F",
+      "#FF7131B9",
+      "#FFC549DD",
+      "#FFFF578A",
+      "#FFFF9E40",
+      "#FFC33500"
+    ],
+    [
+      "#FF131E47",
+      "#FF203F82",
+      "#FF2366BD",
+      "#FF339EEF",
+      "#FFFF7D38",
+      "#FF960D29"
+    ],
+    [
+      "#FF374809",
+      "#FF719708",
+      "#FFBDFA13",
+      "#FFFFE024",
+      "#FFFF8815",
+      "#FFBF1010"
+    ]
+  ]
+}

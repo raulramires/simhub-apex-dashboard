@@ -19,23 +19,77 @@ foreach($name in 'Apex Rally DT8','Apex Rally Waykron 7'){
         $js="(function(){var data={Rpms:$rpm,CarSettings_RedLineRPM:$limit,CarSettings_RPMRedLineReached:$red,'ApexFuel.RallyShiftMode':$mode};function "+'$prop(k){return data[k];}'+$expr.Replace('Date.now()',"$now")+'})()'
         $level=[double]$engine.Evaluate($js).ToString()
         if($level -ne $expected){throw "Bad level $level for $case"}
-        for($i=0;$i -lt 6;$i++){
-            $calc=[NCalc.Expression]::new($items[$i].Bindings.BackgroundColor.Formula.Expression,[NCalc.EvaluateOptions]::NoCache)
-            $calc.Parameters['variable.RallyShift']=$level
-            $color=if($expected -eq 7){$colors[5]}elseif($expected -gt $i){$colors[$i]}else{'#FF000000'}
-            if($calc.Evaluate() -ne $color){throw "$name RPM $case failed at $i"}
+    }
+    $styles=Get-Content "$PSScriptRoot/Styles.json" -Raw|ConvertFrom-Json
+    $layoutExpr=($doc.Variables.DashboardVariables | Where-Object VariableName -eq RallyLayout).ValueExpression.Expression
+    $cache=@{}
+    function Resolve-Binding($binding){
+        $source=$binding.Formula.Expression
+        if(!$cache.ContainsKey($source)){
+            $cache[$source]=[NCalc.Expression]::new($source,[NCalc.EvaluateOptions]::NoCache)
+        }
+        $calc=$cache[$source]
+        $calc.Parameters['variable.RallyLayout']=$layout
+        $calc.Parameters['variable.RallyShift']=$step
+        if($layout -ge 0){
+            for($j=0;$j -lt 6;$j++){$calc.Parameters["ApexFuel.RallyColor$j"]=$palette[$j]}
+        }
+        return $calc.Evaluate()
+    }
+    foreach($inputValue in 'undefined','null','false','-1','7','0','1','2','3','4','5'){
+        $js='(function(){function $prop(k){return '+$inputValue+';}'+$layoutExpr+'})()'
+        $layout=[int]$engine.Evaluate($js).ToString()
+        $expectedLayout=if($inputValue -match '^[0-5]$'){[int]$inputValue}else{-1}
+        if($layout -ne $expectedLayout){throw "Bad layout fallback $inputValue"}
+    }
+    foreach($layout in -1..5){
+        $index=[Math]::Max(0,$layout)
+        for($group=0;$group -lt 6;$group++){
+            if((Resolve-Binding $items[$group].Bindings.Visible) -ne ($group -eq $index)){throw 'Bad group visibility'}
+        }
+        foreach($obj in $items[7..11]){
+            foreach($key in 'Top','Height','FontSize'){
+                if($obj.Bindings.$key){
+                    $val=Resolve-Binding $obj.Bindings.$key
+                    if($val -lt 0 -or $val -gt $doc.BaseHeight){throw "Invalid $key for $layout"}
+                }
+            }
+        }
+        foreach($palette in $styles.Colors){
+            if($layout -lt 0){$palette=$colors}
+            foreach($step in 0..7){
+                $cover=Resolve-Binding $items[6].Bindings.Visible
+                if($cover -ne ($step -eq 7 -or ($step -eq 6 -and $index -ne 0))){throw 'Incorrect shift overlay'}
+                if($cover){
+                    $expectedColor=if($step -eq 7){$colors[5]}else{$palette[5]}
+                    if((Resolve-Binding $items[6].Bindings.BackgroundColor) -ne $expectedColor){throw 'Incorrect shift color'}
+                }
+                foreach($band in $items[$index].Childrens){
+                    if($band.Name -notmatch '^RPM (\d+)%'){throw 'Invalid RPM band'}
+                    $slot=([int]$Matches[1]-75)/5
+                    $expectedColor=if($step -gt $slot){$palette[$slot]}else{'#FF000000'}
+                    if((Resolve-Binding $band.Bindings.BackgroundColor) -ne $expectedColor){throw "Bad color $layout $step $slot"}
+                    if($band.Left -lt 0 -or $band.Top -lt 0 -or ($band.Left+$band.Width) -gt $doc.BaseWidth -or ($band.Top+$band.Height) -gt $doc.BaseHeight){throw 'Band out of bounds'}
+                }
+            }
+            if($layout -lt 0){break}
         }
     }
-    foreach($i in 6,7,8,9,10){
+    "$name passed 36 palette/layout combinations, standalone, RPM thresholds and redline overrides"
+    $items=$items[7..11]
+    foreach($i in 0..4){
         if($items[$i].Font -ne 'Exo 2' -or $items[$i].FontWeight -ne 'Bold'){throw 'Font mismatch'}
-        if($i -eq 8){continue}
+        if($i -eq 2){continue}
         foreach($value in '','5','GO','-1.25','+0.84'){
             $calc=[NCalc.Expression]::new($items[$i].Bindings.Visible.Formula.Expression,[NCalc.EvaluateOptions]::NoCache)
             $calc.Parameters['variable.StartCue']=$value
             $calc.Parameters['variable.SplitText']=$value
-            if($calc.Evaluate() -ne (($i -lt 9) -eq ($value -eq ''))){throw "Bad visibility $i"}
+            if($calc.Evaluate() -ne (($i -lt 3) -eq ($value -eq ''))){throw "Bad visibility $i"}
         }
     }
-    if([timespan]::FromMilliseconds(132239).ToString($items[6].Bindings.Text.FormatString) -ne '2:12.23'){throw 'Incorrect time'}
+    if($items[0].Bindings.Text.Formula.Expression -ne '[variable.StageClock]'){throw 'Stage clock disconnected'}
+    $timer=($doc.Variables.DashboardVariables|Where-Object VariableName -eq StageClock).ValueExpression.Expression
+    $script=Get-Content "$PSScriptRoot/TestClock.js" -Raw
+    [void]$engine.Execute($script.Replace('__CLOCK__',$timer))
     "$name passed"
 }
