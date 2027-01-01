@@ -76,6 +76,18 @@ foreach($name in 'Apex Rally DT8','Apex Rally Waykron 7'){
         }
     }
     "$name passed 36 palette/layout combinations, standalone, RPM thresholds and redline overrides"
+    $panel=$items[12]
+    $back,$title,$result,$warning=$panel.Childrens
+    if($back.BackgroundColor -ne '#FF000000' -or $back.Width -ne $doc.BaseWidth -or $back.Height -ne $doc.BaseHeight){throw 'Incomplete finish overlay'}
+    if($result.Bindings.Text.Formula.Expression -ne '[variable.StageClock]' -or $warning.Text -ne 'STOP BY MARSHAL'){throw 'Finish content mismatch'}
+    foreach($state in -1,0,1,2){
+        foreach($control in $panel,$warning){
+            $calc=[NCalc.Expression]::new($control.Bindings.Visible.Formula.Expression,[NCalc.EvaluateOptions]::NoCache)
+            $calc.Parameters['variable.StageFinish']=$state
+            $expected=if($control -eq $panel){$state -gt 0}else{$state -eq 1}
+            if($calc.Evaluate() -ne $expected){throw "Finish visibility $state"}
+        }
+    }
     $items=$items[7..11]
     foreach($i in 0..4){
         if($items[$i].Font -ne 'Exo 2' -or $items[$i].FontWeight -ne 'Bold'){throw 'Font mismatch'}
@@ -90,6 +102,7 @@ foreach($name in 'Apex Rally DT8','Apex Rally Waykron 7'){
     if($items[0].Bindings.Text.Formula.Expression -ne '[variable.StageClock]'){throw 'Stage clock disconnected'}
     $timer=($doc.Variables.DashboardVariables|Where-Object VariableName -eq StageClock).ValueExpression.Expression
     $script=Get-Content "$PSScriptRoot/TestClock.js" -Raw
-    [void]$engine.Execute($script.Replace('__CLOCK__',$timer))
+    $finish=($doc.Variables.DashboardVariables|Where-Object VariableName -eq StageFinish).ValueExpression.Expression
+    [void]$engine.Execute($script.Replace('__CLOCK__',$timer).Replace('__FINISH__',$finish.Replace('Date.now()','testNow')))
     "$name passed"
 }

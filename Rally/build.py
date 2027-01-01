@@ -17,15 +17,54 @@ if(pct>=100 || reached===true || reached===1 || reached==='1' || reached==='True
  return mode===1?7:6;
 }
 return pct>=95?5:pct>=90?4:pct>=85?3:pct>=80?2:pct>=75?1:0;"""
-# The DiRT clock may drop to zero immediately after the flying finish.
-# Keep the last timed sample only near the line, never a previous stage's best.
-TIMER = """var live=$prop('CurrentLapTime');
+# -1 = other games, 0 = normal DiRT stage, 1 = marshal reminder, 2 = stationary or frozen finish.
+# Keep all post-finish work out of the normal driving path.
+FINISH = """if($prop('DataCorePlugin.CurrentGame')!=='CodemastersDirtRally2'){root.active=false;return -1;}
+if(!(Number($prop('DataCorePlugin.GameRawData.CompletedLapsInRace'))>=1)){
+ root.active=false;
+ return 0;
+}
+var len=Number($prop('DataCorePlugin.GameRawData.TrackLength'));
+var m=Number($prop('DataCorePlugin.GameRawData.LapDistance'));
+var lap=Number($prop('DataCorePlugin.GameRawData.LapTime'));
+if(lap>0 || (len>100 && m>0 && m<len-50) || $prop('ApexFuel.RallyStart')){
+ root.active=false;
+ return 0;
+}
+var stamp=Number($prop('DataCorePlugin.GameRawData.Time'));
+var now=Date.now();
+var rawSpeed=$prop('SpeedKmh');
+var speed=rawSpeed==null || rawSpeed==='' ? -1 : Number(rawSpeed);
+if(!isFinite(stamp))stamp=0;
+if(!root.active || stamp<root.stamp || now<root.changed){
+ root.stopped=false;
+ root.changed=now;
+ root.active=true;
+}
+if(stamp!==root.stamp || speed!==root.speed){
+ root.changed=now;
+ root.stamp=stamp;
+ root.speed=speed;
+}
+if(speed<=1 && speed>=0)root.stopped=true;
+return root.stopped || !(speed>1) || now-root.changed>=400 ? 2 : 1;"""
+
+# Prefer the game's completed time. Never infer penalties from speed or distance.
+TIMER = """var state=Number($prop('variable.StageFinish'));
+var done=state>0;
+var live=done?null:$prop('CurrentLapTime');
 var t=live==null?0:timespantoseconds(live);
 if(!(t>=0 && t<86400))t=0;
-if($prop('DataCorePlugin.CurrentGame')==='CodemastersDirtRally2'){
+if(done){
+ var result=Number($prop('DataCorePlugin.GameRawData.PreviousLapTime'));
+ if(!root.done)root.reported=0;
+ if(result>0 && result<86400)root.reported=result;
+ t=root.reported || root.finish;
+ if(!(t>0))return '--:--.--';
+}else if(state===0){
  var len=Number($prop('DataCorePlugin.GameRawData.TrackLength'));
  var m=Number($prop('DataCorePlugin.GameRawData.LapDistance'));
- if(len>0 && len!==root.len){
+ if(root.done || (len>0 && len!==root.len)){
   root.finish=0;
   root.len=len;
  }
@@ -44,13 +83,14 @@ if($prop('DataCorePlugin.CurrentGame')==='CodemastersDirtRally2'){
    root.finish=0;
   }else{
    if(m>=root.len-50)root.beyond=true;
-   // Prefer a reported result close to the crossing, including late packets.
-   var result=Number($prop('DataCorePlugin.GameRawData.PreviousLapTime'));
-   if(result>=root.finish && result-root.finish<2)root.reported=result;
+   // Without a completion flag accept only a result close to the crossing.
+   var previous=Number($prop('DataCorePlugin.GameRawData.PreviousLapTime'));
+   if(previous>=root.finish && previous-root.finish<2)root.reported=previous;
    t=root.reported || root.finish;
   }
  }
 }else root.finish=0;
+root.done=done;
 var cs=Math.floor(t*100+0.000001);
 if(root.cs!==cs){
  root.cs=cs;
@@ -135,12 +175,30 @@ def text(name,width,y,h,size,sample):
                 FontSize=size,Text=sample,TextColor='#FFF7FBFF',
                 HorizontalAlignment=1,VerticalAlignment=1,BackgroundColor='#00000000')
 
+def finish_panel(w,h):
+    wide=w==1280
+    head,foot=(84,92) if wide else (122,136)
+    backdrop=item('Rectangle','Finish background',0,0,w,h)
+    backdrop['BackgroundColor']=BLACK
+    title=text('Finish heading',w,0,head,52 if wide else 62,'STAGE COMPLETE')
+    result=text('Finish time',w,head,h-head-foot,182 if wide else 174,'7:32.02')
+    result.update(UseMonospacedText=True,CharWidth=115 if wide else 108,
+                  SpecialChars=':.',SpecialCharsWidth=48 if wide else 44,
+                  Bindings={'Text':native('[variable.StageClock]')})
+    warning=text('Marshal warning',w,h-foot,foot,60 if wide else 70,'STOP BY MARSHAL')
+    warning.update(TextColor='#FFFFCA01',Bindings={'Visible':native('[variable.StageFinish]=1')})
+    return {'$type':MODEL+'Layer, SimHub.Plugins','Group':True,'Repetitions':0,
+            'Name':'Stage complete','Left':0,'Top':0,'Width':w,'Height':h,
+            'BackgroundColor':BLACK,'Visible':False,
+            'Bindings':{'Visible':native('[variable.StageFinish]>0')},
+            'Childrens':[backdrop,title,result,warning]}
+
 def preview(w,h,items,level):
     im=Image.new('RGB',(w,h),'black')
     draw=ImageDraw.Draw(im)
     for j,x,y,d,t in geometry(w,h,0):
         draw.rectangle((x,y,x+d-1,y+t-1),fill='#'+(COLORS[j] if level>j else BLACK)[-6:])
-    for i in items[-5:]:
+    for i in items[7:12]:
         x,y,width,height=[i[k] for k in ('Left','Top','Width','Height')]
         if i['Name'] in ('Start cue','Split difference'):continue
         font=ImageFont.truetype(str(ROOT/'Installer/Exo2-Bold.ttf'),i['FontSize'])
@@ -168,7 +226,7 @@ def build(device):
     wide=w==1280
     d['Id']=uid(title)
     m=d['Metadata']
-    m.update(Title=title,Author='Apex',DashboardVersion='1.2.0',
+    m.update(Title=title,Author='Apex',DashboardVersion='1.3.0',
              Description=f'{w} x {h} | Rally timer, gear, speed and progressive shift lights')
     for settings in (d['SettingsBuilder'],m['SettingsBuilder']):
         for e in settings['Settings']:
@@ -184,7 +242,7 @@ def build(device):
     keep={'ApexPalette','ApexBase','ApexPanel','ApexValue','ApexGear','ApexLabel'}
     vs=d['Variables']['DashboardVariables']
     vs[:]=[v for v in vs if v['VariableName'] in keep]
-    for name,expression in [('RallyShift',RPM),('RallyLayout',LAYOUT),('StageClock',TIMER),('StartCue',"return $prop('ApexFuel.RallyStart')||'';"),
+    for name,expression in [('RallyShift',RPM),('RallyLayout',LAYOUT),('StageFinish',FINISH),('StageClock',TIMER),('StartCue',"return $prop('ApexFuel.RallyStart')||'';"),
                             ('SplitText',"return $prop('ApexFuel.RallySplit')||'';")]:
         vs.append(dict(VariableName=name,EvaluateOnlyOnce=False,
                        OverrideWithParentDashboardVariableWhenAvailable=False,
@@ -218,7 +276,7 @@ def build(device):
         small=round(obj['FontSize']*.81)
         position(obj,'FontSize',small,small)
     position(speed,'Top',speed['Top'],speed['Top']-frame)
-    items.extend([timer,gear,speed,cue,delta])
+    items.extend([timer,gear,speed,cue,delta,finish_panel(w,h)])
     for ext in ('.00.png','.ressources'):
         (folder/(stem+ext)).write_bytes(Path(str(src)+ext).read_bytes())
     for ext,obj in [('',d),('.metadata',m)]:
