@@ -33,7 +33,9 @@ The previews use sample telemetry. On both displays, **TIME LEFT** is the sessio
 
 **Apex Oval for iRacing** puts an analog tachometer, gear and speed in the center. Air and track temperatures flank the dial. Timing and gaps stay on the left, with fuel, litres to add, average consumption and laps left on the right.
 
-**DT8 v1.1.1** and **Waykron 7 v1.1.2** align AIR above TO GO and TRACK above STINT during green and yellow flags. The DT8 tachometer now has 8 pixels of clearance above and below the dial. The Waykron keeps its full-size dial and leaves room above the engine data strip.
+**DT8 v1.1.2** and **Waykron 7 v1.1.3** use a flat dial background to reduce color banding on USB displays. The gauge artwork matches each display’s native layout, with a 384 px dial on DT8 and a 466 px dial on Waykron 7. The gear number is about 25% larger.
+
+Under full-course yellow, **FCY** appears in the upper left of the yellow panel. The gauge keeps its size, RPM range, redline and shift cues. Pit access and incident count appear in the upper right.
 
 ![Apex Oval DT8 with the analog tachometer, engine temperatures and fuel strategy](Apex%20Oval%20DT8/Apex%20Oval%20DT8.djson.01.png)
 
@@ -91,7 +93,7 @@ The standalone dashboards use the **Original** palette and layout. Lights build 
 
 #### Customize the shift lights
 
-1. Install **Apex Dashboard 1.3.7** and **Apex Rally 1.3.0** for your display. Enable game telemetry in SimHub.
+1. Install **Apex Dashboard 1.3.8** and **Apex Rally 1.3.0** for your display. Enable game telemetry in SimHub.
 2. Open **Apex Dashboard → Rally**. Choose a **Color palette** and **RPM layout** independently. Both default to **Original**.
 3. Select **DT8** or **Waykron 7** in **RPM preview** and move the slider from 70% to 100%. The display selector changes only the preview.
 4. Click **Save changes**. Both rally dashboards share these settings. The iRacing color theme stays separate.
@@ -145,7 +147,7 @@ Standalone iRacing packages calculate fuel consumption from the current session.
 
 ## Customization
 
-Open **Apex Dashboard** in the SimHub sidebar. Version **1.3.7** adds a redesigned update window and lets Setup close and restart SimHub after you confirm.
+Open **Apex Dashboard** in the SimHub sidebar. Version **1.3.8** refreshes all ten Oval theme previews to show the flat dial and larger gear number.
 
 ![Apex Dashboard showing the driver profile, DT8 standby preview and five color palettes](docs/images/plugin.png)
 
@@ -281,7 +283,7 @@ The pit panel appears when the limiter is active or you drive into pit lane. The
 
 ### Update notifications
 
-**First time using Oval?** [Install it with Apex Setup](#install-and-configure-oval). The updater skips dashboards that are absent. Older plugins can update to **1.3.7** through **Updates → Check now**. If your current plugin predates Oval support, wait for SimHub to restart and check again for **Oval Waykron 7 v1.1.2** or **Oval DT8 v1.1.1**. The road and Rally dashboard versions are unchanged.
+**First time using Oval?** [Install it with Apex Setup](#install-and-configure-oval). The updater skips dashboards that are absent. Older plugins can update to **1.3.8** through **Updates → Check now**. If your current plugin predates Oval support, wait for SimHub to restart and check again for **Oval Waykron 7 v1.1.3** or **Oval DT8 v1.1.2**. The road and Rally dashboard versions are unchanged.
 
 Open **Apex Dashboard → Updates** in SimHub. Automatic checks are enabled by default and run in the background once every 24 hours when no game is running. Use **Check now** for a fresh check. Manual checks work during gameplay and display results in the Updates panel without a popup. **Last checked** uses local time in `DD/MM/YYYY HH:mm` format. You can review updates during a game or replay. End the game or switch SimHub from Replay to Live to enable downloads. Beta releases are opt-in. Preferences save immediately. A failed check leaves your installation untouched and can retry after 30 minutes.
 

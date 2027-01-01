@@ -13,8 +13,8 @@ using System.Windows.Media;
 using Newtonsoft.Json;
 using SimHub.Plugins;
 
-[assembly: AssemblyVersion("1.3.7.0")]
-[assembly: AssemblyFileVersion("1.3.7.0")]
+[assembly: AssemblyVersion("1.3.8.0")]
+[assembly: AssemblyFileVersion("1.3.8.0")]
 
 namespace Apex {
 internal sealed class Release {
