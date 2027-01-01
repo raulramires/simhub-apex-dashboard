@@ -2,7 +2,7 @@
 
 Choose a road, oval or rally dashboard for the **SIMDT DT8** or **Waykron 7**. The iRacing layouts show timing, fuel strategy, car settings and pit guidance. Apex Rally shows stage time, gear and speed with full-screen shift lights.
 
-**[Download Apex Setup for Windows](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe)** · [Apex Oval](#apex-oval) · [Install](#installation) · [Customize](#customization) · [Apex Dashboard plugin](#what-the-apex-dashboard-plugin-does) · [Features](#features) · [Troubleshooting](#troubleshooting)
+**[Download Apex Setup for Windows](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe)** · [Apex Oval](#apex-oval) · [Install](#installation) · [Customize](#customization) · [Apex Dashboard plugin](#what-the-apex-dashboard-plugin-does) · [Features](#features) · [Updates](#updates-and-backups) · [Troubleshooting](#troubleshooting)
 
 ## Screenshots
 
@@ -91,7 +91,7 @@ The standalone dashboards use the **Original** palette and layout. Lights build 
 
 #### Customize the shift lights
 
-1. Install **Apex Dashboard 1.3.6** and **Apex Rally 1.3.0** for your display. Enable game telemetry in SimHub.
+1. Install **Apex Dashboard 1.3.7** and **Apex Rally 1.3.0** for your display. Enable game telemetry in SimHub.
 2. Open **Apex Dashboard → Rally**. Choose a **Color palette** and **RPM layout** independently. Both default to **Original**.
 3. Select **DT8** or **Waykron 7** in **RPM preview** and move the slider from 70% to 100%. The display selector changes only the preview.
 4. Click **Save changes**. Both rally dashboards share these settings. The iRacing color theme stays separate.
@@ -145,7 +145,7 @@ Standalone iRacing packages calculate fuel consumption from the current session.
 
 ## Customization
 
-Open **Apex Dashboard** in the SimHub sidebar. Version **1.3.6** groups the controls into five tabs and updates all ten Oval theme previews to match the new layouts.
+Open **Apex Dashboard** in the SimHub sidebar. Version **1.3.7** adds a redesigned update window and lets Setup close and restart SimHub after you confirm.
 
 ![Apex Dashboard showing the driver profile, DT8 standby preview and five color palettes](docs/images/plugin.png)
 
@@ -281,15 +281,17 @@ The pit panel appears when the limiter is active or you drive into pit lane. The
 
 ### Update notifications
 
-**First time using Oval?** [Install it with Apex Setup](#install-and-configure-oval). The updater skips dashboards that are absent. Older plugins can update to **1.3.6** through **Updates → Check now**. If your current plugin predates Oval support, restart SimHub after the plugin upgrade and check again for **Oval Waykron 7 v1.1.2** or **Oval DT8 v1.1.1**. The road and Rally dashboard versions are unchanged.
+**First time using Oval?** [Install it with Apex Setup](#install-and-configure-oval). The updater skips dashboards that are absent. Older plugins can update to **1.3.7** through **Updates → Check now**. If your current plugin predates Oval support, wait for SimHub to restart and check again for **Oval Waykron 7 v1.1.2** or **Oval DT8 v1.1.1**. The road and Rally dashboard versions are unchanged.
 
-Open **Apex Dashboard → Updates** in SimHub. Automatic checks are enabled by default and run in the background once every 24 hours when no game is running. Use **Check now** for a fresh check. Manual checks work during gameplay and display results in the Updates panel without a popup. **Last checked** uses local time in `DD/MM/YYYY HH:mm` format. Close the game to download and review updates. Beta releases are opt-in. Preferences save immediately. A failed check leaves your installation untouched and can retry after 30 minutes.
+Open **Apex Dashboard → Updates** in SimHub. Automatic checks are enabled by default and run in the background once every 24 hours when no game is running. Use **Check now** for a fresh check. Manual checks work during gameplay and display results in the Updates panel without a popup. **Last checked** uses local time in `DD/MM/YYYY HH:mm` format. You can review updates during a game or replay. End the game or switch SimHub from Replay to Live to enable downloads. Beta releases are opt-in. Preferences save immediately. A failed check leaves your installation untouched and can retry after 30 minutes.
 
 Apex compares installed versions of the plugin and all six road, Rally and Oval dashboards. It checks the standard dashboard folders and skips missing components. A notification lists the available versions and release notes.
 
-1. Choose **Later** to defer a day, **Skip this release** to suppress that build, or **Download and review** to open Setup. **Check now** can revisit a skipped release.
-2. Choose the components to update. Setup asks for confirmation before installation. Dashboard edits will be replaced. Save a separate copy of layouts you want to keep.
-3. Exit SimHub normally, including the tray icon. You can cancel the queued update before SimHub exits. Start SimHub again after Setup reports success.
+1. Select **Continue to Setup** to download the verified installer. **Later** defers the reminder for a day. **Skip release** suppresses reminders for that build. **Check now** can revisit it.
+2. Save your work and choose the components to update. Local layout edits will be replaced. Select **Cancel** to leave the installation unchanged.
+3. Select **Update and restart SimHub** once. Setup requests a normal exit, backs up the selected files, installs the updates and starts SimHub again. If SimHub stays open for 45 seconds, Setup stops without replacing any files. Check for an unsaved document or a pending dialog before retrying.
+
+Upgrading from **1.3.6**? End your game or switch from **Replay** to **Live** first, then select **Check now → Download and review**. The new Setup handles the restart even if the old plugin tells you to exit manually. Dashboard-only updates use the same restart flow.
 
 The plugin retrieves a signed catalog from this GitHub repository. It verifies the publisher signature and checks the downloaded installer's SHA-256 before opening it. The Windows executable itself does not have an Authenticode signature. Inventory comparisons stay on your PC. No telemetry, profile or dashboard files are uploaded. Update preferences and downloads are in `%LOCALAPPDATA%\ApexDashboard\Updates`.
 
@@ -305,7 +307,7 @@ Run `python Oval/build.py` with Pillow to rebuild both Oval packages and `python
 
 To regenerate both rally packages and previews, run `python Rally/build.py` with Pillow installed. Run `./Rally/Test.ps1` in PowerShell 7 to verify the 36 palette and layout combinations on each display, standalone defaults, shift thresholds, font, timer, late connections and marshal reminders.
 
-With SimHub installed under Program Files (x86), run `./Installer/build.ps1` in PowerShell 7, then `./Installer/Test.ps1`. The build uses all six public dashboard packages and compiles Apex Dashboard against the local SimHub libraries. The test exercises the installer in a temporary directory without registering fonts. Run `./Apex-Fuel/TestProfile.ps1` to test the WPF settings panel, previews, fuel history, rolling averages, rally timing and race results, and `node Apex-Fuel/test-dashboard.cjs` to check both dashboard integrations.
+With SimHub installed under Program Files (x86), run `./Installer/build.ps1` in PowerShell 7, then `./Installer/Test.ps1`. The build uses all six public dashboard packages and compiles Apex Dashboard against the local SimHub libraries. The test exercises the installer in a temporary directory without registering fonts. Run `./Installer/TestFlow.ps1` to simulate shutdown, timeouts and restart without closing SimHub. Run `Installer/TestUpdate.ps1` in Windows PowerShell 5.1 to verify that component updates preserve settings and IDs. Run `./Apex-Fuel/TestProfile.ps1` to test the WPF settings panel, previews, fuel history, rolling averages, rally timing and race results, and `node Apex-Fuel/test-dashboard.cjs` to check both dashboard integrations.
 
 For the release process and update tests, see [Publishing updates](Updates/README.md).
 

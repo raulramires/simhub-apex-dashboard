@@ -17,10 +17,10 @@ class TestProfile {
  }
  static void Assert(bool value){if(!value)throw new Exception("Profile check failed");}
  static void Click(Button b){b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));}
- static void Draw(DashboardPanel panel,string file,int width=1040){
-  var area=new Size(width,880);
+ static void Draw(FrameworkElement panel,string file,int width=1040,int height=880){
+  var area=new Size(width,height);
   panel.Measure(area);panel.Arrange(new Rect(area));panel.UpdateLayout();
-  var bmp=new System.Windows.Media.Imaging.RenderTargetBitmap(width,880,96,96,System.Windows.Media.PixelFormats.Pbgra32);
+  var bmp=new System.Windows.Media.Imaging.RenderTargetBitmap(width,height,96,96,System.Windows.Media.PixelFormats.Pbgra32);
   bmp.Render(panel);
   var folder=Environment.GetEnvironmentVariable("APEX_RENDER");
   if(folder==null)return;
@@ -126,7 +126,19 @@ class TestProfile {
   Assert(UpdateService.Compare(c.Stable,prior,false).Mask==112);
   var prompt=new WindowNotice(offer);
   Assert(offer.Mask==17&&prompt.Choice==0);
+  prompt.SetSession(true);
+  Assert(!prompt.Next.IsEnabled&&prompt.Hint.Text.Contains("Replay"));
+  prompt.SetSession(false);
+  Assert(prompt.Next.IsEnabled);
   prompt.Close();
+  var sample=UpdateService.Compare(c.Stable,prior,false);
+  sample.Release.Notes="Apex Oval aligns the lap and temperature readouts on both displays. The DT8 tachometer now fits inside the screen. Apex Dashboard refreshes all ten Oval previews.";
+  var dialog=new WindowNotice(sample);
+  var pane=(FrameworkElement)dialog.Content;
+  pane.Measure(new Size(554,690));
+  Draw(pane,"UpdateNotice",554,(int)Math.Ceiling(pane.DesiredSize.Height));
+  Click(dialog.Next);
+  Assert(dialog.Choice==1);
   Console.WriteLine("Live inventory: "+string.Join<Version>(", ",local));
   Console.WriteLine("Signature, tampering, payload, component selection, schedule, skip defaults and prompt passed");
  }

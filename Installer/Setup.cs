@@ -94,6 +94,11 @@ internal static partial class Setup {
         int mask=0;
         if(args.Length>0&&(args.Length!=2||args[0]!="--update"||!int.TryParse(args[1],out mask)||mask<=0||mask>127))return;
         Application.EnableVisualStyles();
+        if(mask!=0){
+            var home=Environment.GetEnvironmentVariable("SIMHUB_INSTALL_PATH");
+            if(!string.IsNullOrEmpty(home))Application.Run(new UpdateForm(home,mask));
+            return;
+        }
         var f=new Form{Text="Apex  |  SimHub setup",ClientSize=new Size(560,554),StartPosition=FormStartPosition.CenterScreen,
             Font=new Font("Segoe UI",10),AutoScaleMode=AutoScaleMode.Dpi,FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,
             BackColor=Color.FromArgb(17,25,33),ForeColor=Color.White};
@@ -114,8 +119,7 @@ internal static partial class Setup {
         }
         var info=new Label{Left=26,Top=420,Width=510,Height=62,Text="Existing Apex files are backed up before replacement.\nFuel history and device assignments are kept."};
         var run=new Button{Left=354,Top=486,Width=178,Height=42,Text="Install selected",BackColor=header.ForeColor,ForeColor=f.BackColor,FlatStyle=FlatStyle.Flat};
-        if(mask!=0)Review(f,location,browse,boxes,info,run,instructions,mask);
-        else run.Click+=delegate{
+        run.Click+=delegate{
             try{
                 if(Process.GetProcessesByName("SimHubWPF").Length>0)throw new IOException("Exit SimHub from its tray icon and try again.");
                 string backup=Install(location.Text.Trim().Trim('"'),boxes[0].Checked,boxes[1].Checked,boxes[2].Checked,boxes[3].Checked,boxes[4].Checked,boxes[5].Checked,boxes[6].Checked);

@@ -1,8 +1,9 @@
 # Run with Windows PowerShell 5.1 to match Setup's .NET Framework runtime.
+param([string]$SetupPath="$PSScriptRoot\..\packages\Apex-Setup.exe")
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Web.Extensions
 $t=(New-Item -ItemType Directory -Path (Join-Path $env:TEMP ("ApexUpdate-"+[guid]::NewGuid()))).FullName
-$asm=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path "$PSScriptRoot\..\packages\Apex-Setup.exe")))
+$asm=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path $SetupPath)))
 $install=$asm.GetType('Setup').GetMethod('Install',[Reflection.BindingFlags]'Static,NonPublic')
 $update=$asm.GetType('Setup').GetMethod('InstallCore',[Reflection.BindingFlags]'Static,NonPublic')
 foreach($file in 'SimHubWPF.exe','SimHub.Plugins.dll'){Set-Content "$t\$file" 'fake'}

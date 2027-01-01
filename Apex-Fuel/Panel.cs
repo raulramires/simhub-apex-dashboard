@@ -9,7 +9,7 @@ using System.Windows.Markup;
 using System.Windows.Automation;
 
 namespace Apex {
-internal sealed class DashboardPanel : UserControl {
+internal sealed partial class DashboardPanel : UserControl {
  static readonly Brush Accent=Paint("#CDFF38"),Muted=Paint("#A4BBCC"),White=Paint("#F6FAFF"),
   Line=Paint("#293743"),Dark=Paint("#091118"),Card=Paint("#121C25"),Active=Paint("#2B3B49");
  static Brush Paint(string hex){return PreviewData.Paint(hex);}
@@ -367,7 +367,7 @@ internal sealed class DashboardPanel : UserControl {
   var line=Text("",15,White,true);var versionList=Stack();
   var actions=new WrapPanel{MaxWidth=325};actions.Children.Add(check);actions.Children.Add(review);
   var row=Pair(line,actions);row.Margin=new Thickness(0,20,0,20);
-  var page=Page("Updates","Check now works during gameplay. Close the game to download updates.",row,Divider(),versionList,
+  var page=Page("Updates","Review anytime. End the game or switch Replay to Live before downloading. Setup can restart SimHub for you.",row,Divider(),versionList,
    Row("Automatic checks","Every 24 hours while no game is running.",automatic),Divider(),
    Row("Include beta releases",null,beta),Divider(),Text("These options save immediately. Setup always asks before installing.",13,Muted));
 

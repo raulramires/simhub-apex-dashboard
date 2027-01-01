@@ -13,8 +13,8 @@ using System.Windows.Media;
 using Newtonsoft.Json;
 using SimHub.Plugins;
 
-[assembly: AssemblyVersion("1.3.6.0")]
-[assembly: AssemblyFileVersion("1.3.6.0")]
+[assembly: AssemblyVersion("1.3.7.0")]
+[assembly: AssemblyFileVersion("1.3.7.0")]
 
 namespace Apex {
 internal sealed class Release {
@@ -63,6 +63,7 @@ internal sealed class UpdateService : IDisposable {
  bool manualCheck; // Only a user-initiated catalog lookup can run during gameplay.
  DateTime retry;
  WindowNotice notice;
+ EventWaitHandle sessionActive;
  internal event Action Changed;
  internal UpdateService(PluginManager pm,string dir){
   manager=pm;home=dir;
@@ -77,9 +78,13 @@ internal sealed class UpdateService : IDisposable {
  }
  void GameChanged(PluginManager source,GameReaderCommon.GameData data,bool running){
   playing=running;
+  lock(gate){
+   if(sessionActive!=null){if(running)sessionActive.Set();else sessionActive.Reset();}
+  }
+  UI(()=>{if(notice!=null)notice.SetSession(InGame());});
   if(running){
    lock(gate){if(active!=null&&!manualCheck)active.Cancel();}
-   UI(()=>{if(notice!=null)notice.Close();});
+
   }
  }
  void UI(Action action){
@@ -197,13 +202,12 @@ internal sealed class UpdateService : IDisposable {
   }
  }
  static string GameSummary(Offer offer){
-  return "Updates available.\n"+offer.Summary+"Close the game to download and review.";
+  return "Updates available.\n"+offer.Summary+"End the game or switch Replay to Live to download.";
  }
  internal void Review(){
   var offer=Available;
   if(offer==null||Busy||stopped)return;
-  if(InGame()){Status=GameSummary(offer);Notify();return;}
-  Show(offer);
+  Show(offer,true,true);
  }
  void Start(Offer download,bool manual){
   Busy=true;
@@ -242,6 +246,7 @@ internal sealed class UpdateService : IDisposable {
      using(var f=new FileStream(exe,FileMode.CreateNew,FileAccess.ReadWrite,FileShare.None)){
       f.Write(bytes,0,bytes.Length);
      }
+     Process setup;
      using(var locked=new FileStream(exe,FileMode.Open,FileAccess.Read,FileShare.Read)){
       using(var sha=SHA256.Create()){
        var actual=BitConverter.ToString(sha.ComputeHash(locked)).Replace("-","");
@@ -251,15 +256,31 @@ internal sealed class UpdateService : IDisposable {
       if(stopped||InGame())throw new OperationCanceledException();
       var psi=new ProcessStartInfo(exe,"--update "+download.Mask){UseShellExecute=false,WorkingDirectory=cache};
       psi.EnvironmentVariables["SIMHUB_INSTALL_PATH"]=home;
-      Process.Start(psi);
+      lock(gate){
+       token.ThrowIfCancellationRequested();
+       if(stopped||InGame())throw new OperationCanceledException();
+       string signal=@"Local\ApexGame-"+Guid.NewGuid().ToString("N");
+       sessionActive=new EventWaitHandle(false,EventResetMode.ManualReset,signal);
+       psi.EnvironmentVariables["APEX_SESSION_EVENT"]=signal;
+       setup=Process.Start(psi);
+      }
      }
-     Status="Setup opened. Review the selection, then exit SimHub to install.";
+     Status="Choose your updates in Apex Setup. It will restart SimHub after you confirm.";
+     Notify();
+     using(setup){
+      var closed=new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+      setup.Exited+=delegate{closed.TrySetResult(true);};
+      setup.EnableRaisingEvents=true;
+      if(!setup.HasExited)await closed.Task.ConfigureAwait(false);
+     }
+     Status="Setup closed. Select Review updates to try again.";
     }
    }catch(OperationCanceledException){Status="Check or download interrupted. Try again when idle.";}
     catch(InvalidDataException e){Status="Update verification failed. "+e.Message;}
     catch(Exception e){Status="Update unavailable. "+e.Message;}
    finally{
     lock(gate){
+     if(sessionActive!=null){sessionActive.Dispose();sessionActive=null;}
      active.Dispose();active=null;manualCheck=false;Busy=false;
      retry=DateTime.UtcNow.AddMinutes(30);
     }
@@ -268,21 +289,34 @@ internal sealed class UpdateService : IDisposable {
    if(show!=null)Show(show,manual);
   });
  }
- void Show(Offer offer,bool manual=false){
+ void Show(Offer offer,bool manual=false,bool review=false){
   UI(()=>{
-   if(stopped||notice!=null||offer!=Available)return;
-   if(InGame()){
-    if(manual&&!Busy){Status=GameSummary(offer);Notify();}
+   if(stopped||offer!=Available||Busy)return;
+   bool playingNow=InGame();
+   if(playingNow&&!review){
+    if(manual){Status=GameSummary(offer);Notify();}
     return;
    }
-   notice=new WindowNotice(offer);
-   notice.Closed+=delegate{
-    var choice=notice.Choice;notice=null;
+   if(notice!=null){
+    if(notice.Offer==offer){
+     notice.SetSession(playingNow);
+     if(manual){notice.WindowState=WindowState.Normal;notice.Activate();}
+     return;
+    }
+    notice.Close();
+   }
+   var dialog=new WindowNotice(offer);
+   notice=dialog;
+   dialog.SetSession(playingNow);
+   dialog.ShowActivated=manual;
+   dialog.Closed+=delegate{
+    var choice=dialog.Choice;notice=null;
     lock(gate){
      if(stopped||offer!=Available)return;
      if(choice==1&&!Busy&&!InGame()){Start(offer,true);return;}
+     if(choice==1){Status=GameSummary(offer);Notify();return;}
      if(choice==2){Prefs.Skip=offer.Release.Sha256;Status="Skipped this release. Review updates to reconsider.";}
-     else Prefs.LaterUtc=DateTime.UtcNow.AddHours(24);
+     else {Prefs.LaterUtc=DateTime.UtcNow.AddHours(24);Status="Reminder deferred for a day. Review updates anytime.";}
      Save();
     }
     Notify();
@@ -299,20 +333,52 @@ internal sealed class UpdateService : IDisposable {
 }
 internal sealed class WindowNotice : System.Windows.Window {
  internal int Choice;
+ internal readonly Offer Offer;
+ internal Button Next;
+ internal TextBlock Hint;
+ internal void SetSession(bool running){
+  Next.IsEnabled=!running;
+  Hint.Text=running?"End the game or switch SimHub from Replay to Live to enable the download."
+   :"Choose what to install in Setup. SimHub stays open until you confirm.";
+ }
  internal WindowNotice(Offer offer){
-  Title="Apex Dashboard updates";Width=530;SizeToContent=SizeToContent.Height;MaxHeight=640;
-  WindowStartupLocation=WindowStartupLocation.CenterScreen;ShowActivated=false;
-  Background=new SolidColorBrush(Color.FromRgb(12,19,26));
-  var body=new StackPanel{Margin=new Thickness(24)};
-  Content=new ScrollViewer{Content=body,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
-  body.Children.Add(new TextBlock{Text=offer.Beta?"APEX   /   BETA UPDATE":"APEX   /   UPDATES AVAILABLE",FontSize=20,Foreground=Brushes.GreenYellow});
-  body.Children.Add(new TextBlock{Text=offer.Summary+"\n"+offer.Release.Notes+"\n\nSetup asks before installing. Close SimHub when ready. Local dashboard edits may be replaced. Setup backs up existing files.",Margin=new Thickness(0,18,0,20),TextWrapping=TextWrapping.Wrap,FontSize=15,Foreground=Brushes.White});
-  var buttons=new WrapPanel();body.Children.Add(buttons);
-  foreach(string label in new[]{"Later","Download and review","Skip this release"}){
-   int id=buttons.Children.Count;
-   var button=new Button{Content=label,Margin=new Thickness(0,4,8,4),Padding=new Thickness(10,6,10,6)};
-   button.Click+=delegate{Choice=id;Close();};buttons.Children.Add(button);
+  Offer=offer;
+  Title="Apex Dashboard updates";Width=570;SizeToContent=SizeToContent.Height;
+  MaxHeight=Math.Min(690,SystemParameters.WorkArea.Height-40);
+  WindowStartupLocation=WindowStartupLocation.CenterScreen;
+  ResizeMode=ResizeMode.CanMinimize;
+  using(var input=typeof(DashboardPanel).Assembly.GetManifestResourceStream("Panel"))
+   Resources=(ResourceDictionary)System.Windows.Markup.XamlReader.Load(input);
+  FontFamily=new FontFamily("Segoe UI");
+  Content=DashboardPanel.UpdateNotice(this);
+  SetSession(false);
+ }
+}
+internal sealed partial class DashboardPanel {
+ internal static FrameworkElement UpdateNotice(WindowNotice window){
+  window.Background=Dark;
+  var offer=window.Offer;
+  var list=Stack();
+  foreach(var row in offer.Summary.Split(new[]{'\n'},StringSplitOptions.RemoveEmptyEntries)){
+   var parts=row.Split(new[]{"   "},2,StringSplitOptions.None);
+   if(list.Children.Count>0)list.Children.Add(Divider());
+   var line=Pair(Text(parts[0],15,White,true),Text(parts.Length>1?parts[1]:"",14,Accent,true));
+   line.Margin=new Thickness(4,10,4,10);list.Children.Add(line);
   }
+  var heading=Heading("Updates available");heading.Margin=new Thickness(0,8,0,16);
+  var notes=Text(offer.Release.Notes,14,White);notes.Margin=new Thickness(0,16,0,16);
+  window.Hint=Text("",14,Muted);
+  var skip=ActionButton("Skip release",()=>{window.Choice=2;window.Close();});
+  skip.BorderThickness=new Thickness(0);skip.Foreground=Muted;
+  var later=ActionButton("Later",()=>window.Close());later.IsCancel=true;
+  var next=ActionButton("Continue to Setup",()=>{window.Choice=1;window.Close();});
+  window.Next=next;next.Background=next.BorderBrush=Accent;next.Foreground=Dark;
+  next.Margin=new Thickness(10,0,0,0);
+  var actions=Pair(skip,Across(later,next));actions.Margin=Gap(22);
+  var body=Stack(Text(offer.Beta?"APEX   /   BETA":"APEX   /   DASHBOARD",13,Accent,true),heading,
+    Box(list,Card,10,12,Line),notes,window.Hint,actions);
+  body.Margin=new Thickness(26);
+  return new ScrollViewer{Background=Dark,Content=body,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};
  }
 }
 }

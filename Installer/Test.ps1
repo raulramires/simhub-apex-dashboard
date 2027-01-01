@@ -1,8 +1,9 @@
+param([string]$SetupPath=(Join-Path $PSScriptRoot '..\packages\Apex-Setup.exe'))
 $ErrorActionPreference='Stop'
 & "$PSScriptRoot\TestScreens.ps1"
 Push-Location $PSScriptRoot
 try {
-  $exe=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path ..\packages\Apex-Setup.exe)))
+  $exe=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path $SetupPath)))
   $install=$exe.GetType("Setup").GetMethod("Install",[Reflection.BindingFlags]"Static,NonPublic")
   $p=(New-Item -ItemType Directory -Path (Join-Path $env:TEMP ("ApexTest-"+[guid]::NewGuid()))).FullName
   $failed=$false
