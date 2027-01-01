@@ -1,4 +1,4 @@
-param([string]$Snapshots)
+param([string]$Snapshots,[string]$ReplaySamples)
 $ErrorActionPreference='Stop'
 $sim='C:\Program Files (x86)\SimHub'
 [void][Reflection.Assembly]::LoadFrom("$sim\Jint.dll")
@@ -38,6 +38,21 @@ foreach($device in 'DT8','Waykron 7'){
        if($b.FormatString -and $e -ne '[SessionTimeLeft]'){$val=$val.ToString($b.FormatString,[CultureInfo]::InvariantCulture)}
      }
      $item[$key]=$val
+   }
+ }
+ $limit=if($device -eq 'DT8'){400}else{484}
+ foreach($layer in $doc.Screens[1].Items[4..5]){
+   $centers=@{}
+   foreach($a in $layer.Childrens){
+     if($a.Top -lt 0 -or $a.Top+$a.Height -gt $limit){throw "$device bounds: $($a.Name)"}
+     $centers[$a.Name]=$a.Left+$a.Width/2
+     if($a.Name -eq 'RaceFace' -and ($a.Top -lt 8 -or $a.Top*2+$a.Height -ne $limit)){throw 'Dial clearance'}
+   }
+   foreach($key in 'Air','Track'){
+     $value=if($key -eq 'Air'){'Laps to go'}else{'Stint laps'}
+     foreach($other in "$key temperature","$key race label",$value){
+       if($centers[$other] -ne $centers["$key label"]){throw "Misaligned: $other"}
+     }
    }
  }
  $colors=@{}
@@ -98,4 +113,16 @@ foreach($device in 'DT8','Waykron 7'){
  }
  if($colors.Count -ne 5){throw 'Theme'}
  "$name passed 22 scenarios"
+ if($ReplaySamples){
+   foreach($sample in Get-ChildItem -LiteralPath $ReplaySamples -File -Filter '*.json'){
+     $raw=Get-Content -LiteralPath $sample.FullName -Raw
+     $props=$raw|ConvertFrom-Json -AsHashtable
+     $null=$engine.Execute('p='+$raw+';')
+     foreach($g in $doc.Screens[1].Items){
+       Bind $g
+       if($g.Visible){foreach($a in $g.Childrens){Bind $a}}
+     }
+     if($Snapshots){$doc|ConvertTo-Json -Depth 40 -Compress|Set-Content "$Snapshots/Daytona-$device-$($sample.BaseName).json" -Encoding utf8}
+   }
+ }
 }

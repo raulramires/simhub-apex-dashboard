@@ -14,6 +14,7 @@ for(const device of ['DT8','Waykron 7']){
  const items=dash.Screens[1].Items.flatMap(g=>g.Childrens);
  if(device==='Waykron 7')assert.equal(items.find(a=>a.Name==='RPM value').MinimumRefreshIntervalMS,0);
  const checks={pace:0,ready:0,green:0,closed:0,fcy:0,stop:0,exit:0,hold:0,shift:0,blink:0,red:0};
+ const samples={pace:65,shift:143.95,racing:168,overspeed:202,second:225,caution:350,closed:368,stop:378};
  const keys=Object.keys(rows[0]).map(k=>[k,T+k]);
  for(const x of rows){
    for(const [k,dst] of keys)p[dst]=x[k];
@@ -27,6 +28,18 @@ for(const device of ['DT8','Waykron 7']){
    assert.equal(v('RPM'),x.RPM);assert.equal(v('Red'),8000);assert.equal(v('Scale'),9000);
    assert.equal(v('Shift'),7000);assert.equal(v('BB'),'62.5%');assert.equal(v('BBPopup'),0);
    assert.equal(v('Stage'),[6500,7000,7500,7800,8000].filter(r=>x.RPM>=r).length);
+   if(x.IsOnTrack&&!x.OnPitRoad){
+     assert.equal(v('Air'),Math.round(x.AirTemp));
+     assert.equal(v('Track'),Math.round(x.TrackTempCrew));
+     assert.equal(v('Laps').split('|')[1],String(x.SessionLapsTotal-Math.max(0,x.Lap)));
+   }
+   if(process.argv[3]&&device==='DT8'){
+     for(const [sample,sec] of Object.entries(samples)){
+       if(t<sec)continue;
+       fs.writeFileSync(require('path').join(process.argv[3],sample+'.json'),JSON.stringify({...p,Position:x.PlayerCarPosition}));
+       delete samples[sample];
+     }
+   }
    if(!x.IsOnTrack||x.RPM<500)assert.equal(alert,'');
    if(x.Gear===4)assert.notEqual(alert,'SHIFT');
    if(alert==='SHIFT')checks.shift++;
