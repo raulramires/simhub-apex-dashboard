@@ -25,7 +25,8 @@ foreach($index in 6,7){
  $name=if($index -eq 6){'Apex Oval DT8'}else{'Apex Oval Waykron 7'}
  $file="DashTemplates\$name\$name.djson"
  $d=Get-Content "$t\$file" -Raw -Encoding UTF8|ConvertFrom-Json
- $d.Metadata.DashboardVersion='1.0.0'
+ $expectedVersion=$d.Metadata.DashboardVersion
+ $d.Metadata.DashboardVersion=if($index -eq 7){'1.1.0'}else{'1.0.0'}
  $d.Id=$id
  $d.SettingsBuilder.Settings[1].DefaultValue='Oval Driver'
  $d|ConvertTo-Json -Depth 100 -Compress|Set-Content "$t\$file" -Encoding UTF8
@@ -34,7 +35,7 @@ foreach($index in 6,7){
  $opts[$index]=$true
  $saved=$update.Invoke($null,$opts)
  $after=Get-Content "$t\$file" -Raw -Encoding UTF8|ConvertFrom-Json
- if($after.Id -ne $id -or $after.Metadata.DashboardVersion -ne '1.1.0' -or $after.SettingsBuilder.Settings[1].DefaultValue -ne 'Oval Driver' -or (Get-FileHash "$saved\$file").Hash -ne $oldHash){throw "Update failed for $name"}
+ if($after.Id -ne $id -or $after.Metadata.DashboardVersion -ne $expectedVersion -or $after.SettingsBuilder.Settings[1].DefaultValue -ne 'Oval Driver' -or (Get-FileHash "$saved\$file").Hash -ne $oldHash){throw "Update failed for $name"}
 }
 foreach($index in 1,2,5,6,7){
  $opts=@($t,$false,$false,$false,$false,$false,$false,$false,$true)

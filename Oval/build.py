@@ -183,9 +183,12 @@ def central(w,h,left,right,bottom,yellow):
         yy=(168 if way else 163) if yellow else (54 if way else 139)
         a.extend([text(key+' label',key.upper(),xx,yy,pad*2,16 if way else 18,sub),
                   text(key+' temperature','23°' if sign<0 else '38°',xx,yy+(26 if way else 33),pad*2,24 if way else 32,ink,ms=500,Text=temp(key))])
-        xx=left+(57 if way else 64) if sign<0 else right-(57 if way else 64)
-        a.extend([text(key+' race label','TO GO' if sign<0 else 'STINT',xx,bottom-69,103,18,sub),
-                  text('Laps to go' if sign<0 else 'Stint laps','32' if sign<0 else '18',xx,bottom-31,108,43,ink,ms=150,
+        # The full-size Waykron dial needs extra clearance at its lower corners.
+        wide_dial=way and not yellow
+        inset=49 if wide_dial else 57 if way else 64
+        xx=left+inset if sign<0 else right-inset
+        a.extend([text(key+' race label','TO GO' if sign<0 else 'STINT',xx,bottom-(61 if wide_dial else 69),91 if wide_dial else 103,18,sub),
+                  text('Laps to go' if sign<0 else 'Stint laps','32' if sign<0 else '18',xx,bottom-(27 if wide_dial else 31),96 if wide_dial else 108,43,ink,ms=150,
                        Text=part('OvalLaps',1) if sign<0 else value('OvalStint'))])
     a.append(text('Shift and engine alert','SHIFT',x,cy+(156 if yellow else 166)*k,183,22,BLACK,ms=0,Text=value('OvalAlert'),
                   BackgroundColor=js("var a=$prop('variable.OvalAlert');if(a==='REDLINE')return '#FFFF3727';if(a!=='SHIFT')return '#FFFFCA24';return $prop('variable.OvalStage')===4?(Math.floor($prop('variable.OvalClock')*8)%2?'#FFFF3727':'#FFFFFFFF'):'#FFFF831F';"),Visible=nc("[variable.OvalAlert]<>''")))
@@ -323,7 +326,7 @@ def build(device,images):
     w,h=d['BaseWidth'],d['BaseHeight']
     d['Id']=uid(name)
     meta=d['Metadata']
-    meta.update(Title=name,DashboardVersion='1.1.0',Author='Apex',Description=f'{w} x {h} | iRacing oval instruments, fuel and pit speed guide')
+    meta.update(Title=name,DashboardVersion='1.1.1' if device=='Waykron 7' else '1.1.0',Author='Apex',Description=f'{w} x {h} | iRacing oval instruments, fuel and pit speed guide')
     for opts in (meta['SettingsBuilder'],d['SettingsBuilder']):
         for setting in opts['Settings']:setting['Id']=uid(name+'/'+setting['PropertyName'])
     idle,race=d['Screens']
