@@ -1846,7 +1846,7 @@
               "IsTextItem": true,
               "Name": "Gear",
               "Left": 592,
-              "Top": 127,
+              "Top": 121,
               "Width": 96,
               "Height": 146,
               "Visible": true,
@@ -1858,6 +1858,13 @@
                   "Mode": 2,
                   "Formula": {
                     "Expression": "[Gear]"
+                  }
+                },
+                "Left": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "var g=$prop('Gear');return g==1?596:g==='R'?590:592;",
+                    "Interpreter": 1
                   }
                 },
                 "TextColor": {
@@ -2575,7 +2582,7 @@
               "IsTextItem": true,
               "Name": "Gear",
               "Left": 592,
-              "Top": 127,
+              "Top": 121,
               "Width": 96,
               "Height": 146,
               "Visible": true,
@@ -2587,6 +2594,13 @@
                   "Mode": 2,
                   "Formula": {
                     "Expression": "[Gear]"
+                  }
+                },
+                "Left": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "var g=$prop('Gear');return g==1?596:g==='R'?590:592;",
+                    "Interpreter": 1
                   }
                 }
               },
@@ -6937,7 +6951,7 @@
     "Title": "Apex Oval DT8",
     "Author": "Apex",
     "Description": "1280 x 400 | iRacing oval instruments, fuel and pit speed guide",
-    "DashboardVersion": "1.1.2",
+    "DashboardVersion": "1.1.3",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
