@@ -4,6 +4,8 @@ Choose a road, oval or rally dashboard for the **SIMDT DT8** or **Waykron 7**. T
 
 **[Download Apex Setup for Windows](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe)** · [Apex Oval](#apex-oval) · [Install](#installation) · [Customize](#customization) · [Apex Dashboard plugin](#what-the-apex-dashboard-plugin-does) · [Features](#features) · [Updates](#updates-and-backups) · [Troubleshooting](#troubleshooting)
 
+All six dashboards use **Apex Display Bold**, a custom version of Exo 2 with fixed-width digits. Lap times stay steady as digits change, and gear numbers, N and R share a centered field. Road has clearer conditions and brake bias readouts. Oval has larger secondary labels, and Rally adds a dark edge to text over the Center Out RPM display.
+
 ## Screenshots
 
 ### SIMDT DT8 · 1280 × 400
@@ -33,7 +35,7 @@ The previews use sample telemetry. On both displays, **TIME LEFT** is the sessio
 
 **Apex Oval for iRacing** puts an analog tachometer, gear and speed in the center. Air and track temperatures flank the dial. Timing and gaps stay on the left, with fuel, litres to add, average consumption and laps left on the right.
 
-**DT8 v1.1.3** and **Waykron 7 v1.1.4** center the gear indicator in both regular and caution views. The correction accounts for the spacing of individual characters, including first gear and reverse. The gear size, RPM scale and shift cues are unchanged.
+**DT8 v1.1.4** and **Waykron 7 v1.1.5** use Apex Display for both regular and caution views. The Waykron lap count scales down for longer estimates. The gear size, RPM scale and shift cues are unchanged.
 
 The flat dial background helps reduce color banding on USB displays. The artwork matches each display’s native layout, with a 384 px dial on DT8 and a 466 px dial on Waykron 7.
 
@@ -95,7 +97,7 @@ The standalone dashboards use the **Original** palette and layout. Lights build 
 
 #### Customize the shift lights
 
-1. Install **Apex Dashboard 1.3.8** and **Apex Rally 1.3.0** for your display. Enable game telemetry in SimHub.
+1. Install **Apex Dashboard 1.3.9** and **Apex Rally 1.3.1** for your display. Enable game telemetry in SimHub.
 2. Open **Apex Dashboard → Rally**. Choose a **Color palette** and **RPM layout** independently. Both default to **Original**.
 3. Select **DT8** or **Waykron 7** in **RPM preview** and move the slider from 70% to 100%. The display selector changes only the preview.
 4. Click **Save changes**. Both rally dashboards share these settings. The iRacing color theme stays separate.
@@ -128,13 +130,13 @@ Mix any of the six palettes (**Original**, **Glacier**, **Forest**, **Sunset**, 
 1. Install [SimHub](https://www.simhubdash.com/download-2/) and exit it completely, including the system tray icon.
 2. Download and open [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe). This unsigned installer works offline. Its [source code](Installer/Setup.cs) is included.
 3. Check the SimHub folder. Use **Browse** to select the folder containing `SimHubWPF.exe` if needed.
-4. Select the dashboards you want. Leave **Apex Dashboard** selected for a shared driver profile, color theme, Oval and Rally controls and fuel settings. Select **Exo 2 Bold** if the font is missing.
+4. Select the dashboards you want. Leave **Apex Dashboard** selected for a shared driver profile, color theme, Oval and Rally controls and fuel settings. Leave **Apex Display Bold** selected to install the font for your Windows account.
 5. Click **Install selected**. Start SimHub, enable **Apex Dashboard** when prompted and select your game.
 6. Open **Dash Studio** to preview the dashboard. In **Devices**, open your display’s configuration and choose the matching Apex dashboard. Setup leaves existing device assignments in place.
 
 ### Manual installation
 
-Already have SimHub and prefer to import a single dashboard? Download the matching package and double-click it to [import it into Dash Studio](https://github.com/SHWotever/SimHub/wiki/Dash-Studio). Install [Exo 2 Bold](https://github.com/raulramires/simhub-apex-dashboard/raw/main/Installer/Exo2-Bold.ttf) if needed.
+Already have SimHub and prefer to import a single dashboard? Download the matching package and double-click it to [import it into Dash Studio](https://github.com/SHWotever/SimHub/wiki/Dash-Studio). Install [Apex Display Bold](https://github.com/raulramires/simhub-apex-dashboard/raw/main/Fonts/ApexDisplay-Bold.ttf) and restart SimHub.
 
 | Display | Resolution | Standalone download |
 | --- | --- | --- |
@@ -149,7 +151,7 @@ Standalone iRacing packages calculate fuel consumption from the current session.
 
 ## Customization
 
-Open **Apex Dashboard** in the SimHub sidebar. Version **1.3.8** refreshes all ten Oval theme previews to show the flat dial and larger gear number.
+Open **Apex Dashboard** in the SimHub sidebar. Version **1.3.9** updates the Oval and Rally previews to match the new dashboard typography.
 
 ![Apex Dashboard showing the driver profile, DT8 standby preview and five color palettes](docs/images/plugin.png)
 
@@ -278,14 +280,14 @@ The pit panel appears when the limiter is active or you drive into pit lane. The
 | Standby stays visible | Check that iRacing is selected and SimHub is receiving live telemetry. |
 | Fuel or timing shows `—` | Complete a valid timed lap. TO ADD also needs a race and enough data to estimate the finish. |
 | No fuel history after restarting | Check that Apex Dashboard and fuel history are enabled and inspect `ApexFuel.Status` in SimHub’s **Available properties**. |
-| Text looks crowded | Install Exo 2 Bold and restart SimHub. Check that the dashboard matches the display resolution. |
+| Text looks crowded | Install Apex Display Bold and restart SimHub. Check that the dashboard matches the display resolution. |
 | A control or pit distance is missing | The car or session may not supply the required telemetry. |
 
 ## Updates and backups
 
 ### Update notifications
 
-**First time using Oval?** [Install it with Apex Setup](#install-and-configure-oval). The updater skips dashboards that are absent. Older plugins can update to **1.3.8** through **Updates → Check now**. If your current plugin predates Oval support, wait for SimHub to restart and check again for **Oval Waykron 7 v1.1.4** or **Oval DT8 v1.1.3**. The road and Rally dashboard versions are unchanged.
+**First time using Oval?** [Install it with Apex Setup](#install-and-configure-oval). The updater skips dashboards that are absent. Older plugins can update to **1.3.9** through **Updates → Check now**. If your current plugin predates Oval support, wait for SimHub to restart and check again for **Oval Waykron 7 v1.1.5** or **Oval DT8 v1.1.4**. Setup checks and installs Apex Display Bold even for dashboard-only updates. Your existing Exo 2 installation stays intact.
 
 Open **Apex Dashboard → Updates** in SimHub. Automatic checks are enabled by default and run in the background once every 24 hours when no game is running. Use **Check now** for a fresh check. Manual checks work during gameplay and display results in the Updates panel without a popup. **Last checked** uses local time in `DD/MM/YYYY HH:mm` format. You can review updates during a game or replay. End the game or switch SimHub from Replay to Live to enable downloads. Beta releases are opt-in. Preferences save immediately. A failed check leaves your installation untouched and can retry after 30 minutes.
 
@@ -311,6 +313,8 @@ To restore a version, close SimHub and copy the matching files back to their ori
 
 Run `python Oval/build.py` with Pillow to rebuild both Oval packages and `python Oval/preview.py` to refresh the plugin theme previews, then `./Oval/Test.ps1` in PowerShell 7. For the Daytona regression test, use `python Oval/extract.py <recording> <output.ndjson>` and `node Oval/replay.cjs <output.ndjson>`. That test requires the original 22,762-frame recording, which is kept private.
 
+See [font build instructions](Fonts/README.md) to verify the typeface. Run `python Fonts/package_road.py` with Pillow to refresh the road previews and packages. Run `node Apex-Fuel/test-alignment.cjs` after generating all six layouts.
+
 To regenerate both rally packages and previews, run `python Rally/build.py` with Pillow installed. Run `./Rally/Test.ps1` in PowerShell 7 to verify the 36 palette and layout combinations on each display, standalone defaults, shift thresholds, font, timer, late connections and marshal reminders.
 
 With SimHub installed under Program Files (x86), run `./Installer/build.ps1` in PowerShell 7, then `./Installer/Test.ps1`. The build uses all six public dashboard packages and compiles Apex Dashboard against the local SimHub libraries. The test exercises the installer in a temporary directory without registering fonts. Run `./Installer/TestFlow.ps1` to simulate shutdown, timeouts and restart without closing SimHub. Run `Installer/TestUpdate.ps1` in Windows PowerShell 5.1 to verify that component updates preserve settings and IDs. Run `./Apex-Fuel/TestProfile.ps1` to test the WPF settings panel, previews, fuel history, rolling averages, rally timing and race results, and `node Apex-Fuel/test-dashboard.cjs` to check both dashboard integrations.
@@ -319,4 +323,4 @@ For the release process and update tests, see [Publishing updates](Updates/READM
 
 ## Credits and licenses
 
-Apex is available under the [MIT license](LICENSE). Country flags come from [flag-icons 7.3.2](https://github.com/lipis/flag-icons) under its [MIT license](FLAG-LICENSE.txt). Exo 2 Bold is distributed under the [SIL Open Font License](Installer/OFL.txt).
+Apex is available under the [MIT license](LICENSE). Country flags come from [flag-icons 7.3.2](https://github.com/lipis/flag-icons) under its [MIT license](FLAG-LICENSE.txt). [Apex Display Bold](Fonts/README.md) and its source Exo 2 Bold are distributed under the [SIL Open Font License](Fonts/OFL.txt).

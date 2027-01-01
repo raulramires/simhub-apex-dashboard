@@ -83,7 +83,7 @@ internal static partial class Setup {
             AutoScroll=true;
             Line("APEX   /   SETUP",20,26,10,Accent,true);
             title=Line("Choose updates",48,44,18,Color.White,true);
-            details=Line("Only updates for installed components are listed.",94,38,10,Muted);
+            details=Line("Setup also installs or verifies Apex Display Bold for this Windows user.",94,38,10,Muted);
             for(int i=0;i<stages.Length;i++){
                 stages[i]=new Panel{Left=28+i*170,Top=137,Width=164,Height=4,BackColor=Card};
                 Controls.Add(stages[i]);
@@ -150,7 +150,7 @@ internal static partial class Setup {
                     if(session!=null&&session.WaitOne(0))throw new IOException("A game or replay started. No files were changed.");
                     RequestExit(exe);
                 },delegate{
-                    backup=InstallCore(home,selected(0),selected(1),selected(2),selected(3),selected(4),selected(5),selected(6),true);
+                    backup=InstallCore(home,selected(0),selected(1),selected(2),selected(3),selected(4),selected(5),selected(6),true,FontInstall);
                 },delegate{StartSimHub(exe,"");launched=true;},step=>{
                     int stage=(int)step+1;
                     title.Text=new[]{"Closing SimHub","Backing up and installing","Starting SimHub"}[stage-1];

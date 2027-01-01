@@ -45,7 +45,7 @@ internal sealed class PreviewData {
 
 // A retained drawing scales with the panel. No timer or game data subscriptions.
 internal sealed class DashPreview : FrameworkElement {
- readonly Typeface font=new Typeface(new FontFamily("Exo 2, Segoe UI"),FontStyles.Normal,FontWeights.Bold,FontStretches.Normal);
+ readonly Typeface font=new Typeface(new FontFamily("Apex Display, Segoe UI"),FontStyles.Normal,FontWeights.Bold,FontStretches.Normal);
  readonly Dictionary<string,Brush> brushes=new Dictionary<string,Brush>();
  string[] palette;
  internal string Driver,Number,Theme;
@@ -81,7 +81,12 @@ internal sealed class DashPreview : FrameworkElement {
   var t=new FormattedText(text,CultureInfo.InvariantCulture,FlowDirection.LeftToRight,font,size,ColorOf(ink),1.0);
   if(t.Width>w-8)t.SetFontSize(size*(w-8)/t.Width);
   double top=t.Height+t.OverhangAfter-t.Extent;
-  dc.DrawText(t,new Point(left?x+10:x+(w-t.Width)/2,y+(left?7:(h-t.Extent)/2)-top));
+  var origin=new Point(left?x+10:x+(w-t.Width)/2,y+(left?7:(h-t.Extent)/2)-top);
+  if(Layout==1){
+   // Center Out is the only preview with colored bands behind the text.
+   dc.DrawGeometry(null,new Pen(Brushes.Black,size>100?6:3),t.BuildGeometry(origin));
+  }
+  dc.DrawText(t,origin);
  }
  protected override void OnRender(DrawingContext dc){
   if(Layout>=0){Draws++;DrawLights(dc);return;}

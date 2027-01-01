@@ -6,6 +6,20 @@ try {
   $exe=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path $SetupPath)))
   $install=$exe.GetType("Setup").GetMethod("Install",[Reflection.BindingFlags]"Static,NonPublic")
   $p=(New-Item -ItemType Directory -Path (Join-Path $env:TEMP ("ApexTest-"+[guid]::NewGuid()))).FullName
+  # Use callbacks in a disposable directory. Never register a test font with Windows.
+  $font=$exe.GetType('Setup').GetMethod('EnsureFont',[Reflection.BindingFlags]'Static,NonPublic')
+  $state=@{File='';Calls=0}
+  $get=[Func[string]]{$state.File}
+  $put=[Action[string]]{param($file) $state.File=$file;$state.Calls++}
+  $fontDir="$p\TestFonts"
+  $font.Invoke($null,@($fontDir,$get,$put))
+  $font.Invoke($null,@($fontDir,$get,$put))
+  $expected=(Get-FileHash "$PSScriptRoot\..\Fonts\ApexDisplay-Bold.ttf").Hash
+  if($state.Calls -ne 1 -or (Get-FileHash $state.File).Hash -ne $expected){throw 'Font payload or repeated registration'}
+  Set-Content -LiteralPath $state.File 'damaged'
+  $font.Invoke($null,@($fontDir,$get,$put))
+  if($state.Calls -ne 2 -or (Get-FileHash $state.File).Hash -ne $expected){throw 'Font repair failed'}
+  'Font payload, idempotency and repair passed'
   $failed=$false
   try {$install.Invoke($null,@($p,$true,$true,$true,$true,$true,$true,$true))}catch{$failed=$true}
   if(!$failed){throw "Invalid directory accepted"}

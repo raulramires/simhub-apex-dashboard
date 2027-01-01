@@ -26,7 +26,7 @@ foreach($folder in ($seeds+@("$root\Manual",$custom))){
  Set-Content "$folder\ApexFuel.Plugin.dll" 'fixture'
 }
 Set-Content "$custom\notes.txt" 'preserve'
-$backup=$update.Invoke($null,@($t,$true,$false,$false,$false,$false,$false,$false,$true))
+$backup=$update.Invoke($null,@($t,$true,$false,$false,$false,$false,$false,$false,$true,$null))
 foreach($i in 0..3){
  if((Test-Path -LiteralPath $seeds[$i]) -ne ($i -lt 2)){throw 'Incorrect retention order'}
 }
@@ -44,7 +44,7 @@ foreach($index in 6,7){
  $d.SettingsBuilder.Settings[1].DefaultValue='Oval Driver'
  $d|ConvertTo-Json -Depth 100 -Compress|Set-Content "$t\$file" -Encoding UTF8
  $oldHash=(Get-FileHash "$t\$file").Hash
- $opts=@($t,$false,$false,$false,$false,$false,$false,$false,$true)
+ $opts=@($t,$false,$false,$false,$false,$false,$false,$false,$true,$null)
  $opts[$index]=$true
  $saved=$update.Invoke($null,$opts)
  $expected+=$saved
@@ -52,7 +52,7 @@ foreach($index in 6,7){
  if($after.Id -ne $id -or $after.Metadata.DashboardVersion -ne $expectedVersion -or $after.SettingsBuilder.Settings[1].DefaultValue -ne 'Oval Driver' -or (Get-FileHash "$saved\$file").Hash -ne $oldHash){throw "Update failed for $name"}
 }
 foreach($index in 1,2,5,6,7){
- $opts=@($t,$false,$false,$false,$false,$false,$false,$false,$true)
+ $opts=@($t,$false,$false,$false,$false,$false,$false,$false,$true,$null)
  $opts[$index]=$true
  $failed=$false
  try{$null=$update.Invoke($null,$opts)}catch{$failed=$_.Exception.GetBaseException() -is [IO.IOException]}
@@ -68,12 +68,18 @@ if((Get-Content "$custom\notes.txt") -ne 'preserve'){throw 'Unrelated data modif
 $next.Metadata.DashboardVersion='0.1.0'
 $next|ConvertTo-Json -Depth 100 -Compress|Set-Content "$t\$path" -Encoding UTF8
 $hash=(Get-FileHash "$t\$path").Hash
+$fontFailure=[Action]{throw 'Simulated font registration failure'}
+$failed=$false
+try{$null=$update.Invoke($null,@($t,$true,$false,$false,$false,$false,$false,$false,$true,$fontFailure))}
+catch{$failed=$_.Exception.GetBaseException().Message -like '*Simulated font registration failure*Changes rolled back.*'}
+if(!$failed -or (Get-FileHash "$t\$path").Hash -ne $hash){throw 'Failed font installation did not restore the dashboard'}
+'Font failure rolled back selected dashboard files.'
 Rename-Item -LiteralPath "$t\$path.png" -NewName 'saved.png'
 $null=New-Item -ItemType Directory -Path "$t\$path.png"
 $rolledBack=$false
-try{$null=$update.Invoke($null,@($t,$true,$false,$false,$false,$false,$false,$false,$true))}
+try{$null=$update.Invoke($null,@($t,$true,$false,$false,$false,$false,$false,$false,$true,$null))}
 catch{$rolledBack=$_.Exception.GetBaseException().Message -like '*Changes rolled back.*'}
 if(!$rolledBack -or (Get-FileHash "$t\$path").Hash -ne $hash){throw 'Rollback failed'}
 $remaining=@(Get-ChildItem -LiteralPath $root -Directory | ForEach-Object FullName)
-if($remaining.Count -ne $expected.Count+1 -or @($expected|Where-Object {$_ -notin $remaining}).Count){throw 'Failed update pruned backups'}
+if($remaining.Count -ne $expected.Count+2 -or @($expected|Where-Object {$_ -notin $remaining}).Count){throw 'Failed update pruned backups'}
 'Verified three-backup retention across updates, custom folder protection and rollback without pruning.'

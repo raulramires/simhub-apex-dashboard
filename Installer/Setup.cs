@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Globalization;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Reflection;
 using System.Collections.Generic;
@@ -30,9 +31,9 @@ internal static partial class Setup {
         }
     }
     internal static string Install(string dir,bool dt,bool way,bool rallyDt,bool rallyWay,bool plugin,bool ovalDt,bool ovalWay){
-        return InstallCore(dir,dt,way,rallyDt,rallyWay,plugin,ovalDt,ovalWay,false);
+        return InstallCore(dir,dt,way,rallyDt,rallyWay,plugin,ovalDt,ovalWay,false,null);
     }
-    internal static string InstallCore(string dir,bool dt,bool way,bool rallyDt,bool rallyWay,bool plugin,bool ovalDt,bool ovalWay,bool update){
+    internal static string InstallCore(string dir,bool dt,bool way,bool rallyDt,bool rallyWay,bool plugin,bool ovalDt,bool ovalWay,bool update,Action installFont){
         dir=Path.GetFullPath(dir);
         if(!File.Exists(Path.Combine(dir,"SimHubWPF.exe"))||!File.Exists(Path.Combine(dir,"SimHub.Plugins.dll")))
             throw new IOException("Select the SimHub folder containing SimHubWPF.exe.");
@@ -69,6 +70,8 @@ internal static partial class Setup {
                     changes.Push(kv.Key);
                 }finally{if(File.Exists(temp))File.Delete(temp);}
             }
+            // Font installation is the final step before backup retention and restart.
+            if(installFont!=null)installFont();
         }catch(Exception e){
             var errors=new List<string>();
             foreach(var key in changes){
@@ -142,15 +145,40 @@ internal static partial class Setup {
 
     [DllImport("gdi32.dll",CharSet=CharSet.Unicode)]
     static extern int AddFontResource(string path);
-    static void FontInstall(){
-        var dir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Microsoft","Windows","Fonts");
-        Directory.CreateDirectory(dir);
-        var file=Path.Combine(dir,"Apex-Exo2-Bold.ttf");
-        if(!File.Exists(file))File.WriteAllBytes(file,Bytes(Resource("Font")));
-        using(var k=Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows NT\CurrentVersion\Fonts")){
-            k.SetValue("Exo 2 Bold (TrueType)",file);
+    const string FontValue="Apex Display Bold (TrueType)";
+    const string FontKey=@"Software\Microsoft\Windows NT\CurrentVersion\Fonts";
+    static string UserFonts(){
+        return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Microsoft","Windows","Fonts");
+    }
+    // Avoid replacing a font file still held by a running Windows application.
+    static string FontPath(string dir,byte[] bytes){
+        using(var hash=System.Security.Cryptography.SHA256.Create()){
+            string id=BitConverter.ToString(hash.ComputeHash(bytes),0,8).Replace("-","");
+            return Path.Combine(dir,"ApexDisplay-Bold-"+id+".ttf");
         }
-        AddFontResource(file);
+    }
+    internal static void EnsureFont(string dir,Func<string> current,Action<string> register){
+        byte[] bytes=Bytes(Resource("Font"));
+        string file=FontPath(dir,bytes);
+        bool exists=File.Exists(file)&&File.ReadAllBytes(file).SequenceEqual(bytes);
+        if(exists&&String.Equals(current(),file,StringComparison.OrdinalIgnoreCase))return;
+        if(!exists){
+            Directory.CreateDirectory(dir);
+            string tmp=file+"."+Guid.NewGuid().ToString("N")+".tmp";
+            try{
+                File.WriteAllBytes(tmp,bytes);
+                if(File.Exists(file))File.Replace(tmp,file,null);else File.Move(tmp,file);
+            }finally{if(File.Exists(tmp))File.Delete(tmp);}
+        }
+        register(file);
+    }
+    static void FontInstall(){
+        using(var key=Registry.CurrentUser.CreateSubKey(FontKey)){
+            EnsureFont(UserFonts(),()=>key.GetValue(FontValue) as string,file=>{
+                if(AddFontResource(file)==0)throw new IOException("Windows could not load Apex Display Bold.");
+                key.SetValue(FontValue,file);
+            });
+        }
     }
     [STAThread] static void Main(string[] args){
         int mask=0;
@@ -170,24 +198,18 @@ internal static partial class Setup {
         var browse=new Button{Left=432,Top=96,Width=100,Height=30,Text="Browse…",FlatStyle=FlatStyle.Flat};
         browse.Click+=delegate{using(var b=new FolderBrowserDialog()){b.SelectedPath=location.Text;if(b.ShowDialog(f)==DialogResult.OK)location.Text=b.SelectedPath;}};
         var boxes=new List<CheckBox>();
-        foreach(var text in new[]{"Apex DT8     1280 × 400","Apex Waykron 7     1024 × 600","Apex Rally DT8     1280 × 400","Apex Rally Waykron 7     1024 × 600","Apex Dashboard     Driver, themes, fuel, Rally and Oval","Apex Oval DT8     1280 × 400","Apex Oval Waykron 7     1024 × 600","Exo 2 Bold     Install for this Windows user"}){
+        foreach(var text in new[]{"Apex DT8     1280 × 400","Apex Waykron 7     1024 × 600","Apex Rally DT8     1280 × 400","Apex Rally Waykron 7     1024 × 600","Apex Dashboard     Driver, themes, fuel, Rally and Oval","Apex Oval DT8     1280 × 400","Apex Oval Waykron 7     1024 × 600","Apex Display Bold     Install or verify for this Windows user"}){
             var box=new CheckBox{Left=28,Width=505,Top=148+new[]{0,1,2,3,6,4,5,7}[boxes.Count]*32,Text=text,Checked=true};
             boxes.Add(box);f.Controls.Add(box);
-        }
-        using(var fonts=new System.Drawing.Text.InstalledFontCollection()){
-            foreach(var family in fonts.Families)if(family.Name=="Exo 2"&&family.IsStyleAvailable(FontStyle.Bold)){
-                boxes[7].Checked=false;boxes[7].Text="Exo 2 Bold     Already installed";boxes[7].Enabled=false;break;
-            }
         }
         var info=new Label{Left=26,Top=420,Width=510,Height=62,Text="Existing Apex files are backed up before replacement.\nFuel history and device assignments are kept."};
         var run=new Button{Left=354,Top=486,Width=178,Height=42,Text="Install selected",BackColor=header.ForeColor,ForeColor=f.BackColor,FlatStyle=FlatStyle.Flat};
         run.Click+=delegate{
             try{
                 if(Process.GetProcessesByName("SimHubWPF").Length>0)throw new IOException("Exit SimHub from its tray icon and try again.");
-                string backup=Install(location.Text.Trim().Trim('"'),boxes[0].Checked,boxes[1].Checked,boxes[2].Checked,boxes[3].Checked,boxes[4].Checked,boxes[5].Checked,boxes[6].Checked);
+                string backup=InstallCore(location.Text.Trim().Trim('"'),boxes[0].Checked,boxes[1].Checked,boxes[2].Checked,boxes[3].Checked,boxes[4].Checked,boxes[5].Checked,boxes[6].Checked,false,boxes[7].Checked?(Action)FontInstall:null);
                 string msg="Installation complete. Start SimHub."+(boxes[4].Checked?" Enable Apex Dashboard when prompted.":"")+(boxes[4].Checked?"\nOpen Apex Dashboard in the sidebar and save your profile.":"\nEdit your driver in Dash Studio.");
                 if(backup!="")msg+="\n\nBackup folder\n"+backup;
-                if(boxes[7].Checked)try{FontInstall();}catch(Exception err){msg+="\n\nInstall Exo 2 Bold separately. "+err.Message;}
                 MessageBox.Show(f,msg,"Apex setup");f.Close();
             }catch(Exception e){MessageBox.Show(f,e.Message,"Apex setup",MessageBoxButtons.OK,MessageBoxIcon.Warning);}
         };

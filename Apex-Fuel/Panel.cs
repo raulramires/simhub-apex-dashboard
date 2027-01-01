@@ -19,7 +19,7 @@ internal sealed partial class DashboardPanel : UserControl {
    FontWeight=bold?FontWeights.SemiBold:FontWeights.Normal,VerticalAlignment=VerticalAlignment.Center};
  }
  static TextBlock Heading(string title){
-  var t=Text(title,21);t.FontFamily=new FontFamily("Exo 2, Segoe UI");t.FontWeight=FontWeights.Bold;return t;
+  var t=Text(title,21);t.FontFamily=new FontFamily("Apex Display, Segoe UI");t.FontWeight=FontWeights.Bold;return t;
  }
  static Border Box(UIElement child,Brush fill,double radius=8,double padding=0,Brush edge=null){
   return new Border{Child=child,Background=fill,CornerRadius=new CornerRadius(radius),Padding=new Thickness(padding),
