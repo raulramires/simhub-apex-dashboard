@@ -21,7 +21,7 @@ for(const name of ['Apex DT8','Apex Waykron 7']){
  assert.deepEqual([air(),track()],['-1°C','30°C'])
  data.TrackTemp=-999;data.TrackTempCrew='';data.AirTemp=0
  assert.deepEqual([air(),track()],['0°C','—'])
- const sizes=name.endsWith('7')?reader('Surface','FontSize'):()=>25
+ const sizes=reader('Surface','FontSize')
  const labels=['—','DRY','M.DRY','TRACE','DAMP','WET','V.WET','X.WET']
  for(let i=0;i<labels.length;i++){
   data.TrackWetness=i;assert.equal(wet(),labels[i])
