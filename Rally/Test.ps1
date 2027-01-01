@@ -48,9 +48,10 @@ foreach($name in 'Apex Rally DT8','Apex Rally Waykron 7'){
             if((Resolve-Binding $items[$group].Bindings.Visible) -ne ($group -eq $index)){throw 'Bad group visibility'}
         }
         foreach($obj in $items[7..11]){
-            foreach($key in 'Top','Height','FontSize'){
+            foreach($key in 'Top','Height','FontSize','ShadowBlur'){
                 if($obj.Bindings.$key){
                     $val=Resolve-Binding $obj.Bindings.$key
+                    if($key -eq 'ShadowBlur' -and (($val -gt 0) -ne ($layout -eq 1))){throw "Unexpected shadow on layout $layout"}
                     if($val -lt 0 -or $val -gt $doc.BaseHeight){throw "Invalid $key for $layout"}
                 }
             }
@@ -90,7 +91,7 @@ foreach($name in 'Apex Rally DT8','Apex Rally Waykron 7'){
     }
     $items=$items[7..11]
     foreach($i in 0..4){
-        if($items[$i].Font -ne 'Exo 2' -or $items[$i].FontWeight -ne 'Bold'){throw 'Font mismatch'}
+        if($items[$i].Font -ne 'Apex Display' -or $items[$i].FontWeight -ne 'Bold'){throw 'Font mismatch'}
         if($i -eq 2){continue}
         foreach($value in '','5','GO','-1.25','+0.84'){
             $calc=[NCalc.Expression]::new($items[$i].Bindings.Visible.Formula.Expression,[NCalc.EvaluateOptions]::NoCache)
