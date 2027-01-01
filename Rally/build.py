@@ -171,7 +171,7 @@ def item(kind,name,x,y,w,h):
             'RenderingSkip':0,'MinimumRefreshIntervalMS':0}
 
 def text(name,width,y,h,size,sample):
-    return dict(item('Text',name,0,y,width,h),Font='Exo 2',FontWeight='Bold',
+    return dict(item('Text',name,0,y,width,h),Font='Apex Display',FontWeight='Bold',
                 FontSize=size,Text=sample,TextColor='#FFF7FBFF',
                 HorizontalAlignment=1,VerticalAlignment=1,BackgroundColor='#00000000')
 
@@ -182,9 +182,7 @@ def finish_panel(w,h):
     backdrop['BackgroundColor']=BLACK
     title=text('Finish heading',w,0,head,52 if wide else 62,'STAGE COMPLETE')
     result=text('Finish time',w,head,h-head-foot,182 if wide else 174,'7:32.02')
-    result.update(UseMonospacedText=True,CharWidth=115 if wide else 108,
-                  SpecialChars=':.',SpecialCharsWidth=48 if wide else 44,
-                  Bindings={'Text':native('[variable.StageClock]')})
+    result.update(Bindings={'Text':native('[variable.StageClock]')})
     warning=text('Marshal warning',w,h-foot,foot,60 if wide else 70,'STOP BY MARSHAL')
     warning.update(TextColor='#FFFFCA01',Bindings={'Visible':native('[variable.StageFinish]=1')})
     return {'$type':MODEL+'Layer, SimHub.Plugins','Group':True,'Repetitions':0,
@@ -201,15 +199,10 @@ def preview(w,h,items,level):
     for i in items[7:12]:
         x,y,width,height=[i[k] for k in ('Left','Top','Width','Height')]
         if i['Name'] in ('Start cue','Split difference'):continue
-        font=ImageFont.truetype(str(ROOT/'Installer/Exo2-Bold.ttf'),i['FontSize'])
+        font=ImageFont.truetype(str(ROOT/'Fonts/ApexDisplay-Bold.ttf'),i['FontSize'])
         s=i['Text']
-        steps=[(i['SpecialCharsWidth'] if c in ':.' else i['CharWidth']) for c in s] if i.get('UseMonospacedText') else [font.getlength(s)]
-        left=(w-sum(steps))/2
-        _,t,_,b=font.getbbox(s)
-        for c,step in zip(s,steps):
-            l,_,r,_=font.getbbox(c)
-            draw.text((left+(step-l-r)/2,y+(height-b-t)/2),c,font=font,fill='#'+i['TextColor'][-6:])
-            left+=step
+        _,top,_,bottom=font.getbbox(s)
+        draw.text((x+(width-font.getlength(s))/2,y+(height-top-bottom)/2),s,font=font,fill='#'+i['TextColor'][-6:])
     return im
 
 def build(device):
@@ -219,14 +212,14 @@ def build(device):
     folder.mkdir(exist_ok=True)
     stem=title+'.djson'
     src=ROOT/base/(base+'.djson')
-    # Retain Rally's own standby palette when the race dashboard changes.
-    template=folder/stem
-    d=json.loads((template if template.exists() else src).read_bytes())
+    # Refresh shared standby typography while retaining Rally's independent palette.
+    d=json.loads((folder/stem if (folder/stem).exists() else src).read_bytes())
+    d['Screens'][0]=json.loads(src.read_bytes())['Screens'][0]
     w,h=d['BaseWidth'],d['BaseHeight']
     wide=w==1280
     d['Id']=uid(title)
     m=d['Metadata']
-    m.update(Title=title,Author='Apex',DashboardVersion='1.3.0',
+    m.update(Title=title,Author='Apex',DashboardVersion='1.3.1',
              Description=f'{w} x {h} | Rally timer, gear, speed and progressive shift lights')
     for settings in (d['SettingsBuilder'],m['SettingsBuilder']):
         for e in settings['Settings']:
@@ -250,21 +243,17 @@ def build(device):
     items=rally['Items']
     items.extend(lights(w,h))
     timer=text('Stage time',w,0,68 if wide else 100,52 if wide else 70,'2:12.23')
-    timer.update(UseMonospacedText=True,CharWidth=34 if wide else 44,SpecialChars=':.',SpecialCharsWidth=15 if wide else 20,
-        Bindings={'Text':native('[variable.StageClock]')})
+    timer.update(Bindings={'Text':native('[variable.StageClock]')})
     gear=text('Current gear',w,0,h,330 if wide else 500,'4')
     gear['Bindings']={'Text':native('[Gear]')}
     speed=text('Speed',w,h-(72 if wide else 104),72 if wide else 104,62 if wide else 88,'126')
-    speed.update(UseMonospacedText=True,CharWidth=41 if wide else 58,SpecialChars=':.',SpecialCharsWidth=16,
-                 Bindings={'Text':dict(native('[SpeedKmh]'),FormatString='0')})
+    speed.update(Bindings={'Text':dict(native('[SpeedKmh]'),FormatString='0')})
     timer['Bindings']['Visible']=native("[variable.SplitText]=''")
     gear['Bindings']['Visible']=native("[variable.StartCue]=''")
     cue=text('Start cue',w,0,h,270 if wide else 400,'5')
     cue.update(Visible=False,Bindings={'Visible':native("[variable.StartCue]<>''"),'Text':native('[variable.StartCue]')})
     delta=text('Split difference',w,timer['Top'],timer['Height'],timer['FontSize'],'-1.25')
-    delta.update(Visible=False,BackgroundColor=BLACK,UseMonospacedText=True,CharWidth=timer['CharWidth'],
-                 SpecialChars='.',SpecialCharsWidth=timer['SpecialCharsWidth'],
-                 Bindings={'Visible':native("[variable.SplitText]<>''"),'Text':native('[variable.SplitText]'),
+    delta.update(Visible=False,BackgroundColor=BLACK,Bindings={'Visible':native("[variable.SplitText]<>''"),'Text':native('[variable.SplitText]'),
                  'TextColor':dict(Mode=2,Formula=dict(Interpreter=1,Expression=
                  "var c=($prop('variable.SplitText')||'')[0];return c==='-'?'#FF35EF77':c==='+'?'#FFFFCA01':'#FFF7FBFF';"))})
     rail,frame=round(h*.13),round(h*.063)
@@ -276,6 +265,11 @@ def build(device):
         small=round(obj['FontSize']*.81)
         position(obj,'FontSize',small,small)
     position(speed,'Top',speed['Top'],speed['Top']-frame)
+    # Native centered shadows only in Center Out. The split has its own black panel.
+    for obj in (timer,gear,speed,cue):
+        obj.update(ShadowDepth=0,ShadowColor='#FF05080B',ShadowOpacity=1.0)
+        radius=6 if obj in (gear,cue) else 3
+        obj['Bindings']['ShadowBlur']=native(f'if([variable.RallyLayout]=1,{radius},0)')
     items.extend([timer,gear,speed,cue,delta,finish_panel(w,h)])
     for ext in ('.00.png','.ressources'):
         (folder/(stem+ext)).write_bytes(Path(str(src)+ext).read_bytes())
