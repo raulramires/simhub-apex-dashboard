@@ -1,5 +1,7 @@
 ﻿using System;
 using System.IO;
+using System.Globalization;
+using System.Text.RegularExpressions;
 using System.Reflection;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -44,9 +46,9 @@ internal static partial class Setup {
         if(way)AddDash(files,"Apex Waykron 7","Waykron");
         if(plugin)files.Add("ApexFuel.Plugin.dll",Bytes(Resource("Fuel")));
         if(update)PrepareUpdate(dir,files);
-        foreach(var license in new[]{"LICENSE","FLAG-LICENSE.txt","OFL.txt"})
+        foreach(var license in LicenseFiles)
             files.Add(Path.Combine("ApexLicenses",license),Bytes(Resource(license)));
-        var backup=Path.Combine(dir,"ApexBackups",DateTime.Now.ToString("yyyyMMdd-HHmmss-fff")+"-"+Guid.NewGuid().ToString("N").Substring(0,6));
+        var backup=Path.Combine(dir,"ApexBackups",DateTime.Now.ToString(BackupFormat,CultureInfo.InvariantCulture)+"-"+Guid.NewGuid().ToString("N").Substring(0,6));
         var changes=new Stack<string>();
         foreach(string key in files.Keys){
             string path=Path.Combine(dir,key);
@@ -76,8 +78,68 @@ internal static partial class Setup {
             }
             throw new IOException(e.Message+"\n"+(errors.Count==0?"Changes rolled back.":"Check backup "+backup+"\n"+string.Join("\n",errors)));
         }
+        // Only a completed update can retire earlier recovery copies.
+        if(update && Directory.Exists(backup))TrimBackups(new DirectoryInfo(backup));
         return Directory.Exists(backup)?backup:"";
     }
+    static readonly string[] LicenseFiles={"LICENSE","FLAG-LICENSE.txt","OFL.txt"};
+    const int BackupLimit=3;
+    const string BackupFormat="yyyyMMdd-HHmmss-fff";
+
+    // Recognize existing Setup backups too. Leave custom files and links alone.
+    static bool SetupBackup(DirectoryInfo folder,HashSet<string> allowed){
+        DateTime timestamp;
+        if(!Regex.IsMatch(folder.Name,@"^[0-9]{8}-[0-9]{6}-[0-9]{3}-[0-9a-f]{6}$") ||
+            !DateTime.TryParseExact(folder.Name.Substring(0,19),BackupFormat,CultureInfo.InvariantCulture,
+                DateTimeStyles.None,out timestamp))return false;
+        var pending=new Stack<DirectoryInfo>();
+        pending.Push(folder);
+        bool found=false;
+        while(pending.Count>0){
+            var dir=pending.Pop();
+            if((dir.Attributes&FileAttributes.ReparsePoint)!=0)return false;
+            foreach(var entry in dir.GetFileSystemInfos()){
+                if((entry.Attributes&(FileAttributes.ReparsePoint|FileAttributes.ReadOnly))!=0)return false;
+                string rel=entry.FullName.Substring(folder.FullName.Length+1);
+                if(!allowed.Contains(entry is DirectoryInfo ? rel+Path.DirectorySeparatorChar : rel))return false;
+                if(entry is DirectoryInfo)pending.Push((DirectoryInfo)entry);
+                else found=true;
+            }
+        }
+        return found;
+    }
+
+    static void TrimBackups(DirectoryInfo current){
+        try{
+            var root=current.Parent;
+            if(root==null||(root.Attributes&FileAttributes.ReparsePoint)!=0)return;
+            var allowed=new HashSet<string>(StringComparer.OrdinalIgnoreCase){
+                "ApexFuel.Plugin.dll","ApexLicenses"+Path.DirectorySeparatorChar,"DashTemplates"+Path.DirectorySeparatorChar};
+            foreach(var license in LicenseFiles)
+                allowed.Add(Path.Combine("ApexLicenses",license));
+            foreach(string name in DashNames){
+                if(name==null)continue;
+                string file=Relative(name);
+                allowed.Add(Path.GetDirectoryName(file)+Path.DirectorySeparatorChar);
+                foreach(string suffix in new[]{"",".metadata",".ressources",".png",".00.png",".01.png"})
+                    allowed.Add(file+suffix);
+            }
+            var folders=root.GetDirectories();
+            Array.Sort(folders,(a,b)=>StringComparer.Ordinal.Compare(b.Name,a.Name));
+            int kept=1; // Always protect this update, even after a clock change.
+            foreach(var folder in folders){
+                if(String.Equals(folder.Name,current.Name,StringComparison.OrdinalIgnoreCase))continue;
+                try{
+                    if(!SetupBackup(folder,allowed))continue;
+                    if(kept<BackupLimit){kept++;continue;}
+                    folder.Delete(true);
+                }catch(IOException){/* Retry busy backups on the next successful update. */}
+                 catch(UnauthorizedAccessException){/* Keep protected backups. */}
+            }
+        }catch(IOException){/* Cleanup must never turn a successful update into a failure. */}
+         catch(UnauthorizedAccessException){}
+    }
+
     [DllImport("gdi32.dll",CharSet=CharSet.Unicode)]
     static extern int AddFontResource(string path);
     static void FontInstall(){

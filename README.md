@@ -301,7 +301,9 @@ The plugin retrieves a signed catalog from this GitHub repository. It verifies t
 
 ### Backups
 
-Setup backs up files it replaces under `ApexBackups` inside the SimHub folder. To restore a version, close SimHub and copy the matching files back to their original relative paths. Updating leaves fuel history and device assignments intact.
+Setup backs up files it replaces under `ApexBackups` inside the SimHub folder. After a successful update, Setup keeps the three most recent backup folders across all components. Each contains only files replaced in that run. Failed updates skip cleanup. Setup leaves unrelated folders and links alone. To keep a backup indefinitely, copy it outside `ApexBackups`.
+
+To restore a version, close SimHub and copy the matching files back to their original relative paths. Updating leaves fuel history and device assignments intact.
 
 [Browse version tags](https://github.com/raulramires/simhub-apex-dashboard/tags) for earlier dashboard packages.
 
