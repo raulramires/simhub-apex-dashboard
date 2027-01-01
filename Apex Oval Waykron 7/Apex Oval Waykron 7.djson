@@ -72,7 +72,7 @@
             {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
               "IsTextItem": true,
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 78,
               "Text": "DRIVER NAME",
@@ -106,7 +106,7 @@
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var s=String($prop('ApexFuel.DriverName')||$prop('Settings.DriverName')||'').trim().replace(/\\s+/g,' ').slice(0,32)||\"DRIVER NAME\";if(root.last===s)return root.size;\nvar widths=root.widths||(root.widths=[22, 31, 38, 71, 58, 91, 76, 22, 36, 36, 46, 54, 24, 42, 24, 55, 63, 44, 57, 56, 64, 56, 59, 53, 62, 59, 25, 26, 52, 58, 52, 52, 77, 66, 64, 59, 69, 57, 56, 65, 69, 29, 37, 63, 54, 92, 72, 69, 62, 69, 65, 58, 61, 69, 64, 98, 64, 61, 59, 35, 55, 35, 46, 45, 35, 58, 59, 51, 59, 57, 40, 58, 60, 28, 27, 56, 33, 88, 60, 59, 60, 59, 43, 54, 40, 59, 57, 85, 57, 57, 53, 33, 26, 34, 52]);\nvar len=0;for(var i=0;i<s.length;i++)len+=widths[s.charCodeAt(i)-32]||110;\nroot.last=s;return root.size=Math.min(78,Math.floor(59000/len));"
+                    "Expression": "var s=String($prop('ApexFuel.DriverName')||$prop('Settings.DriverName')||'').trim().replace(/\\s+/g,' ').slice(0,32)||\"DRIVER NAME\";if(root.last===s)return root.size;\nvar widths=root.widths||(root.widths=[22, 31, 38, 72, 58, 89, 77, 22, 37, 37, 46, 54, 25, 54, 25, 56, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 26, 26, 52, 58, 52, 53, 76, 66, 64, 59, 69, 58, 56, 65, 70, 30, 38, 64, 54, 92, 73, 69, 62, 69, 65, 59, 61, 69, 64, 98, 65, 62, 59, 35, 56, 35, 47, 45, 36, 57, 60, 51, 60, 57, 41, 59, 61, 28, 28, 56, 33, 89, 61, 59, 60, 60, 43, 54, 41, 60, 57, 85, 57, 57, 53, 34, 27, 34, 52]);\nvar len=0;for(var i=0;i<s.length;i++)len+=widths[s.charCodeAt(i)-32]||110;\nroot.last=s;return root.size=Math.min(78,Math.floor(59000/len));"
                   }
                 }
               }
@@ -114,7 +114,7 @@
             {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
               "IsTextItem": true,
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 112,
               "Text": "00",
@@ -130,10 +130,6 @@
               "Name": "Race number",
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 300,
-              "UseMonospacedText": true,
-              "SpecialChars": ":.",
-              "CharWidth": 74,
-              "SpecialCharsWidth": 29,
               "Bindings": {
                 "BackgroundColor": {
                   "Mode": 2,
@@ -152,13 +148,6 @@
                   "Formula": {
                     "Interpreter": 1,
                     "Expression": "var v=$prop('ApexFuel.DriverNumber')||$prop('Settings.DriverNumber');var n=String(v==null?'':v).replace(/[^0-9]/g,'').slice(0,3)||'00';return n;"
-                  }
-                },
-                "CharWidth": {
-                  "Mode": 2,
-                  "Formula": {
-                    "Interpreter": 1,
-                    "Expression": "var v=$prop('ApexFuel.DriverNumber')||$prop('Settings.DriverNumber');var n=String(v==null?'':v).replace(/[^0-9]/g,'').slice(0,3)||'00';return n.length===3?58:74;"
                   }
                 },
                 "FontSize": {
@@ -198,7 +187,7 @@
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Exo 2",
+          "Font": "Apex Display",
           "FontWeight": "Bold",
           "FontSize": 216,
           "Text": "14:32",
@@ -234,16 +223,12 @@
                 "Expression": "[variable.ApexValue]"
               }
             }
-          },
-          "UseMonospacedText": true,
-          "CharWidth": 143,
-          "SpecialChars": ":.",
-          "SpecialCharsWidth": 56
+          }
         },
         {
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
-          "Font": "Exo 2",
+          "Font": "Apex Display",
           "FontWeight": "Bold",
           "FontSize": 31,
           "Text": "WAITING FOR TELEMETRY",
@@ -336,7 +321,7 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 17,
               "HorizontalAlignment": 0,
@@ -379,7 +364,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 39,
               "HorizontalAlignment": 1,
@@ -420,7 +405,7 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 17,
               "HorizontalAlignment": 0,
@@ -463,7 +448,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 30,
               "HorizontalAlignment": 1,
@@ -518,7 +503,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 17,
               "HorizontalAlignment": 0,
@@ -552,7 +537,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 37,
               "HorizontalAlignment": 1,
@@ -607,7 +592,7 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 19,
               "HorizontalAlignment": 0,
@@ -650,17 +635,13 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 49,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FFFFCA24",
-              "Text": "29.842",
-              "UseMonospacedText": true,
-              "CharWidth": 30,
-              "SpecialChars": ":., ",
-              "SpecialCharsWidth": 13
+              "Text": "29.842"
             },
             {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
@@ -695,7 +676,7 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 19,
               "HorizontalAlignment": 0,
@@ -737,17 +718,13 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 49,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FFF7FBFF",
-              "Text": "29.611",
-              "UseMonospacedText": true,
-              "CharWidth": 30,
-              "SpecialChars": ":., ",
-              "SpecialCharsWidth": 13
+              "Text": "29.611"
             },
             {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
@@ -782,7 +759,7 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 19,
               "HorizontalAlignment": 0,
@@ -819,17 +796,13 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 49,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FF02F581",
-              "Text": "0.184",
-              "UseMonospacedText": true,
-              "CharWidth": 30,
-              "SpecialChars": ":., ",
-              "SpecialCharsWidth": 13
+              "Text": "0.184"
             },
             {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
@@ -864,7 +837,7 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 19,
               "HorizontalAlignment": 0,
@@ -901,17 +874,13 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 49,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FFFFCA24",
-              "Text": "0.096",
-              "UseMonospacedText": true,
-              "CharWidth": 30,
-              "SpecialChars": ":., ",
-              "SpecialCharsWidth": 13
+              "Text": "0.096"
             }
           ]
         },
@@ -960,7 +929,7 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 19,
               "HorizontalAlignment": 0,
@@ -1003,17 +972,13 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 49,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FF55D6FF",
-              "Text": "32.6",
-              "UseMonospacedText": true,
-              "CharWidth": 30,
-              "SpecialChars": ":., ",
-              "SpecialCharsWidth": 13
+              "Text": "32.6"
             },
             {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
@@ -1048,7 +1013,7 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 19,
               "HorizontalAlignment": 0,
@@ -1092,17 +1057,13 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 49,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FFFF5348",
-              "Text": "+13.55",
-              "UseMonospacedText": true,
-              "CharWidth": 30,
-              "SpecialChars": ":., ",
-              "SpecialCharsWidth": 13
+              "Text": "+13.55"
             },
             {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
@@ -1152,7 +1113,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 19,
               "HorizontalAlignment": 0,
@@ -1187,17 +1148,13 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 49,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FFF7FBFF",
-              "Text": "1.42",
-              "UseMonospacedText": true,
-              "CharWidth": 30,
-              "SpecialChars": ":., ",
-              "SpecialCharsWidth": 13
+              "Text": "1.42"
             },
             {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
@@ -1232,7 +1189,7 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 19,
               "HorizontalAlignment": 0,
@@ -1275,17 +1232,13 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 49,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FFF7FBFF",
-              "Text": "23.0",
-              "UseMonospacedText": true,
-              "CharWidth": 30,
-              "SpecialChars": ":., ",
-              "SpecialCharsWidth": 13
+              "Text": "23.0"
             }
           ]
         },
@@ -1327,9 +1280,9 @@
               "IsTextItem": true,
               "Name": "WATER \u00b0C label",
               "Left": 12,
-              "Top": 493,
+              "Top": 492,
               "Width": 185,
-              "Height": 22,
+              "Height": 23,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
@@ -1348,9 +1301,9 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 17,
+              "FontSize": 18,
               "HorizontalAlignment": 0,
               "VerticalAlignment": 1,
               "TextColor": "#FFA6BBCB",
@@ -1383,7 +1336,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 51,
               "HorizontalAlignment": 1,
@@ -1417,9 +1370,9 @@
               "IsTextItem": true,
               "Name": "OIL TEMP \u00b0C label",
               "Left": 217,
-              "Top": 493,
+              "Top": 492,
               "Width": 185,
-              "Height": 22,
+              "Height": 23,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
@@ -1438,9 +1391,9 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 17,
+              "FontSize": 18,
               "HorizontalAlignment": 0,
               "VerticalAlignment": 1,
               "TextColor": "#FFA6BBCB",
@@ -1473,7 +1426,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 51,
               "HorizontalAlignment": 1,
@@ -1507,16 +1460,16 @@
               "IsTextItem": true,
               "Name": "RPM label",
               "Left": 422,
-              "Top": 493,
+              "Top": 492,
               "Width": 184,
-              "Height": 22,
+              "Height": 23,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 17,
+              "FontSize": 18,
               "HorizontalAlignment": 0,
               "VerticalAlignment": 1,
               "TextColor": "#FFA6BBCB",
@@ -1557,7 +1510,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 51,
               "HorizontalAlignment": 1,
@@ -1591,9 +1544,9 @@
               "IsTextItem": true,
               "Name": "OIL PRESS BAR label",
               "Left": 626,
-              "Top": 493,
+              "Top": 492,
               "Width": 185,
-              "Height": 22,
+              "Height": 23,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
@@ -1612,9 +1565,9 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 17,
+              "FontSize": 18,
               "HorizontalAlignment": 0,
               "VerticalAlignment": 1,
               "TextColor": "#FFA6BBCB",
@@ -1647,7 +1600,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 51,
               "HorizontalAlignment": 1,
@@ -1681,16 +1634,16 @@
               "IsTextItem": true,
               "Name": "BB label",
               "Left": 831,
-              "Top": 493,
+              "Top": 492,
               "Width": 187,
-              "Height": 22,
+              "Height": 23,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 17,
+              "FontSize": 18,
               "HorizontalAlignment": 0,
               "VerticalAlignment": 1,
               "TextColor": "#FFA6BBCB",
@@ -1725,7 +1678,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 51,
               "HorizontalAlignment": 1,
@@ -1958,13 +1911,6 @@
                     "Expression": "[Gear]"
                   }
                 },
-                "Left": {
-                  "Mode": 2,
-                  "Formula": {
-                    "Expression": "var g=$prop('Gear');return g==1?459:g==='R'?451:g==7?453:454;",
-                    "Interpreter": 1
-                  }
-                },
                 "TextColor": {
                   "Mode": 2,
                   "Formula": {
@@ -1972,7 +1918,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 138,
               "HorizontalAlignment": 1,
@@ -2006,17 +1952,13 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 89,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FFF7FBFF",
-              "Text": "297",
-              "UseMonospacedText": true,
-              "CharWidth": 54,
-              "SpecialChars": ":., ",
-              "SpecialCharsWidth": 23
+              "Text": "297"
             },
             {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -2050,7 +1992,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 20,
               "HorizontalAlignment": 1,
@@ -2115,7 +2057,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 16,
               "HorizontalAlignment": 0,
@@ -2127,9 +2069,9 @@
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
               "IsTextItem": true,
               "Name": "Incidents",
-              "Left": 681,
+              "Left": 694,
               "Top": 12,
-              "Width": 68,
+              "Width": 55,
               "Height": 30,
               "Visible": true,
               "RenderingSkip": 0,
@@ -2144,7 +2086,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 23,
               "HorizontalAlignment": 2,
@@ -2156,8 +2098,8 @@
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
               "IsTextItem": true,
               "Name": "Pit access",
-              "Left": 611,
-              "Top": 7,
+              "Left": 596,
+              "Top": 4,
               "Width": 94,
               "Height": 18,
               "Visible": false,
@@ -2184,7 +2126,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 14,
               "HorizontalAlignment": 1,
@@ -2197,16 +2139,16 @@
               "IsTextItem": true,
               "Name": "Air label",
               "Left": 271,
-              "Top": 40,
+              "Top": 39,
               "Width": 92,
-              "Height": 21,
+              "Height": 22,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 16,
+              "FontSize": 17,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FFA6BBCB",
@@ -2225,9 +2167,9 @@
               "IsTextItem": true,
               "Name": "Air temperature",
               "Left": 271,
-              "Top": 58,
+              "Top": 56,
               "Width": 92,
-              "Height": 31,
+              "Height": 35,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 500,
@@ -2247,9 +2189,9 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 24,
+              "FontSize": 27,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FFF7FBFF",
@@ -2267,7 +2209,7 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 18,
               "HorizontalAlignment": 1,
@@ -2303,6 +2245,13 @@
                     "Interpreter": 1
                   }
                 },
+                "FontSize": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "var s=$prop('variable.OvalLaps');if(!s)return 43;var n=s.length-s.indexOf('|')-1;return n<=3?43:n===4?36:28;",
+                    "Interpreter": 1
+                  }
+                },
                 "TextColor": {
                   "Mode": 2,
                   "Formula": {
@@ -2310,7 +2259,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 43,
               "HorizontalAlignment": 1,
@@ -2323,16 +2272,16 @@
               "IsTextItem": true,
               "Name": "Track label",
               "Left": 661,
-              "Top": 40,
+              "Top": 39,
               "Width": 92,
-              "Height": 21,
+              "Height": 22,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 16,
+              "FontSize": 17,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FFA6BBCB",
@@ -2351,9 +2300,9 @@
               "IsTextItem": true,
               "Name": "Track temperature",
               "Left": 661,
-              "Top": 58,
+              "Top": 56,
               "Width": 92,
-              "Height": 31,
+              "Height": 35,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 500,
@@ -2373,9 +2322,9 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 24,
+              "FontSize": 27,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FFF7FBFF",
@@ -2393,7 +2342,7 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 18,
               "HorizontalAlignment": 1,
@@ -2435,7 +2384,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 43,
               "HorizontalAlignment": 1,
@@ -2476,7 +2425,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 22,
               "HorizontalAlignment": 1,
@@ -2693,16 +2642,9 @@
                   "Formula": {
                     "Expression": "[Gear]"
                   }
-                },
-                "Left": {
-                  "Mode": 2,
-                  "Formula": {
-                    "Expression": "var g=$prop('Gear');return g==1?459:g==='R'?451:g==7?453:454;",
-                    "Interpreter": 1
-                  }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 138,
               "HorizontalAlignment": 1,
@@ -2730,17 +2672,13 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 89,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FF090D0D",
-              "Text": "297",
-              "UseMonospacedText": true,
-              "CharWidth": 54,
-              "SpecialChars": ":., ",
-              "SpecialCharsWidth": 23
+              "Text": "297"
             },
             {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -2768,7 +2706,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 20,
               "HorizontalAlignment": 1,
@@ -2797,7 +2735,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 17,
               "HorizontalAlignment": 0,
@@ -2848,9 +2786,9 @@
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
               "IsTextItem": true,
               "Name": "Incidents",
-              "Left": 681,
+              "Left": 694,
               "Top": 12,
-              "Width": 68,
+              "Width": 55,
               "Height": 30,
               "Visible": true,
               "RenderingSkip": 0,
@@ -2865,7 +2803,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 23,
               "HorizontalAlignment": 2,
@@ -2877,8 +2815,8 @@
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
               "IsTextItem": true,
               "Name": "Pit access",
-              "Left": 611,
-              "Top": 7,
+              "Left": 596,
+              "Top": 4,
               "Width": 94,
               "Height": 18,
               "Visible": false,
@@ -2905,7 +2843,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 14,
               "HorizontalAlignment": 1,
@@ -2918,16 +2856,16 @@
               "IsTextItem": true,
               "Name": "Air label",
               "Left": 271,
-              "Top": 40,
+              "Top": 39,
               "Width": 92,
-              "Height": 21,
+              "Height": 22,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 16,
+              "FontSize": 17,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FF090D0D",
@@ -2938,9 +2876,9 @@
               "IsTextItem": true,
               "Name": "Air temperature",
               "Left": 271,
-              "Top": 58,
+              "Top": 56,
               "Width": 92,
-              "Height": 31,
+              "Height": 35,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 500,
@@ -2954,9 +2892,9 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 24,
+              "FontSize": 27,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FF090D0D",
@@ -2974,7 +2912,7 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 18,
               "HorizontalAlignment": 1,
@@ -3001,9 +2939,16 @@
                     "Expression": "var s=$prop('variable.OvalLaps');if(!s)return \"\\u2014\";if(root.last!==s){root.last=s;root.result=String(s).split('|')[1];}return root.result;",
                     "Interpreter": 1
                   }
+                },
+                "FontSize": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "var s=$prop('variable.OvalLaps');if(!s)return 43;var n=s.length-s.indexOf('|')-1;return n<=3?43:n===4?36:28;",
+                    "Interpreter": 1
+                  }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 43,
               "HorizontalAlignment": 1,
@@ -3016,16 +2961,16 @@
               "IsTextItem": true,
               "Name": "Track label",
               "Left": 661,
-              "Top": 40,
+              "Top": 39,
               "Width": 92,
-              "Height": 21,
+              "Height": 22,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 16,
+              "FontSize": 17,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FF090D0D",
@@ -3036,9 +2981,9 @@
               "IsTextItem": true,
               "Name": "Track temperature",
               "Left": 661,
-              "Top": 58,
+              "Top": 56,
               "Width": 92,
-              "Height": 31,
+              "Height": 35,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 500,
@@ -3052,9 +2997,9 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 24,
+              "FontSize": 27,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FF090D0D",
@@ -3072,7 +3017,7 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 18,
               "HorizontalAlignment": 1,
@@ -3100,7 +3045,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 43,
               "HorizontalAlignment": 1,
@@ -3141,7 +3086,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 22,
               "HorizontalAlignment": 1,
@@ -3265,7 +3210,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 29,
               "HorizontalAlignment": 1,
@@ -3306,7 +3251,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 18,
               "HorizontalAlignment": 1,
@@ -3326,7 +3271,7 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 17,
               "HorizontalAlignment": 1,
@@ -3368,7 +3313,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 62,
               "HorizontalAlignment": 1,
@@ -3388,7 +3333,7 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 17,
               "HorizontalAlignment": 1,
@@ -3431,7 +3376,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 37,
               "HorizontalAlignment": 1,
@@ -3467,17 +3412,13 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 82,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FF02F581",
-              "Text": "85.3",
-              "UseMonospacedText": true,
-              "CharWidth": 50,
-              "SpecialChars": ":., ",
-              "SpecialCharsWidth": 21
+              "Text": "85.3"
             },
             {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -3505,7 +3446,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 17,
               "HorizontalAlignment": 1,
@@ -3545,7 +3486,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 14,
               "HorizontalAlignment": 1,
@@ -3729,7 +3670,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 19,
               "HorizontalAlignment": 0,
@@ -3765,7 +3706,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 24,
               "HorizontalAlignment": 2,
@@ -3822,7 +3763,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 21,
               "HorizontalAlignment": 0,
@@ -3858,7 +3799,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 43,
               "HorizontalAlignment": 2,
@@ -3913,7 +3854,7 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 24,
               "HorizontalAlignment": 1,
@@ -3942,7 +3883,7 @@
                   }
                 }
               },
-              "Font": "Exo 2",
+              "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 82,
               "HorizontalAlignment": 1,
@@ -6475,8 +6416,8 @@
       "Extension": ".png",
       "Modified": false,
       "Optimized": true,
-      "Length": 61281,
-      "MD5": "338eccfe93f31cd3b4246405b7725e08",
+      "Length": 61518,
+      "MD5": "07db704495c7e39607d3a553241c1e33",
       "Width": 466,
       "Height": 466
     },
@@ -6485,8 +6426,8 @@
       "Extension": ".png",
       "Modified": false,
       "Optimized": true,
-      "Length": 64779,
-      "MD5": "d41b08b314c74694dc1bf6b80baf38a9",
+      "Length": 65190,
+      "MD5": "ac496697bc4d43ecf521cf4a1613e647",
       "Width": 466,
       "Height": 466
     },
@@ -6535,8 +6476,8 @@
       "Extension": ".png",
       "Modified": false,
       "Optimized": true,
-      "Length": 20037,
-      "MD5": "bda184c5e204f89d8eff3f726c29502d",
+      "Length": 20125,
+      "MD5": "baa5d6f4a0c02bd8456b858175ffe983",
       "Width": 466,
       "Height": 466
     },
@@ -6545,8 +6486,8 @@
       "Extension": ".png",
       "Modified": false,
       "Optimized": true,
-      "Length": 22578,
-      "MD5": "1bdbaf9ede688aad6c257a4555ec2d05",
+      "Length": 22692,
+      "MD5": "dc20e36023a803b9e94d6016c9e9f250",
       "Width": 466,
       "Height": 466
     },
@@ -7049,7 +6990,7 @@
     "Title": "Apex Oval Waykron 7",
     "Author": "Apex",
     "Description": "1024 x 600 | iRacing oval instruments, fuel and pit speed guide",
-    "DashboardVersion": "1.1.4",
+    "DashboardVersion": "1.1.5",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [

@@ -56,13 +56,12 @@ foreach($device in 'DT8','Waykron 7'){
    $lift=if($device -eq 'DT8'){6}else{7}
    if($gear.FontSize -ne $size -or $gear.Top+$gear.Height/2+$lift -ne $limit/2){throw "Gear size or alignment $device"}
    $hub=$layer.Childrens|Where-Object Name -like '*Hub'
-   $offsets=if($device -eq 'DT8'){@{'R'=-2;'1'=4}}else{@{'R'=-3;'1'=5;'7'=-1}}
    foreach($symbol in 'R','N','0','1','2','3','4','5','6','7','8','9'){
      $props=@{Gear=$symbol;'variable.ApexGear'='#FFCDFF38'}
      $null=$engine.Execute('p='+($props|ConvertTo-Json -Compress)+';')
      Bind $gear
      $dx=$gear.Left+$gear.Width/2-[math]::Round($hub.Left+$hub.Width/2)
-     if($gear.Text -ne $symbol -or $dx -ne [int]$offsets[$symbol]){throw "$device $symbol gear offset $dx"}
+     if($gear.Text -ne $symbol -or $dx -ne 0 -or $gear.Bindings.Contains('Left')){throw "$device $symbol gear offset $dx"}
    }
    $centers=@{}
    foreach($a in $layer.Childrens){
