@@ -41,7 +41,19 @@ foreach($device in 'DT8','Waykron 7'){
    }
  }
  $limit=if($device -eq 'DT8'){400}else{484}
+ $race,$caution=$doc.Screens[1].Items[4..5]
+ foreach($part in 'Face','Needle','Mark','Hub',' illuminated band',' red zone'){
+   $normal=$race.Childrens|Where-Object Name -eq "Race$part"
+   $flagged=$caution.Childrens|Where-Object Name -eq "Caution$part"
+   if(!$normal -or !$flagged){throw "Missing dial part $part"}
+   foreach($prop in 'Left','Top','Width','Height','MinAngle','MaxAngle'){
+     if($normal[$prop] -ne $flagged[$prop]){throw "$device $part changed $prop under yellow"}
+   }
+ }
  foreach($layer in $doc.Screens[1].Items[4..5]){
+   $gear=$layer.Childrens|Where-Object Name -eq 'Gear'
+   $size=if($device -eq 'DT8'){112}else{138}
+   if($gear.FontSize -ne $size -or $gear.Top+$gear.Height/2 -ne $limit/2){throw "Gear size or alignment $device"}
    $centers=@{}
    foreach($a in $layer.Childrens){
      if($a.Top -lt 0 -or $a.Top+$a.Height -gt $limit){throw "$device bounds: $($a.Name)"}
@@ -56,7 +68,7 @@ foreach($device in 'DT8','Waykron 7'){
    }
  }
  $colors=@{}
- foreach($case in 'race','carbon','arctic','white','british','yellow','local','target','near','over','stop','missing','garage','shift','hot','pace','fcy','closed','base','bb','bbpit','blink'){
+ foreach($case in 'race','carbon','arctic','white','british','yellow','local','restart','target','near','over','stop','missing','garage','shift','hot','pace','fcy','closed','base','bb','bbpit','blink'){
    $data[$t+'SessionTime']+=0.2
    $data[$t+'SessionState']=if($case -eq 'pace'){3}else{4}
    $data[$t+'PitsOpen']=$case -notin 'fcy','closed'
@@ -70,7 +82,7 @@ foreach($device in 'DT8','Waykron 7'){
      $data.Gear='2'
    }
    $data['ApexFuel.OvalTheme']=if($case -in 'carbon','arctic','white','british'){$case}else{'original'}
-   $data[$t+'SessionFlags']=if($case -in 'yellow','over','stop','closed','fcy'){16384}elseif($case -eq 'local'){8}elseif($case -eq 'pace'){512}else{4}
+   $data[$t+'SessionFlags']=if($case -in 'yellow','over','stop','closed','fcy'){16384}elseif($case -eq 'restart'){16896}elseif($case -eq 'local'){8}elseif($case -eq 'pace'){512}else{4}
    $pit=$case -in 'target','near','over','stop','missing','garage','closed','bbpit'
    $data[$t+'OnPitRoad']=[int]$pit
    $data[$t+'IsOnTrack']=[int]($case -ne 'garage')
@@ -90,8 +102,13 @@ foreach($device in 'DT8','Waykron 7'){
    if($case -eq 'bbpit' -and $groups[7].Visible){throw 'BB over pit'}
    if($case -eq 'blink' -and $props['variable.OvalStage'] -ne 4){throw 'Blink'}
    $active=@($groups[4..6]|Where-Object Visible)
-   $expected=if($pit -and $case -ne 'garage'){'Oval pit guide'}elseif($case -in 'yellow','local','fcy'){'Caution'}else{'Green running'}
+   $expected=if($pit -and $case -ne 'garage'){'Oval pit guide'}elseif($case -in 'yellow','local','fcy','restart'){'Caution'}else{'Green running'}
    if($active.Count -ne 1 -or $active[0].Name -ne $expected){throw "Layers $case"}
+   if($expected -eq 'Caution'){
+     $flag=$caution.Childrens|Where-Object Name -eq 'Caution type'
+     $wanted=if($case -eq 'local'){'YELLOW'}elseif($case -eq 'restart'){'ONE TO GREEN'}else{'FCY'}
+     if($flag.Text -ne $wanted -or $flag.Top+$flag.Height -gt 36){throw "Caution label $case"}
+   }
    $reads=$engine.Evaluate('JSON.stringify(reads)').ToString()|ConvertFrom-Json -AsHashtable
    foreach($key in 'AirTemp','TrackTempCrew','WaterTemp','OilTemp','SessionFlags','PlayerCarSLShiftRPM'){
       if([int]$reads[$t+$key] -ne [int]($case -ne 'shift' -or $key -ne 'PlayerCarSLShiftRPM')){throw "Unexpected read count for $key"}
@@ -112,7 +129,7 @@ foreach($device in 'DT8','Waykron 7'){
    if($Snapshots){$doc|ConvertTo-Json -Depth 40 -Compress|Set-Content "$Snapshots/$device-$case.json" -Encoding utf8}
  }
  if($colors.Count -ne 5){throw 'Theme'}
- "$name passed 22 scenarios"
+ "$name passed 23 scenarios"
  if($ReplaySamples){
    foreach($sample in Get-ChildItem -LiteralPath $ReplaySamples -File -Filter '*.json'){
      $raw=Get-Content -LiteralPath $sample.FullName -Raw

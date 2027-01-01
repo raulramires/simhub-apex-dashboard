@@ -53,12 +53,22 @@ def art(name,cx,cy,d,**b):
     return a
 def png(im):
     out=io.BytesIO();im.save(out,'PNG',optimize=True);return out.getvalue()
-def artwork():
+def dial_scale(way):
+    return 1.165 if way else .96
+
+def dial_size(k):
+    return round(200*k)*2
+
+def hub_size(k):
+    return round(132*k)
+
+def artwork(device):
     # Only the needle and marker rotate. All tick labels are baked once.
     images={}
     for yellow in (False,True):
         prefix='Caution' if yellow else 'Race'
-        r=145 if yellow else 200
+        k=dial_scale(device=='Waykron 7')
+        r=200
         def create(radius):
             nonlocal im,draw,o
             o=radius*4;im=Image.new('RGBA',(o*2,o*2));draw=ImageDraw.Draw(im)
@@ -66,7 +76,10 @@ def artwork():
         def xy(x,y):return (o+4*x,o+4*y)
         def pt(a,d):return xy(math.cos(a)*d,math.sin(a)*d)
         def disc(d,c):draw.ellipse([xy(-d,-d),xy(d,d)],fill=c)
-        def save(key,r):images[prefix+key]=im.resize((r*2,r*2),Image.Resampling.LANCZOS)
+        def save(key):
+            # Downsample the supersampled drawing directly to its final SimHub bounds.
+            size=hub_size(k) if key=='Hub' else dial_size(k)
+            images[prefix+key]=im.resize((size,size),Image.Resampling.LANCZOS)
         def label(s,pos,size,c):
             f=ImageFont.truetype(FONT,size*4);l,t,u,b=draw.textbbox((0,0),s,font=f)
             draw.text((pos[0]-(l+u)/2,pos[1]-(t+b)/2),s,font=f,fill=c)
@@ -74,39 +87,37 @@ def artwork():
             create(r)
             if not yellow:
                 disc(198,'#34434E')
-                for i in range(196,0,-1):
-                    k=(i/196)**.8
-                    disc(i,tuple(round(a+(b-a)*k) for a,b in [(19,9),(31,15),(42,21)]))
+                disc(196,'#0B121A')
                 label('RPM × 1000',xy(0,-86),16,'#a6bbcb')
             count=(4 if yellow else 5)*limit
             for j in range(count+1):
-                angle=math.radians((154 if yellow else 148)+(232 if yellow else 244)*j/count)
+                angle=math.radians(148+244*j/count)
                 major=j%(count//limit)==0
                 c='#090d0d' if yellow else '#f7fbff' if major else '#8498aa'
-                lo=(101 if major else 108) if yellow else (151 if major else 161)
-                draw.line([pt(angle,lo),pt(angle,115 if yellow else 171)],fill=c,width=14 if major else 8)
-                if major:label(str(j*limit//count),pt(angle,85 if yellow else 130),19 if yellow else 26 if j==count else 30,c)
-            save('Face' if limit==10 else 'Face9',r)
+                lo=151 if major else 161
+                draw.line([pt(angle,lo),pt(angle,171)],fill=c,width=14 if major else 8)
+                if major:label(str(j*limit//count),pt(angle,130),26 if j==count else 30,c)
+            save('Face' if limit==10 else 'Face9')
         if not yellow:
             create(r)
             for j in range(101):
                 a=math.radians(148+j*2.44)
                 draw.line([pt(a,175),pt(a,194)],fill='#0b121a',width=5)
-            save('Cuts',r)
+            save('Cuts')
         create(r)
-        end=119 if yellow else 178
+        end=178
         draw.polygon([xy(23,-7),xy(end,-1),xy(end,2),xy(23,8)],fill='#d31715' if yellow else '#ff4935')
         if not yellow:draw.polygon([xy(46,-2),xy(end,-1),xy(46,1)],fill='#ffccb7')
-        save('Needle',r)
+        save('Needle')
         create(r)
-        end=132 if yellow else 194
+        end=194
         draw.polygon([xy(end-18,0),xy(end,-7),xy(end,7)],fill='#14191c' if yellow else '#ffffff')
-        save('Mark',r)
-        hub=54 if yellow else 66
+        save('Mark')
+        hub=66
         create(hub)
         if yellow:disc(hub,'#090d0d')
         else:disc(66,'#263744');disc(63,'#070c11');disc(59,'#16212c');disc(57,'#070c11')
-        save('Hub',hub)
+        save('Hub')
     create(14);draw.polygon([xy(-10,-12),xy(10,-12),xy(0,1)],fill='white');draw.rectangle([xy(-2,-1),xy(2,14)],fill='white')
     images['PitPointer']=im.resize((28,28),Image.Resampling.LANCZOS)
     create(15)
@@ -117,9 +128,9 @@ def artwork():
 
 def dial(cx,cy,k,yellow):
     name='Caution' if yellow else 'Race'
-    d=round((290 if yellow else 400)*k/2)*2
-    start,sweep=(154,232) if yellow else (148,244)
-    radius=123 if yellow else 186
+    d=dial_size(k)
+    start,sweep=148,244
+    radius=186
     def arc(label,rad,thick,fg,bg,expr,**bindings):
         diameter=2*round((rad+thick/2)*k+1)
         a=item('CircularGauge',name+' '+label,cx-diameter/2,cy-diameter/2,diameter,diameter,
@@ -139,12 +150,16 @@ def dial(cx,cy,k,yellow):
     if not yellow:a.append(art(name+'Cuts',cx,cy,d))
     def rotation(key):
         return nc(f"{start}+({level(key)})*{sweep}/10000.0")
+    # Match the approved type sizes and keep the box centered on whole pixels.
+    gear=text('Gear','5',cx,cy,round(100*k),138 if k>1 else 112,GOLD if yellow else LIME,ms=0,Text=nc('[Gear]'))
+    gear['Height']+=gear['Height']%2
+    gear['Top']=cy-gear['Height']//2
     a.extend([art(name+'Mark',cx,cy,d,Rotation=rotation('OvalShift'),Visible=nc('[variable.OvalShift]>0')),
               art(name+'Needle',cx,cy,d,Rotation=rotation('OvalRPM')),
-              art(name+'Hub',cx,cy,round((108 if yellow else 132)*k)),
-              text('Gear','5',cx,cy,round(100*k),(79 if yellow else 94)*k,GOLD if yellow else LIME,ms=0,Text=nc('[Gear]')),
-              text('Speed','297',cx,cy+(109 if yellow else 114)*k,round(198*k),(80 if yellow else 76)*k,INK if yellow else WHITE,ms=0,Text=value('OvalSpeed'),mono=True),
-              text('Speed unit','KM/H',cx,cy+(156 if yellow else 166)*k,110,17*k,INK if yellow else MUTED,
+              art(name+'Hub',cx,cy,hub_size(k)),
+              gear,
+              text('Speed','297',cx,cy+114*k,round(198*k),76*k,INK if yellow else WHITE,ms=0,Text=value('OvalSpeed'),mono=True),
+              text('Speed unit','KM/H',cx,cy+166*k,110,17*k,INK if yellow else MUTED,
                    Text=choose('[variable.OvalUS]=1','MPH','KM/H'),Visible=nc("[variable.OvalAlert]=''"))])
     return a
 def central(w,h,left,right,bottom,yellow):
@@ -152,33 +167,33 @@ def central(w,h,left,right,bottom,yellow):
     x=w//2;cw=right-left
     ink=INK if yellow else WHITE;sub=ink if yellow else MUTED
     a=[rect('Center field',left,0,cw,bottom,GOLD if yellow else BLACK)]
-    cy=(263 if way else 217) if yellow else (242 if way else 200)
-    k=(1.18 if yellow else 1.165) if way else (1 if yellow else .96)
+    cy=242 if way else 200
+    k=dial_scale(way)
     a.extend(dial(x,cy,k,yellow))
     inc=js("var n=$prop('DataCorePlugin.GameRawData.Telemetry.PlayerCarMyIncidentCount');return n!=null&&n>=0?n+'x':'';")
     if yellow:
-        a.extend([text('Caution type','FULL COURSE YELLOW',x,34,cw-92,29 if way else 35,INK,ms=0,
-                       Text=js("return ($prop('variable.OvalFlags')&512)?'ONE TO GREEN':$prop('variable.OvalFlag')===2?'FULL COURSE YELLOW':'YELLOW';")),
-                  rect('Caution rule',left+22,71,cw-44,3,INK)])
+        # The corner keeps caution messages clear of the moving needle.
+        flag_width=124 if way else 166
+        a.append(text('Caution type','FCY',left+30+flag_width/2,18,flag_width,17 if way else 22,INK,0,ms=0,
+                      Text=js("return ($prop('variable.OvalFlags')&512)?'ONE TO GREEN':$prop('variable.OvalFlag')===2?'FCY':'YELLOW';")))
         for i in range(3):
-            for sign in [-1,1]:
-                a.append(rect('Caution stripe',x+sign*(cw/2-9-i*14)-4,8,8,51,INK))
+            a.append(rect('Caution stripe',left+5+i*7,7,4,22,INK))
     else:
         a.append(art('RaceGreen',left+24,26,30,Visible=nc('[variable.OvalFlag]=6')))
         a.append(text('Track flag','GREEN',left+117,26,146,16 if way else 18,GREEN,0,ms=0,
               Left=nc(f'if([variable.OvalFlag]=6,{left+44},{left+11})'),
               Text=js("return ['','YELLOW','FCY','RED','FINISH','WHITE','GREEN','BLUE','PACE LAP','ONE TO GREEN','GET READY'][$prop('variable.OvalFlag')]||'';"),
               TextColor=js("return ['#FFA6BBCB','','','#FFFF5348','#FFF7FBFF','#FFF7FBFF','#FF02F581','#FF55D6FF','#FFFFCA24','#FFFFCA24','#FFFFCA24'][$prop('variable.OvalFlag')]||'#FFF7FBFF';")))
-    a.append(text('Incidents','2x',right-42,102 if yellow else 27,68,23,INK if yellow else AMBER,2,Text=inc))
+    a.append(text('Incidents','2x',right-42,27,68,23,INK if yellow else AMBER,2,Text=inc))
     # Keep access notices away from the speed and gear.
-    if way and not yellow:
+    if way:
         a[-1]['Left']=right-72
         a.append(access(right-95,16,True))
     else:
-        a.append(access(left+68 if yellow else right-128,101 if yellow else 26))
+        a.append(access(right-128,26))
     # Each column shares one centerline. Keep the Waykron corners clear of the dial.
     if way:
-        inset,ty,tv,ly,lv=(57,168,194,415,453) if yellow else (46,50,74,419,453)
+        inset,ty,tv,ly,lv=46,50,74,419,453
         label_size,temp_size,lap_size=16,24,43
     else:
         inset,ty,tv,ly,lv=60,146,184,288,326
@@ -190,7 +205,7 @@ def central(w,h,left,right,bottom,yellow):
                   text(key+' race label','TO GO' if first else 'STINT',xx,ly,width,18,sub),
                   text('Laps to go' if first else 'Stint laps','32' if first else '18',xx,lv,width,lap_size,ink,ms=150,
                        Text=part('OvalLaps',1) if first else value('OvalStint'))])
-    a.append(text('Shift and engine alert','SHIFT',x,cy+(156 if yellow else 166 if way else 162)*k,183 if way or yellow else 158,22,BLACK,ms=0,Text=value('OvalAlert'),
+    a.append(text('Shift and engine alert','SHIFT',x,cy+(166 if way else 162)*k,183 if way else 158,22,BLACK,ms=0,Text=value('OvalAlert'),
                   BackgroundColor=js("var a=$prop('variable.OvalAlert');if(a==='REDLINE')return '#FFFF3727';if(a!=='SHIFT')return '#FFFFCA24';return $prop('variable.OvalStage')===4?(Math.floor($prop('variable.OvalClock')*8)%2?'#FFFF3727':'#FFFFFFFF'):'#FFFF831F';"),Visible=nc("[variable.OvalAlert]<>''")))
     a[-1]['Visible']=False
     condition='([variable.OvalFlag]=1 or [variable.OvalFlag]=2)' if yellow else '([variable.OvalFlag]<>1 and [variable.OvalFlag]<>2)'
@@ -326,7 +341,7 @@ def build(device,images):
     w,h=d['BaseWidth'],d['BaseHeight']
     d['Id']=uid(name)
     meta=d['Metadata']
-    meta.update(Title=name,DashboardVersion='1.1.2' if w==1024 else '1.1.1',Author='Apex',Description=f'{w} x {h} | iRacing oval instruments, fuel and pit speed guide')
+    meta.update(Title=name,DashboardVersion='1.1.3' if w==1024 else '1.1.2',Author='Apex',Description=f'{w} x {h} | iRacing oval instruments, fuel and pit speed guide')
     for opts in (meta['SettingsBuilder'],d['SettingsBuilder']):
         for setting in opts['Settings']:setting['Id']=uid(name+'/'+setting['PropertyName'])
     idle,race=d['Screens']
@@ -359,6 +374,19 @@ def build(device,images):
     groups=side(w,h)+[central(w,h,left,right,bottom,y) for y in (False,True)]+[pit(w,left,right,bottom)]
     theme(groups)
     groups.append(popup(w,bottom))
+    # Validate both RPM scales at build time, without adding any dashboard bindings.
+    for group in groups[4:6]:
+        for layer in group['Childrens']:
+            if not layer.get('IsImageItem'):continue
+            key=layer['Image']
+            for asset in ([key,key+'9'] if key.endswith('Face') else [key]):
+                image=images[asset]
+                if image.size!=(layer['Width'],layer['Height']):
+                    raise ValueError(f'{name}: {asset} does not match its display size')
+                if asset.startswith('RaceFace'):
+                    diameter=image.width
+                    if any(image.getpixel((diameter//2,y))!=(11,18,26,255) for y in range(round(diameter*.69),round(diameter*.97))):
+                        raise ValueError(f'{name}: {asset} background must stay flat')
     race.update(Name='Oval',ScreenId=uid(name+'/Oval'),BackgroundColor=BLACK,Items=groups)
     with zipfile.ZipFile(str(src)+'.ressources') as z:
         files={k:z.read(k) for k in z.namelist()}
@@ -382,7 +410,7 @@ def package(d,preview):
     print(name,'packaged')
 if __name__=='__main__':
     from render import render
-    images=artwork()
     for device in ['DT8','Waykron 7']:
+        images=artwork(device)
         d=build(device,images)
         package(d,render(d,images))
