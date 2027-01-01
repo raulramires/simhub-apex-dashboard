@@ -78,8 +78,8 @@ internal sealed class DashboardPanel : UserControl {
  }
  readonly ApexFuel plugin;
  readonly StackPanel body=Stack();
- readonly FrameworkElement[] pages=new FrameworkElement[4];
- readonly Button[] tabs=new Button[4];
+ readonly FrameworkElement[] pages=new FrameworkElement[5];
+ readonly Button[] tabs=new Button[5];
  readonly TextBlock status=Text("",13,Muted),resolution=Text("",13,Muted),example=Text("",15,Muted),modeNote=Text("",13,Muted);
  readonly Image flag=new Image{Width=23,Height=17,Margin=new Thickness(13,0,0,0),HorizontalAlignment=HorizontalAlignment.Left,IsHitTestVisible=false};
  internal readonly TextBox driver=new TextBox{MaxLength=32},number=new TextBox{MaxLength=3,Width=88},
@@ -115,7 +115,7 @@ internal sealed class DashboardPanel : UserControl {
   SizeChanged+=delegate{((ScrollViewer)Content).HorizontalScrollBarVisibility=ActualWidth<566?ScrollBarVisibility.Auto:ScrollBarVisibility.Disabled;};
   Header();
   shift=new Selector(i=>{RenderShift();Changed();},"Classic","Full red","Flash");
-  pages[0]=DriverPage();pages[1]=FuelPage();pages[2]=RallyPage();
+  pages[0]=DriverPage();pages[1]=FuelPage();pages[2]=RallyPage();pages[3]=OvalPage();
   body.Children.Add(Divider(21));
   reset=ActionButton("Reset changes",Restore);
   save=ActionButton("✓   Save changes",Save);save.Margin=new Thickness(10,0,0,0);
@@ -143,9 +143,10 @@ internal sealed class DashboardPanel : UserControl {
   string[] icons={"M2,15 Q2,10 8,10 Q14,10 14,15 M5,5 A3,3 0 1 1 11,5 A3,3 0 1 1 5,5",
    "M1,15 L11,15 M2,15 L2,1 9,1 9,15 M2,7 L9,7 M9,8 Q12,8 12,10 L12,12 Q15,15 15,11 L15,6 12,3",
    "M2,16 L2,1 Q5,0 8,2 Q11,4 14,2 L14,11 Q11,13 8,11 Q5,9 2,10",
+   "M1,13 A8,8 0 1 1 15,13 M8,10 L13,5 M6,10 A2,2 0 1 1 10,10 A2,2 0 1 1 6,10",
    "M1,7 A7,7 0 0 1 14,4 L15,5 M15,1 L15,5 11,5 M15,9 A7,7 0 0 1 2,12 L1,11 M1,15 L1,11 5,11"};
-  string[] labels={"Driver & theme","Fuel strategy","Rally","Updates"};
-  for(int i=0;i<4;i++){
+  string[] labels={"Driver & theme","Fuel strategy","Rally","Oval","Updates"};
+  for(int i=0;i<tabs.Length;i++){
    int k=i;var icon=new System.Windows.Shapes.Path{Data=Geometry.Parse(icons[i]),StrokeThickness=1.3,Width=17,Height=17,VerticalAlignment=VerticalAlignment.Center};
    var label=Text(labels[i],15,Muted,true);label.Margin=new Thickness(8,0,0,0);
    var b=ActionButton("",()=>Open(k));b.Content=Across(icon,label);Describe(b,labels[i]);
@@ -160,7 +161,7 @@ internal sealed class DashboardPanel : UserControl {
   current=index;
   if(pages[index]==null)pages[index]=UpdatesPage();
   pages[index].Margin=Gap(22);body.Children.Insert(3,pages[index]);
-  for(int i=0;i<4;i++){
+  for(int i=0;i<tabs.Length;i++){
    tabs[i].BorderBrush=i==index?Accent:Brushes.Transparent;
    var items=((StackPanel)tabs[i].Content).Children;
    ((System.Windows.Shapes.Path)items[0]).Stroke=((TextBlock)items[1]).Foreground=i==index?Accent:Muted;
@@ -275,6 +276,65 @@ internal sealed class DashboardPanel : UserControl {
   modeNote.Text=shift.Index==2?"Flash alternates red and black at redline. Preview paused.":"Move the slider to preview the lights. Shift alert starts at 100%.";
   lights.InvalidateVisual();
  }
+ internal readonly TextBox ovalRed=new TextBox{Width=116},ovalShift=new TextBox{Width=116},
+  ovalLimit=new TextBox{Width=116},ovalMargin=new TextBox{Width=116};
+ internal Selector ovalUnits;
+ internal readonly ComboBox ovalTheme=new ComboBox{Width=196,ItemsSource=ApexFuel.Themes,SelectedValuePath="Key",Padding=new Thickness(12,0,24,0)};
+ readonly UniformGrid ovalSwatches=new UniformGrid{Rows=1,Height=17,Width=196,Margin=Gap(5)};
+ void RenderOvalTheme(){
+  var choice=ovalTheme.SelectedItem as Choice;
+  if(choice==null)return;
+  ovalSwatches.Children.Clear();
+  var colors=PreviewData.Sample.Colors[choice.Key];
+  foreach(int i in new[]{0,2,4,7,8})ovalSwatches.Children.Add(new Border{Background=Paint(colors[i])});
+ }
+ readonly TextBlock limitUnit=Text("",13,Muted),marginUnit=Text("",13,Muted);
+ bool imperial;
+ static bool OvalNumber(string s,out double value){
+  return double.TryParse(s.Trim().Replace(',','.'),NumberStyles.AllowDecimalPoint,CultureInfo.InvariantCulture,out value);
+ }
+ void ShowUnits(bool useMiles){
+  imperial=useMiles;
+  limitUnit.Text=marginUnit.Text=useMiles?" mph":" km/h";
+  limitUnit.Width=marginUnit.Width=46;
+ }
+ void ChangeUnits(int index){
+  bool miles=index==1;
+  if(miles==imperial)return;
+  double l,m;
+  if(!OvalNumber(ovalLimit.Text,out l)||!OvalNumber(ovalMargin.Text,out m)){
+   ovalUnits.Select(imperial?1:0);
+   status.Text="Enter numeric pit values before changing units.";status.Foreground=Brushes.Salmon;return;
+  }
+  double factor=miles?1/1.609344:1.609344;
+  ovalLimit.Text=(l*factor).ToString("0.##");
+  ovalMargin.Text=(m*factor).ToString("0.##");
+  ShowUnits(miles);Changed();
+ }
+ FrameworkElement OvalPage(){
+  Describe(ovalTheme,"Oval color theme");
+  ovalTheme.SelectionChanged+=delegate{RenderOvalTheme();Changed();};
+  ovalUnits=new Selector(ChangeUnits,"Metric","Imperial");
+  foreach(var box in new[]{ovalRed,ovalShift,ovalLimit,ovalMargin})box.TextChanged+=delegate{Changed();};
+  Describe(ovalLimit,"Posted pit speed override");Describe(ovalMargin,"Pit speed buffer");
+  return Page("Oval","iRacing · Apex Oval DT8 and Waykron 7",
+   Row("Color theme","Independent of the road dashboard. Caution and overspeed colors stay fixed.",Stack(ovalTheme,ovalSwatches)),Divider(),
+   Row("Display units","Speed, temperatures, oil pressure and pit distance. Fuel stays in litres.",ovalUnits),Divider(),
+   Row("Redline RPM","0 uses the car redline. The dial automatically scales to 9,000 or 10,000 RPM.",ovalRed),Divider(),
+   Row("Shift cue RPM","0 uses the car shift lights. An override sets the marker and SHIFT alert.",ovalShift),Divider(),
+   Row("Pit speed limit","0 uses the track limit. Clear overrides when changing tracks.",Across(ovalLimit,limitUnit)),Divider(),
+   Row("Target buffer","Subtract this amount from the posted limit. Default is 2 mph.",Across(ovalMargin,marginUnit)),Divider(),
+   Box(Text("These overrides apply to both Oval dashboards and persist across cars and tracks. The pit guide only displays speed. It never controls the car.",14,Muted),Dark,8,14));
+ }
+ void ReadOval(Profile next){
+  int red,shiftAt;double limit,buffer;
+  if(!int.TryParse(ovalRed.Text,out red)||!int.TryParse(ovalShift.Text,out shiftAt)||
+     !OvalNumber(ovalLimit.Text,out limit)||!OvalNumber(ovalMargin.Text,out buffer))
+   throw new ArgumentException("Enter whole RPM values and numeric pit speeds. Use 0 for automatic overrides.");
+  next.OvalTheme=(string)ovalTheme.SelectedValue;next.OvalRedline=red;next.OvalShift=shiftAt;next.OvalImperial=imperial;
+  next.OvalLimitKmh=limit*(imperial?1.609344:1);next.OvalMarginKmh=buffer*(imperial?1.609344:1);
+  next.ValidateOval();
+ }
  FrameworkElement UpdatesPage(){
   var service=plugin.updates;
   var automatic=new CheckBox();var beta=new CheckBox();
@@ -303,7 +363,7 @@ internal sealed class DashboardPanel : UserControl {
   System.Threading.Tasks.Task.Run(()=>{
    string warning;var versions=UpdateService.Installed(AppDomain.CurrentDomain.BaseDirectory,out warning);
    Dispatcher.BeginInvoke(new Action(()=>{
-    foreach(int i in new[]{4,0,1,2,3}){
+    foreach(int i in new[]{4,0,1,2,3,5,6}){
      var v=versions[i];var item=Pair(Text(i==4?"Apex Dashboard":UpdateService.Names[i]),Badge(v==null?"Unavailable":"v"+v.ToString(i==4||v.Build!=0?3:2)));
      item.Margin=Gap(12);versionList.Children.Add(item);
     }
@@ -323,6 +383,10 @@ internal sealed class DashboardPanel : UserControl {
   driver.Text=p.DriverName;number.Text=p.DriverNumber;country.SelectedValue=p.Country;share.IsChecked=p.Shared;
   Theme(Array.FindIndex(ApexFuel.Themes,t=>t.Key==p.Theme));
   laps.SelectedIndex=p.Laps-1;low.Text=p.Low.ToString();margin.Text=p.Margin.ToString();persist.IsChecked=p.Persistent;
+  ovalTheme.SelectedValue=p.OvalTheme;ShowUnits(p.OvalImperial);ovalUnits.Select(imperial?1:0);
+  ovalRed.Text=p.OvalRedline.ToString();ovalShift.Text=p.OvalShift.ToString();
+  ovalLimit.Text=(p.OvalLimitKmh/(imperial?1.609344:1)).ToString("0.##");
+  ovalMargin.Text=(p.OvalMarginKmh/(imperial?1.609344:1)).ToString("0.##");
   layout.SelectedIndex=p.RallyLayout;scheme.SelectedIndex=p.RallyPalette;
   shift.Select(p.RallyShift);RenderShift();start.IsChecked=p.RallyStart;splits.IsChecked=p.RallySplits;
   status.Text=plugin.warning!=""?plugin.warning:"Preview uses sample race data.";
@@ -339,6 +403,7 @@ internal sealed class DashboardPanel : UserControl {
     RallyLayout=layout.SelectedIndex,RallyPalette=scheme.SelectedIndex,
     RallyShift=shift.Index,RallyStart=start.IsChecked==true,RallySplits=splits.IsChecked==true,
     Laps=laps.SelectedIndex+1,Low=warning,Margin=reserve};
+   try{ReadOval(next);}catch(ArgumentException){Open(3);throw;}
    try{next.Validate();}catch(ArgumentException){Open(0);throw;}
    next.Save(plugin.configPath);plugin.settings=next;plugin.warning="";
    status.Text="Settings saved.";status.Foreground=Accent;

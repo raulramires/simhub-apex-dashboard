@@ -2,7 +2,7 @@ $ErrorActionPreference='Stop'
 Push-Location $PSScriptRoot
 try {
   Add-Type -AssemblyName System.IO.Compression.FileSystem
-  foreach($name in 'Apex DT8','Apex Waykron 7','Apex Rally DT8','Apex Rally Waykron 7'){
+  foreach($name in 'Apex DT8','Apex Waykron 7','Apex Rally DT8','Apex Rally Waykron 7','Apex Oval DT8','Apex Oval Waykron 7'){
     $zip=[IO.Compression.ZipFile]::OpenRead((Resolve-Path "..\packages\$name.simhubdash"))
     try {
       $reader=[IO.StreamReader]::new($zip.GetEntry("$name/$name.djson").Open())
@@ -22,6 +22,6 @@ try {
   $version=[Reflection.AssemblyName]::GetAssemblyName($dll).Version
   $stamp=Join-Path $temp.FullName 'Version.cs'
   ('[assembly:System.Reflection.AssemblyVersion("'+$version+'")]')|Set-Content -LiteralPath $stamp -Encoding ASCII
-  & $csc /nologo /r:System.Web.Extensions.dll /optimize+ /target:winexe /out:..\packages\Apex-Setup.exe /r:System.IO.Compression.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll "/resource:..\packages\Apex DT8.simhubdash,DT8" "/resource:..\packages\Apex Waykron 7.simhubdash,Waykron" "/resource:..\packages\Apex Rally DT8.simhubdash,RallyDT8" "/resource:..\packages\Apex Rally Waykron 7.simhubdash,RallyWaykron" "/resource:$dll,Fuel" /resource:Exo2-Bold.ttf,Font /resource:OFL.txt,OFL.txt /resource:..\FLAG-LICENSE.txt,FLAG-LICENSE.txt /resource:..\LICENSE,LICENSE Setup.cs Update.cs $stamp
+  & $csc /nologo /r:System.Web.Extensions.dll /optimize+ /target:winexe /out:..\packages\Apex-Setup.exe /r:System.IO.Compression.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll "/resource:..\packages\Apex DT8.simhubdash,DT8" "/resource:..\packages\Apex Waykron 7.simhubdash,Waykron" "/resource:..\packages\Apex Rally DT8.simhubdash,RallyDT8" "/resource:..\packages\Apex Rally Waykron 7.simhubdash,RallyWaykron" "/resource:..\packages\Apex Oval DT8.simhubdash,OvalDT8" "/resource:..\packages\Apex Oval Waykron 7.simhubdash,OvalWaykron" "/resource:$dll,Fuel" /resource:Exo2-Bold.ttf,Font /resource:OFL.txt,OFL.txt /resource:..\FLAG-LICENSE.txt,FLAG-LICENSE.txt /resource:..\LICENSE,LICENSE Setup.cs Update.cs $stamp
   if($LASTEXITCODE){throw 'Installer build failed'}
 } finally {Pop-Location}

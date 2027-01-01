@@ -9,7 +9,7 @@ using System.Windows.Forms;
 // Review mode is entered only by the user's explicit "Download and review" action.
 // Re-evaluate the installed versions after SimHub exits, before any backups or writes.
 internal static partial class Setup {
-    static readonly string[] DashNames={"Apex DT8","Apex Waykron 7","Apex Rally DT8","Apex Rally Waykron 7"};
+    static readonly string[] DashNames={"Apex DT8","Apex Waykron 7","Apex Rally DT8","Apex Rally Waykron 7",null,"Apex Oval DT8","Apex Oval Waykron 7"};
     static readonly JavaScriptSerializer Json=new JavaScriptSerializer{MaxJsonLength=16*1024*1024};
     static Dictionary<string,object> ParseDashboard(byte[] bytes){
         return Json.Deserialize<Dictionary<string,object>>(Encoding.UTF8.GetString(bytes).TrimStart('\uFEFF'));
@@ -36,7 +36,8 @@ internal static partial class Setup {
         }
     }
     internal static void PrepareUpdate(string dir,Dictionary<string,byte[]> files){
-        for(int i=0;i<4;i++){
+        for(int i=0;i<DashNames.Length;i++){
+            if(i==4)continue;
             string rel=Relative(DashNames[i]);
             if(!files.ContainsKey(rel))continue;
             var current=ParseDashboard(File.ReadAllBytes(Path.Combine(dir,rel)));
@@ -63,7 +64,7 @@ internal static partial class Setup {
         folder.ReadOnly=true;browse.Enabled=false;
         instructions.Text="Choose updates, then exit SimHub when ready.";
         for(int i=0;i<boxes.Count;i++){
-            bool enabled=i<5&&(mask&(1<<i))!=0;
+            bool enabled=i<DashNames.Length&&(mask&(1<<i))!=0;
             boxes[i].Enabled=boxes[i].Checked=enabled;
         }
         info.Text="Setup backs up replaced files. Custom layout edits will be replaced. Your profile, fuel history and dashboard IDs are kept.";
@@ -73,7 +74,7 @@ internal static partial class Setup {
             try{
                 wait.Stop();queued=false;
                 if(Running())throw new IOException("SimHub reopened. Please exit it and try again.");
-                var backup=InstallCore(folder.Text,boxes[0].Checked,boxes[1].Checked,boxes[2].Checked,boxes[3].Checked,boxes[4].Checked,true);
+                var backup=InstallCore(folder.Text,boxes[0].Checked,boxes[1].Checked,boxes[2].Checked,boxes[3].Checked,boxes[4].Checked,boxes[5].Checked,boxes[6].Checked,true);
                 MessageBox.Show(form,"Update complete. You can start SimHub.\n\nBackup folder\n"+backup,"Apex Dashboard");
                 form.Close();
             }catch(Exception ex){
@@ -87,7 +88,7 @@ internal static partial class Setup {
         run.Click+=delegate{
             if(queued){form.Close();return;}
             var names=new List<string>();bool dash=false;
-            for(int i=0;i<5;i++)if(boxes[i].Checked){names.Add(i==4?"Apex Dashboard plugin":DashNames[i]);if(i!=4)dash=true;}
+            for(int i=0;i<DashNames.Length;i++)if(boxes[i].Checked){names.Add(i==4?"Apex Dashboard plugin":DashNames[i]);if(i!=4)dash=true;}
             if(names.Count==0){MessageBox.Show(form,"Select an update first.");return;}
             string question="Install these updates after SimHub exits?\n\n"+string.Join("\n",names);
             if(dash)question+="\n\nThis replaces any local dashboard edits. Setup makes a backup first.";

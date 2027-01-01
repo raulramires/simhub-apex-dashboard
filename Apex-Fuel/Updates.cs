@@ -13,12 +13,15 @@ using System.Windows.Media;
 using Newtonsoft.Json;
 using SimHub.Plugins;
 
-[assembly: AssemblyVersion("1.2.0.0")]
-[assembly: AssemblyFileVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.3.2.0")]
+[assembly: AssemblyFileVersion("1.3.2.0")]
 
 namespace Apex {
 internal sealed class Release {
  public string[] Versions {get;set;}
+ // Legacy clients require exactly five Versions and use bit 4 for the plugin.
+ public string[] OvalVersions {get;set;}
+ internal string Component(int i){return i<5?Versions[i]:OvalVersions==null?null:OvalVersions[i-5];}
  public string Sha256 {get;set;}
  public string Notes {get;set;}
 }
@@ -43,7 +46,7 @@ internal sealed class Offer {
 }
 internal sealed class UpdateService : IDisposable {
  internal const string BaseUrl="https://raw.githubusercontent.com/raulramires/simhub-apex-dashboard/main/";
- internal static readonly string[] Names={"Apex DT8","Apex Waykron 7","Apex Rally DT8","Apex Rally Waykron 7","Apex Dashboard plugin"};
+ internal static readonly string[] Names={"Apex DT8","Apex Waykron 7","Apex Rally DT8","Apex Rally Waykron 7","Apex Dashboard plugin","Apex Oval DT8","Apex Oval Waykron 7"};
  internal static readonly Version PluginVersion=typeof(ApexFuel).Assembly.GetName().Version;
  static readonly JsonSerializerSettings Safe=new JsonSerializerSettings{TypeNameHandling=TypeNameHandling.None,MaxDepth=64};
  static readonly TimeSpan Day=TimeSpan.FromHours(24);
@@ -124,8 +127,12 @@ internal sealed class UpdateService : IDisposable {
   if(c==null||c.Stable==null)throw new InvalidDataException();
   foreach(var r in new[]{c.Stable,c.Beta}){
    if(r==null)continue;
-   if(r.Versions==null||r.Versions.Length!=Names.Length||r.Sha256==null||r.Sha256.Length!=64)throw new InvalidDataException();
+   if(r.Versions==null||r.Versions.Length!=5||r.Sha256==null||r.Sha256.Length!=64)throw new InvalidDataException();
    foreach(string v in r.Versions)Parse(v);
+   if(r.OvalVersions!=null){
+    if(r.OvalVersions.Length!=2)throw new InvalidDataException();
+    foreach(string v in r.OvalVersions)Parse(v);
+   }
   }
   return c;
  }
@@ -133,7 +140,8 @@ internal sealed class UpdateService : IDisposable {
   var versions=new Version[Names.Length];
   warning="";
   versions[4]=PluginVersion;
-  for(int i=0;i<4;i++){
+  for(int i=0;i<Names.Length;i++){
+   if(i==4)continue;
    string file=Path.Combine(dir,"DashTemplates",Names[i],Names[i]+".djson");
    if(!File.Exists(file))continue;
    try{
@@ -155,9 +163,10 @@ internal sealed class UpdateService : IDisposable {
   if(release==null)return null;
   var o=new Offer{Release=release,Beta=beta,Summary=""};
   for(int i=0;i<Names.Length;i++){
-   if(local[i]==null||Parse(release.Versions[i])<=local[i])continue;
+   var next=release.Component(i);
+   if(next==null||local[i]==null||Parse(next)<=local[i])continue;
    o.Mask|=1<<i;
-   o.Summary+=Names[i]+"   "+local[i].ToString(3)+" → "+release.Versions[i]+"\n";
+   o.Summary+=Names[i]+"   "+local[i].ToString(3)+" → "+next+"\n";
   }
   return o.Mask==0?null:o;
  }

@@ -20,8 +20,23 @@ internal sealed class Profile {
  public int Laps=5, RallyShift=0, RallyPalette=0, RallyLayout=0;
  public bool RallyStart=true,RallySplits=true;
  public double Low=10, Margin=0;
+ public string OvalTheme="original";
+ public bool OvalImperial;
+ public int OvalRedline, OvalShift;
+ public double OvalLimitKmh, OvalMarginKmh=3.218688;
+ public void ValidateOval(){
+  if(!ApexFuel.Themes.Any(t=>t.Key==OvalTheme))OvalTheme="original";
+  if((OvalRedline!=0&&(OvalRedline<1000||OvalRedline>10000))||
+     (OvalShift!=0&&(OvalShift<1000||OvalShift>10000)))
+   throw new ArgumentException("Use 1,000 to 10,000 RPM or 0 for automatic.");
+  if(!(OvalLimitKmh==0||OvalLimitKmh>=10&&OvalLimitKmh<=200))
+   throw new ArgumentException("Enter a pit limit between 10 and 200 km/h (7 to 124 mph), or 0 for automatic.");
+  if(!(OvalMarginKmh>=0&&OvalMarginKmh<=16.1)||OvalLimitKmh>0&&OvalMarginKmh>=OvalLimitKmh)
+   throw new ArgumentException("Use a buffer up to 10 mph (16.1 km/h) below the pit limit.");
+ }
  [JsonIgnore] public string FuelOptions;
  public void Validate(){
+  ValidateOval();
   DriverName=(DriverName??"").Trim();
   if(DriverName.Length<1||DriverName.Length>32)throw new ArgumentException("Enter a driver name of 1 to 32 characters.");
   if(!System.Text.RegularExpressions.Regex.IsMatch(DriverNumber??"", @"^[0-9]{1,3}$"))throw new ArgumentException("Use one to three digits for the driver number.");
@@ -66,6 +81,12 @@ public sealed partial class ApexFuel {
   this.AttachDelegate(name:"DriverNumber",valueProvider:()=>settings.Shared?settings.DriverNumber:"");
   this.AttachDelegate(name:"Country",valueProvider:()=>settings.Shared?settings.Country:"");
   this.AttachDelegate(name:"Theme",valueProvider:()=>settings.Shared?settings.Theme:"");
+  this.AttachDelegate(name:"OvalTheme",valueProvider:()=>settings.OvalTheme);
+  this.AttachDelegate(name:"OvalImperial",valueProvider:()=>settings.OvalImperial?1:0);
+  this.AttachDelegate(name:"OvalRedline",valueProvider:()=>settings.OvalRedline);
+  this.AttachDelegate(name:"OvalShift",valueProvider:()=>settings.OvalShift);
+  this.AttachDelegate(name:"OvalLimitKmh",valueProvider:()=>settings.OvalLimitKmh);
+  this.AttachDelegate(name:"OvalMarginKmh",valueProvider:()=>settings.OvalMarginKmh);
   this.AttachDelegate(name:"FuelOptions",valueProvider:()=>settings.FuelOptions);
  }
  public string LeftMenuTitle {get{return "Apex Dashboard";}}

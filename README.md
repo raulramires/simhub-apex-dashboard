@@ -1,8 +1,8 @@
 # Apex for SimHub
 
-Choose a race or rally dashboard for the **SIMDT DT8** or **Waykron 7**. The iRacing layouts show timing, fuel strategy, car settings and pit guidance. Apex Rally shows stage time, gear and speed with full-screen shift lights.
+Choose a road, oval or rally dashboard for the **SIMDT DT8** or **Waykron 7**. The iRacing layouts show timing, fuel strategy, car settings and pit guidance. Apex Rally shows stage time, gear and speed with full-screen shift lights.
 
-**[Download Apex Setup for Windows](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe)** · [Install](#installation) · [Customize](#customization) · [Apex Dashboard plugin](#what-the-apex-dashboard-plugin-does) · [Features](#features) · [Troubleshooting](#troubleshooting)
+**[Download Apex Setup for Windows](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe)** · [Apex Oval](#apex-oval) · [Install](#installation) · [Customize](#customization) · [Apex Dashboard plugin](#what-the-apex-dashboard-plugin-does) · [Features](#features) · [Troubleshooting](#troubleshooting)
 
 ## Screenshots
 
@@ -28,6 +28,40 @@ Choose a race or rally dashboard for the **SIMDT DT8** or **Waykron 7**. The iRa
 </details>
 
 The previews use sample telemetry. On both displays, **TIME LEFT** is the session clock and **LAPS LEFT** is the estimated range of the fuel in the tank.
+
+### Apex Oval
+
+**Apex Oval v1.1 for iRacing** puts an analog tachometer, gear and speed in the center. Air and track temperatures flank the dial. Timing and gaps stay on the left, with fuel, litres to add, average consumption and laps left on the right.
+
+![Apex Oval DT8 with the analog tachometer, engine temperatures and fuel strategy](Apex%20Oval%20DT8/Apex%20Oval%20DT8.djson.01.png)
+
+![Apex Oval Waykron 7 with the digital RPM readout in the bottom row](Apex%20Oval%20Waykron%207/Apex%20Oval%20Waykron%207.djson.01.png)
+
+| Full-course yellow and pit access | Pit speed and distance to the box |
+| --- | --- |
+| ![Waykron 7 showing a full-course yellow with the pits closed](docs/images/oval-caution.png) | ![Waykron 7 warning the driver to slow down on a closed pit road](docs/images/oval-pit.png) |
+
+#### Install and configure Oval
+
+1. Exit SimHub, including the tray icon. Run [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe) and select **Apex Oval DT8** or **Apex Oval Waykron 7** and **Apex Dashboard**. Clear any other dashboards you want to leave untouched.
+2. Start SimHub and enable the plugin. Under **Devices**, select the matching Apex Oval dashboard. You can also preview it in Dash Studio.
+3. Open **Apex Dashboard → Oval**. Select Original Apex, Carbon & Papaya, Arctic Blue, British Racing Green or Endurance White. Both Oval screens share this choice independently of road and Rally settings.
+4. Choose metric or imperial units and click **Save changes**. Fuel stays in litres. The **Fuel strategy** tab controls rolling consumption, history, reserve and low-fuel warnings.
+
+![Apex Dashboard plugin showing Oval controls](docs/images/oval-settings.png)
+
+| Oval control | How it works |
+| --- | --- |
+| Redline RPM | Use **0** for the car’s redline. The dial selects a 9,000 or 10,000 RPM scale automatically. |
+| Shift cue RPM | **0** follows the car’s shift-light thresholds when available. The marker indicates the recommended shift point. A manual value sets both the marker and the SHIFT cue. Top gear suppresses SHIFT and retains the redline warning. |
+| Pit speed limit | **0** reads the track limit. A manual value replaces it in the selected units. Clear overrides when switching tracks or cars. |
+| Target buffer | The target sits below the limit by this amount. The default is 2 mph (about 3.22 km/h). The guide displays speed and warnings only. The driver controls the car. |
+
+**Race information.** Lap-limited races show elapsed time. Timed races show time left. The dashboard tracks stint laps, incidents, position, pace laps, restart signals and pit access when supplied by iRacing. Yellow flags fill the center. On pit road, a yellow border keeps the caution visible alongside speed guidance.
+
+**Pit stops.** Follow the target marker and the speed difference. A short WAS OVER reminder follows an overspeed. STOP appears for a confirmed stall or a low-speed arrival within one metre of the box. PIT EXIT replaces the distance on departure.
+
+**Car settings.** Water temperature, oil temperature, oil pressure and brake bias appear along the bottom. Waykron 7 also displays RPM at the dashboard frame rate. A live brake-bias change shows a red popup for two seconds. Pit guidance and engine or shift alerts take priority. When live bias is unavailable, supported cars can display the front bias from the car setup.
 
 ### Apex Rally
 
@@ -55,7 +89,7 @@ The standalone dashboards use the **Original** palette and layout. Lights build 
 
 #### Customize the shift lights
 
-1. Install **Apex Dashboard 1.2.0** and **Apex Rally 1.3.0** for your display. Enable game telemetry in SimHub.
+1. Install **Apex Dashboard 1.3.2** and **Apex Rally 1.3.0** for your display. Enable game telemetry in SimHub.
 2. Open **Apex Dashboard → Rally**. Choose a **Color palette** and **RPM layout** independently. Both default to **Original**.
 3. Select **DT8** or **Waykron 7** in **RPM preview** and move the slider from 70% to 100%. The display selector changes only the preview.
 4. Click **Save changes**. Both rally dashboards share these settings. The iRacing color theme stays separate.
@@ -88,7 +122,7 @@ Mix any of the six palettes (**Original**, **Glacier**, **Forest**, **Sunset**, 
 1. Install [SimHub](https://www.simhubdash.com/download-2/) and exit it completely, including the system tray icon.
 2. Download and open [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe). This unsigned installer works offline. Its [source code](Installer/Setup.cs) is included.
 3. Check the SimHub folder. Use **Browse** to select the folder containing `SimHubWPF.exe` if needed.
-4. Select the dashboards you want. Leave **Apex Dashboard** selected for a shared driver profile, color theme, rally controls and fuel settings. Select **Exo 2 Bold** if the font is missing.
+4. Select the dashboards you want. Leave **Apex Dashboard** selected for a shared driver profile, color theme, Oval and Rally controls and fuel settings. Select **Exo 2 Bold** if the font is missing.
 5. Click **Install selected**. Start SimHub, enable **Apex Dashboard** when prompted and select your game.
 6. Open **Dash Studio** to preview the dashboard. In **Devices**, open your display’s configuration and choose the matching Apex dashboard. Setup leaves existing device assignments in place.
 
@@ -101,13 +135,15 @@ Already have SimHub and prefer to import a single dashboard? Download the matchi
 | SIMDT DT8 | 1280 × 400 | [Apex DT8](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex%20DT8.simhubdash) |
 | Waykron 7 | 1024 × 600 | [Apex Waykron 7](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex%20Waykron%207.simhubdash) |
 | SIMDT DT8 | 1280 × 400 | [Apex Rally DT8](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex%20Rally%20DT8.simhubdash) |
+| SIMDT DT8 | 1280 × 400 | [Apex Oval DT8](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex%20Oval%20DT8.simhubdash) |
 | Waykron 7 | 1024 × 600 | [Apex Rally Waykron 7](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex%20Rally%20Waykron%207.simhubdash) |
+| Waykron 7 | 1024 × 600 | [Apex Oval Waykron 7](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex%20Oval%20Waykron%207.simhubdash) |
 
 Standalone iRacing packages calculate fuel consumption from the current session. To add persistence later, close SimHub and run Apex Setup with only **Apex Dashboard** selected.
 
 ## Customization
 
-Open **Apex Dashboard** in the SimHub sidebar. Version **1.2.0** groups the controls into four tabs.
+Open **Apex Dashboard** in the SimHub sidebar. Version **1.3.2** groups the controls into five tabs.
 
 ![Apex Dashboard showing the driver profile, DT8 standby preview and five color palettes](docs/images/plugin.png)
 
@@ -116,9 +152,10 @@ Open **Apex Dashboard** in the SimHub sidebar. Version **1.2.0** groups the cont
 | **Driver & theme** | Enter a name and number, pick a flag and try all five palettes. Switch between DT8 and Waykron 7, then between Standby and Race. The preview uses sample times and results. |
 | **Fuel strategy** | Set the averaging window, history, warning and reserve. The example shows how the reserve changes **TO ADD**. |
 | **Rally** | [Customize shift lights](#customize-the-shift-lights), preview RPM levels and toggle the countdown or split differences. |
+| **Oval** | [Configure the tachometer, units, color theme and pit guide](#install-and-configure-oval). |
 | **Updates** | See installed versions, check for updates and review available releases before installing. |
 
-Choose **Save changes** to apply edits across the first three tabs. **Reset changes** restores your last saved settings. Update preferences save immediately.
+Choose **Save changes** to apply edits across the first four tabs. **Reset changes** restores your last saved settings. Update preferences save immediately.
 
 If you upgraded from Apex Fuel, the plugin keeps the same DLL and history file. If the new sidebar entry is hidden, open **Additional plugins** and enable **Apex Dashboard** in the main menu. Upgrade the dashboard packages too. Shared settings require DT8 v1.34 or Waykron 7 v1.17 or later.
 
@@ -146,7 +183,7 @@ Profile settings are saved locally in `PluginsData/Common/ApexDashboard.json` in
 
 ## What the Apex Dashboard plugin does
 
-**Apex Dashboard** lets you manage both the DT8 and Waykron 7 from one panel in SimHub. It includes [Rally controls](#apex-rally) and the fuel calculator previously called Apex Fuel. If you’re upgrading, your saved fuel history carries over.
+**Apex Dashboard** lets you manage both the DT8 and Waykron 7 from one panel in SimHub. It includes [Oval controls](#apex-oval), [Rally controls](#apex-rally) and the fuel calculator previously called Apex Fuel. If you’re upgrading, your saved fuel history carries over.
 
 ### Last iRacing result
 
@@ -182,7 +219,7 @@ Both dashboards still provide timing, pit guidance, alerts and per-display custo
 
 ## Features
 
-The following features apply to the iRacing layouts. See [Apex Rally](#apex-rally) for the rally versions.
+This section covers the original iRacing road dashboards. See [Apex Oval](#apex-oval) or [Apex Rally](#apex-rally) for their specific features.
 
 ### Race and lap timing
 
@@ -242,11 +279,11 @@ The pit panel appears when the limiter is active or you drive into pit lane. The
 
 ### Update notifications
 
-Open **Apex Dashboard → Updates → Check now** to update your installed rally dashboards to **1.3.0**. The plugin stays at **1.2.0** and the iRacing dashboards are unchanged. If your plugin lacks a working update checker, close SimHub, download [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe) and select the plugin and the rally dashboards you use.
+**First time using Oval?** [Install it with Apex Setup](#install-and-configure-oval). The updater skips dashboards that are absent. Older plugins can update to **1.3.2** through **Updates → Check now**. If you already installed a preview of Oval, restart SimHub after the plugin upgrade and check again for **Oval 1.1**. The road and Rally dashboard versions are unchanged.
 
 Open **Apex Dashboard → Updates** in SimHub. Automatic checks are enabled by default and run in the background once every 24 hours when no game is running. Use **Check now** for a fresh check. Beta releases are opt-in. Preferences save immediately. A failed check leaves your installation untouched and can retry after 30 minutes.
 
-Apex compares installed versions of the plugin, DT8, Waykron 7 and both Rally dashboards. It checks the standard dashboard folders and skips missing components. A notification lists the available versions and release notes.
+Apex compares installed versions of the plugin and all six road, Rally and Oval dashboards. It checks the standard dashboard folders and skips missing components. A notification lists the available versions and release notes.
 
 1. Choose **Later** to defer a day, **Skip this release** to suppress that build, or **Download and review** to open Setup. **Check now** can revisit a skipped release.
 2. Choose the components to update. Setup asks for confirmation before installation. Dashboard edits will be replaced. Save a separate copy of layouts you want to keep.
@@ -262,9 +299,11 @@ Setup backs up files it replaces under `ApexBackups` inside the SimHub folder. T
 
 ## Building and testing
 
+Run `python Oval/build.py` with Pillow to rebuild both Oval packages, then `./Oval/Test.ps1` in PowerShell 7. For the Daytona regression test, use `python Oval/extract.py <recording> <output.ndjson>` and `node Oval/replay.cjs <output.ndjson>`. That test requires the original 22,762-frame recording, which is kept private.
+
 To regenerate both rally packages and previews, run `python Rally/build.py` with Pillow installed. Run `./Rally/Test.ps1` in PowerShell 7 to verify the 36 palette and layout combinations on each display, standalone defaults, shift thresholds, font, timer, late connections and marshal reminders.
 
-With SimHub installed under Program Files (x86), run `./Installer/build.ps1` in PowerShell 7, then `./Installer/Test.ps1`. The build uses all four public dashboard packages and compiles Apex Dashboard against the local SimHub libraries. The test exercises the installer in a temporary directory without registering fonts. Run `./Apex-Fuel/TestProfile.ps1` to test the WPF settings panel, previews, fuel history, rolling averages, rally timing and race results, and `node Apex-Fuel/test-dashboard.cjs` to check both dashboard integrations.
+With SimHub installed under Program Files (x86), run `./Installer/build.ps1` in PowerShell 7, then `./Installer/Test.ps1`. The build uses all six public dashboard packages and compiles Apex Dashboard against the local SimHub libraries. The test exercises the installer in a temporary directory without registering fonts. Run `./Apex-Fuel/TestProfile.ps1` to test the WPF settings panel, previews, fuel history, rolling averages, rally timing and race results, and `node Apex-Fuel/test-dashboard.cjs` to check both dashboard integrations.
 
 For the release process and update tests, see [Publishing updates](Updates/README.md).
 

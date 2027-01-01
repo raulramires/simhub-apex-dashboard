@@ -103,10 +103,10 @@ class TestProfile {
   string warning;
   var local=UpdateService.Installed(@"C:\Program Files (x86)\SimHub",out warning);
   Assert(warning=="");
-  var reference=new Version[5];
-  for(int i=0;i<5;i++)reference[i]=UpdateService.Parse(c.Stable.Versions[i]);
+  var reference=new Version[UpdateService.Names.Length];
+  for(int i=0;i<reference.Length;i++)reference[i]=UpdateService.Parse(c.Stable.Component(i));
   Assert(UpdateService.Compare(c.Stable,reference,false)==null);
-  for(int i=0;i<5;i++){
+  for(int i=0;i<reference.Length;i++){
    var test=(Version[])reference.Clone();
    test[i]=new Version(0,0,0,0);
    var found=UpdateService.Compare(c.Stable,test,false);
@@ -114,7 +114,13 @@ class TestProfile {
    test[i]=null;Assert(UpdateService.Compare(c.Stable,test,false)==null);
    test[i]=new Version(100,0,0,0);Assert(UpdateService.Compare(c.Stable,test,false)==null);
   }
-  var offer=UpdateService.Compare(c.Stable,new[]{new Version(0,0,0,0),null,null,null,new Version(0,0,0,0)},true);
+  var offer=UpdateService.Compare(c.Stable,new[]{new Version(0,0,0,0),null,null,null,new Version(0,0,0,0),null,null},true);
+  var legacy=new Release{Versions=c.Stable.Versions};
+  Assert(UpdateService.Compare(legacy,reference,false)==null);
+  var prior=(Version[])reference.Clone();
+  prior[4]=new Version(1,2,0,0);prior[5]=prior[6]=new Version(1,0,0,0);
+  Assert(UpdateService.Compare(legacy,prior,false).Mask==16);
+  Assert(UpdateService.Compare(c.Stable,prior,false).Mask==112);
   var prompt=new WindowNotice(offer);
   Assert(offer.Mask==17&&prompt.Choice==0);
   prompt.Close();
@@ -244,11 +250,22 @@ class TestProfile {
   Draw(panel,"Flash");
   Assert(plugin.settings.RallyLayout==0&&plugin.settings.RallyPalette==0);
   Console.WriteLine("Rally selectors, preview steps and idle drawing passed.");
-  panel.Open(3);Draw(panel,"Updates");
+  panel.Open(3);Draw(panel,"Oval");
+  Assert(panel.ovalRed.Text=="0"&&panel.ovalShift.Text=="0");
+  Assert(panel.ovalTheme.SelectedIndex==0);
+  for(int i=0;i<5;i++)panel.ovalTheme.SelectedIndex=i;
+  panel.ovalTheme.SelectedValue="arctic";
+  Click(panel.ovalUnits.options[1]);Assert(panel.ovalMargin.Text=="2");
+  panel.ovalRed.Text="9100";panel.ovalShift.Text="8750";panel.ovalLimit.Text="55";
+  Draw(panel,"OvalImperial");panel.Open(4);Draw(panel,"Updates");
   Assert(!File.Exists(plugin.configPath));
   panel.Open(0);Click(panel.themes[1]);
   Click(panel.save);
   var p=Profile.Load(plugin.configPath);
+  Assert(p.OvalTheme=="arctic"&&p.Theme=="carbon");
+  Assert(p.OvalImperial&&p.OvalRedline==9100&&p.OvalShift==8750&&Math.Abs(p.OvalLimitKmh-88.51392)<0.00001);
+  panel.ovalRed.Text="11000";Click(panel.save);Assert(plugin.settings.OvalRedline==9100);
+  Click(panel.reset);Assert(panel.ovalRed.Text=="9100");
   Assert(p.RallyPalette==1&&p.RallyLayout==3);
   panel.layout.SelectedIndex=2;panel.scheme.SelectedIndex=4;Click(panel.reset);
   Assert(panel.scheme.SelectedIndex==1&&panel.layout.SelectedIndex==3);
