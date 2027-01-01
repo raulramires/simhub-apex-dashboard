@@ -26,7 +26,7 @@ foreach($index in 6,7){
  $file="DashTemplates\$name\$name.djson"
  $d=Get-Content "$t\$file" -Raw -Encoding UTF8|ConvertFrom-Json
  $expectedVersion=$d.Metadata.DashboardVersion
- $d.Metadata.DashboardVersion=if($index -eq 7){'1.1.0'}else{'1.0.0'}
+ $d.Metadata.DashboardVersion=if($index -eq 6){'1.1.0'}else{'1.1.1'}
  $d.Id=$id
  $d.SettingsBuilder.Settings[1].DefaultValue='Oval Driver'
  $d|ConvertTo-Json -Depth 100 -Compress|Set-Content "$t\$file" -Encoding UTF8
