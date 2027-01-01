@@ -150,10 +150,15 @@ def dial(cx,cy,k,yellow):
     if not yellow:a.append(art(name+'Cuts',cx,cy,d))
     def rotation(key):
         return nc(f"{start}+({level(key)})*{sweep}/10000.0")
-    # Match the approved type sizes and keep the box centered on whole pixels.
+    # SimHub centers the Exo 2 line box. Lift its visible capitals and digits.
     gear=text('Gear','5',cx,cy,round(100*k),138 if k>1 else 112,GOLD if yellow else LIME,ms=0,Text=nc('[Gear]'))
     gear['Height']+=gear['Height']%2
-    gear['Top']=cy-gear['Height']//2
+    gear['Top']=cy-gear['Height']//2-(7 if k>1 else 6)
+    # Only compensate visible side bearings that exceed one pixel.
+    left=gear['Left']
+    first,reverse=(5,-3) if k>1 else (4,-2)
+    other=f'g==7?{left-1}:{left}' if k>1 else str(left)
+    gear['Bindings']['Left']=js(f"var g=$prop('Gear');return g==1?{left+first}:g==='R'?{left+reverse}:{other};")
     a.extend([art(name+'Mark',cx,cy,d,Rotation=rotation('OvalShift'),Visible=nc('[variable.OvalShift]>0')),
               art(name+'Needle',cx,cy,d,Rotation=rotation('OvalRPM')),
               art(name+'Hub',cx,cy,hub_size(k)),
@@ -341,7 +346,7 @@ def build(device,images):
     w,h=d['BaseWidth'],d['BaseHeight']
     d['Id']=uid(name)
     meta=d['Metadata']
-    meta.update(Title=name,DashboardVersion='1.1.3' if w==1024 else '1.1.2',Author='Apex',Description=f'{w} x {h} | iRacing oval instruments, fuel and pit speed guide')
+    meta.update(Title=name,DashboardVersion='1.1.4' if w==1024 else '1.1.3',Author='Apex',Description=f'{w} x {h} | iRacing oval instruments, fuel and pit speed guide')
     for opts in (meta['SettingsBuilder'],d['SettingsBuilder']):
         for setting in opts['Settings']:setting['Id']=uid(name+'/'+setting['PropertyName'])
     idle,race=d['Screens']

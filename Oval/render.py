@@ -35,6 +35,11 @@ def render(doc,images,values=None):
                 steps=[px(a['SpecialCharsWidth'] if c in a['SpecialChars'] else a['CharWidth']) for c in s]
             else:letters=[s];steps=[f.getlength(s)]
             left=[x,cx-sum(steps)/2,x+W-sum(steps)][a['HorizontalAlignment']]
+            # Gear uses SimHub's centered line box, not the glyph bounding box.
+            if a['Name']=='Gear':
+                ascent,descent=f.getmetrics()
+                draw.text((cx,cy+(ascent-descent)/2),s,font=f,fill=color(a['TextColor']),anchor='ms')
+                return
             _,top,_,bottom=f.getbbox(s)
             if sum(steps)>W+1:print('Check width:',a['Name'],s,round(sum(steps)/scale),W/scale)
             for ch,step in zip(letters,steps):
