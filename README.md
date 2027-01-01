@@ -35,13 +35,27 @@ The previews use sample telemetry. On both displays, **TIME LEFT** is the sessio
 
 ![Apex Rally on DT8 at redline](Apex%20Rally%20DT8/Apex%20Rally%20DT8.djson.01.png)
 
-The top timer shows stage time in minutes, seconds and hundredths. Gear fills the center and speed in km/h sits below it. In DiRT Rally 2.0, if the clock drops to zero near the finish, Apex holds the last timed sample and uses the reported finish time when available and consistent with that sample. The held time can differ slightly from the official result.
+The top timer shows stage time in minutes, seconds and hundredths. Gear fills the center and speed in km/h sits below it.
+
+#### DiRT Rally 2.0 finish screen · v1.3
+
+When DiRT reports a completed stage, **STAGE COMPLETE** replaces the gear and speed with a large finish time. You can open the dashboard after crossing the line and still recover the time while the game supplies the completed-stage data.
+
+| SIMDT DT8 | Waykron 7 |
+| --- | --- |
+| ![DT8 finish time with marshal reminder](docs/images/rally-finish-dt8.png) | ![Waykron 7 finish time with marshal reminder](docs/images/rally-finish-waykron7.png) |
+
+**STOP BY MARSHAL** appears while the car is moving. The reminder clears when speed reaches 1 km/h or less, or when the telemetry clock and speed stop changing for 400 ms. Follow the in-game marshal instructions.
+
+Apex shows the finish time supplied by telemetry and accepts later corrections. If the result is missing, it can hold the last timed sample near the line or show `--:--.--` until a time arrives. The game’s official result can differ. Apex never adds an estimated penalty.
+
+#### RPM lights
 
 The standalone dashboards use the **Original** palette and layout. Lights build inward at **75%, 80%, 85%, 90% and 95%** of redline. The final step triggers at redline or on the SimHub shift signal. Check the car’s redline RPM if the outer bands stay dark.
 
 #### Customize the shift lights
 
-1. Install **Apex Dashboard 1.2.0** and **Apex Rally 1.2.0** for your display. Enable game telemetry in SimHub.
+1. Install **Apex Dashboard 1.2.0** and **Apex Rally 1.3.0** for your display. Enable game telemetry in SimHub.
 2. Open **Apex Dashboard → Rally**. Choose a **Color palette** and **RPM layout** independently. Both default to **Original**.
 3. Select **DT8** or **Waykron 7** in **RPM preview** and move the slider from 70% to 100%. The display selector changes only the preview.
 4. Click **Save changes**. Both rally dashboards share these settings. The iRacing color theme stays separate.
@@ -228,7 +242,7 @@ The pit panel appears when the limiter is active or you drive into pit lane. The
 
 ### Update notifications
 
-For the new Rally controls, open **Apex Dashboard → Updates → Check now** and update both the plugin and your installed rally dashboards to **1.2.0**. The iRacing dashboards are unchanged. If your plugin lacks a working update checker, close SimHub, download [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe) and select the plugin and the rally dashboards you use.
+Open **Apex Dashboard → Updates → Check now** to update your installed rally dashboards to **1.3.0**. The plugin stays at **1.2.0** and the iRacing dashboards are unchanged. If your plugin lacks a working update checker, close SimHub, download [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe) and select the plugin and the rally dashboards you use.
 
 Open **Apex Dashboard → Updates** in SimHub. Automatic checks are enabled by default and run in the background once every 24 hours when no game is running. Use **Check now** for a fresh check. Beta releases are opt-in. Preferences save immediately. A failed check leaves your installation untouched and can retry after 30 minutes.
 
@@ -248,7 +262,7 @@ Setup backs up files it replaces under `ApexBackups` inside the SimHub folder. T
 
 ## Building and testing
 
-To regenerate both rally packages and previews, run `python Rally/build.py` with Pillow installed. Run `./Rally/Test.ps1` in PowerShell 7 to verify the 36 palette and layout combinations on each display, standalone defaults, shift thresholds, font and timer.
+To regenerate both rally packages and previews, run `python Rally/build.py` with Pillow installed. Run `./Rally/Test.ps1` in PowerShell 7 to verify the 36 palette and layout combinations on each display, standalone defaults, shift thresholds, font, timer, late connections and marshal reminders.
 
 With SimHub installed under Program Files (x86), run `./Installer/build.ps1` in PowerShell 7, then `./Installer/Test.ps1`. The build uses all four public dashboard packages and compiles Apex Dashboard against the local SimHub libraries. The test exercises the installer in a temporary directory without registering fonts. Run `./Apex-Fuel/TestProfile.ps1` to test the WPF settings panel, previews, fuel history, rolling averages, rally timing and race results, and `node Apex-Fuel/test-dashboard.cjs` to check both dashboard integrations.
 
