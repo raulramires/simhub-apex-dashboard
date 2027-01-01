@@ -1,0 +1,1082 @@
+{
+  "Title": "Apex Oval DT8",
+  "Author": "Apex",
+  "Description": "1280 x 400 | iRacing oval instruments, fuel and pit speed guide",
+  "DashboardVersion": "1.1.0",
+  "SimHubVersion": "9.13.15",
+  "ScreenCount": 2,
+  "InGameScreensIndexs": [
+    1
+  ],
+  "IdleScreensIndexs": [
+    0
+  ],
+  "PitScreensIndexs": [],
+  "MainPreviewIndex": 1,
+  "IsOverlay": false,
+  "Width": 1280,
+  "Height": 400,
+  "MetadataVersion": 2,
+  "EnableOnDashboardMessaging": true,
+  "SettingsBuilder": {
+    "Settings": [
+      {
+        "$type": "SimHub.Plugins.SettingsBuilderModule.ComboboxEntry, SimHub.Plugins",
+        "Options": [
+          {
+            "Key": "original",
+            "Label": "Original Apex"
+          },
+          {
+            "Key": "carbon",
+            "Label": "Carbon & Papaya"
+          },
+          {
+            "Key": "arctic",
+            "Label": "Arctic Blue"
+          },
+          {
+            "Key": "british",
+            "Label": "British Racing Green"
+          },
+          {
+            "Key": "white",
+            "Label": "Endurance White"
+          }
+        ],
+        "PropertyName": "ApexTheme",
+        "DefaultValue": "original",
+        "TypeName": "ComboboxEntry",
+        "Label": "Color theme",
+        "Id": "32909956-6b6d-52ef-8f30-f90581d4dd81"
+      },
+      {
+        "$type": "SimHub.Plugins.SettingsBuilderModule.TextEntry, SimHub.Plugins",
+        "PropertyName": "DriverName",
+        "DefaultValue": "DRIVER NAME",
+        "TypeName": "TextEntry",
+        "Label": "Driver name",
+        "Id": "641a3f38-891f-5472-b745-9b0702bf0389"
+      },
+      {
+        "$type": "SimHub.Plugins.SettingsBuilderModule.TextEntry, SimHub.Plugins",
+        "PropertyName": "DriverNumber",
+        "DefaultValue": "00",
+        "TypeName": "TextEntry",
+        "Label": "Driver number",
+        "Id": "3cc7770b-af1e-57b9-9308-3a61276893a7"
+      },
+      {
+        "$type": "SimHub.Plugins.SettingsBuilderModule.ComboboxEntry, SimHub.Plugins",
+        "PropertyName": "DriverFlag",
+        "DefaultValue": "checkered",
+        "TypeName": "ComboboxEntry",
+        "Label": "Nationality",
+        "Id": "9f6bca78-c71c-55ee-8603-34b9ba8c0064",
+        "Options": [
+          {
+            "Key": "checkered",
+            "Label": "Checkered flag"
+          },
+          {
+            "Key": "af",
+            "Label": "Afghanistan"
+          },
+          {
+            "Key": "ax",
+            "Label": "Aland Islands"
+          },
+          {
+            "Key": "al",
+            "Label": "Albania"
+          },
+          {
+            "Key": "dz",
+            "Label": "Algeria"
+          },
+          {
+            "Key": "as",
+            "Label": "American Samoa"
+          },
+          {
+            "Key": "ad",
+            "Label": "Andorra"
+          },
+          {
+            "Key": "ao",
+            "Label": "Angola"
+          },
+          {
+            "Key": "ai",
+            "Label": "Anguilla"
+          },
+          {
+            "Key": "aq",
+            "Label": "Antarctica"
+          },
+          {
+            "Key": "ag",
+            "Label": "Antigua and Barbuda"
+          },
+          {
+            "Key": "ar",
+            "Label": "Argentina"
+          },
+          {
+            "Key": "am",
+            "Label": "Armenia"
+          },
+          {
+            "Key": "aw",
+            "Label": "Aruba"
+          },
+          {
+            "Key": "au",
+            "Label": "Australia"
+          },
+          {
+            "Key": "at",
+            "Label": "Austria"
+          },
+          {
+            "Key": "az",
+            "Label": "Azerbaijan"
+          },
+          {
+            "Key": "bs",
+            "Label": "Bahamas"
+          },
+          {
+            "Key": "bh",
+            "Label": "Bahrain"
+          },
+          {
+            "Key": "bd",
+            "Label": "Bangladesh"
+          },
+          {
+            "Key": "bb",
+            "Label": "Barbados"
+          },
+          {
+            "Key": "by",
+            "Label": "Belarus"
+          },
+          {
+            "Key": "be",
+            "Label": "Belgium"
+          },
+          {
+            "Key": "bz",
+            "Label": "Belize"
+          },
+          {
+            "Key": "bj",
+            "Label": "Benin"
+          },
+          {
+            "Key": "bm",
+            "Label": "Bermuda"
+          },
+          {
+            "Key": "bt",
+            "Label": "Bhutan"
+          },
+          {
+            "Key": "bo",
+            "Label": "Bolivia"
+          },
+          {
+            "Key": "bq",
+            "Label": "Bonaire, Sint Eustatius and Saba"
+          },
+          {
+            "Key": "ba",
+            "Label": "Bosnia and Herzegovina"
+          },
+          {
+            "Key": "bw",
+            "Label": "Botswana"
+          },
+          {
+            "Key": "bv",
+            "Label": "Bouvet Island"
+          },
+          {
+            "Key": "br",
+            "Label": "Brazil"
+          },
+          {
+            "Key": "io",
+            "Label": "British Indian Ocean Territory"
+          },
+          {
+            "Key": "bn",
+            "Label": "Brunei Darussalam"
+          },
+          {
+            "Key": "bg",
+            "Label": "Bulgaria"
+          },
+          {
+            "Key": "bf",
+            "Label": "Burkina Faso"
+          },
+          {
+            "Key": "bi",
+            "Label": "Burundi"
+          },
+          {
+            "Key": "cv",
+            "Label": "Cabo Verde"
+          },
+          {
+            "Key": "kh",
+            "Label": "Cambodia"
+          },
+          {
+            "Key": "cm",
+            "Label": "Cameroon"
+          },
+          {
+            "Key": "ca",
+            "Label": "Canada"
+          },
+          {
+            "Key": "ky",
+            "Label": "Cayman Islands"
+          },
+          {
+            "Key": "cf",
+            "Label": "Central African Republic"
+          },
+          {
+            "Key": "td",
+            "Label": "Chad"
+          },
+          {
+            "Key": "cl",
+            "Label": "Chile"
+          },
+          {
+            "Key": "cn",
+            "Label": "China"
+          },
+          {
+            "Key": "cx",
+            "Label": "Christmas Island"
+          },
+          {
+            "Key": "cc",
+            "Label": "Cocos (Keeling) Islands"
+          },
+          {
+            "Key": "co",
+            "Label": "Colombia"
+          },
+          {
+            "Key": "km",
+            "Label": "Comoros"
+          },
+          {
+            "Key": "ck",
+            "Label": "Cook Islands"
+          },
+          {
+            "Key": "cr",
+            "Label": "Costa Rica"
+          },
+          {
+            "Key": "hr",
+            "Label": "Croatia"
+          },
+          {
+            "Key": "cu",
+            "Label": "Cuba"
+          },
+          {
+            "Key": "cw",
+            "Label": "Cura\u00e7ao"
+          },
+          {
+            "Key": "cy",
+            "Label": "Cyprus"
+          },
+          {
+            "Key": "cz",
+            "Label": "Czech Republic"
+          },
+          {
+            "Key": "ci",
+            "Label": "C\u00f4te d'Ivoire"
+          },
+          {
+            "Key": "cd",
+            "Label": "Democratic Republic of the Congo"
+          },
+          {
+            "Key": "dk",
+            "Label": "Denmark"
+          },
+          {
+            "Key": "dj",
+            "Label": "Djibouti"
+          },
+          {
+            "Key": "dm",
+            "Label": "Dominica"
+          },
+          {
+            "Key": "do",
+            "Label": "Dominican Republic"
+          },
+          {
+            "Key": "ec",
+            "Label": "Ecuador"
+          },
+          {
+            "Key": "eg",
+            "Label": "Egypt"
+          },
+          {
+            "Key": "sv",
+            "Label": "El Salvador"
+          },
+          {
+            "Key": "gq",
+            "Label": "Equatorial Guinea"
+          },
+          {
+            "Key": "er",
+            "Label": "Eritrea"
+          },
+          {
+            "Key": "ee",
+            "Label": "Estonia"
+          },
+          {
+            "Key": "sz",
+            "Label": "Eswatini"
+          },
+          {
+            "Key": "et",
+            "Label": "Ethiopia"
+          },
+          {
+            "Key": "fk",
+            "Label": "Falkland Islands"
+          },
+          {
+            "Key": "fo",
+            "Label": "Faroe Islands"
+          },
+          {
+            "Key": "fm",
+            "Label": "Federated States of Micronesia"
+          },
+          {
+            "Key": "fj",
+            "Label": "Fiji"
+          },
+          {
+            "Key": "fi",
+            "Label": "Finland"
+          },
+          {
+            "Key": "fr",
+            "Label": "France"
+          },
+          {
+            "Key": "gf",
+            "Label": "French Guiana"
+          },
+          {
+            "Key": "pf",
+            "Label": "French Polynesia"
+          },
+          {
+            "Key": "tf",
+            "Label": "French Southern Territories"
+          },
+          {
+            "Key": "ga",
+            "Label": "Gabon"
+          },
+          {
+            "Key": "gm",
+            "Label": "Gambia"
+          },
+          {
+            "Key": "ge",
+            "Label": "Georgia"
+          },
+          {
+            "Key": "de",
+            "Label": "Germany"
+          },
+          {
+            "Key": "gh",
+            "Label": "Ghana"
+          },
+          {
+            "Key": "gi",
+            "Label": "Gibraltar"
+          },
+          {
+            "Key": "gr",
+            "Label": "Greece"
+          },
+          {
+            "Key": "gl",
+            "Label": "Greenland"
+          },
+          {
+            "Key": "gd",
+            "Label": "Grenada"
+          },
+          {
+            "Key": "gp",
+            "Label": "Guadeloupe"
+          },
+          {
+            "Key": "gu",
+            "Label": "Guam"
+          },
+          {
+            "Key": "gt",
+            "Label": "Guatemala"
+          },
+          {
+            "Key": "gg",
+            "Label": "Guernsey"
+          },
+          {
+            "Key": "gn",
+            "Label": "Guinea"
+          },
+          {
+            "Key": "gw",
+            "Label": "Guinea-Bissau"
+          },
+          {
+            "Key": "gy",
+            "Label": "Guyana"
+          },
+          {
+            "Key": "ht",
+            "Label": "Haiti"
+          },
+          {
+            "Key": "hm",
+            "Label": "Heard Island and McDonald Islands"
+          },
+          {
+            "Key": "va",
+            "Label": "Holy See"
+          },
+          {
+            "Key": "hn",
+            "Label": "Honduras"
+          },
+          {
+            "Key": "hk",
+            "Label": "Hong Kong"
+          },
+          {
+            "Key": "hu",
+            "Label": "Hungary"
+          },
+          {
+            "Key": "is",
+            "Label": "Iceland"
+          },
+          {
+            "Key": "in",
+            "Label": "India"
+          },
+          {
+            "Key": "id",
+            "Label": "Indonesia"
+          },
+          {
+            "Key": "ir",
+            "Label": "Iran"
+          },
+          {
+            "Key": "iq",
+            "Label": "Iraq"
+          },
+          {
+            "Key": "ie",
+            "Label": "Ireland"
+          },
+          {
+            "Key": "im",
+            "Label": "Isle of Man"
+          },
+          {
+            "Key": "il",
+            "Label": "Israel"
+          },
+          {
+            "Key": "it",
+            "Label": "Italy"
+          },
+          {
+            "Key": "jm",
+            "Label": "Jamaica"
+          },
+          {
+            "Key": "jp",
+            "Label": "Japan"
+          },
+          {
+            "Key": "je",
+            "Label": "Jersey"
+          },
+          {
+            "Key": "jo",
+            "Label": "Jordan"
+          },
+          {
+            "Key": "kz",
+            "Label": "Kazakhstan"
+          },
+          {
+            "Key": "ke",
+            "Label": "Kenya"
+          },
+          {
+            "Key": "ki",
+            "Label": "Kiribati"
+          },
+          {
+            "Key": "kw",
+            "Label": "Kuwait"
+          },
+          {
+            "Key": "kg",
+            "Label": "Kyrgyzstan"
+          },
+          {
+            "Key": "la",
+            "Label": "Laos"
+          },
+          {
+            "Key": "lv",
+            "Label": "Latvia"
+          },
+          {
+            "Key": "lb",
+            "Label": "Lebanon"
+          },
+          {
+            "Key": "ls",
+            "Label": "Lesotho"
+          },
+          {
+            "Key": "lr",
+            "Label": "Liberia"
+          },
+          {
+            "Key": "ly",
+            "Label": "Libya"
+          },
+          {
+            "Key": "li",
+            "Label": "Liechtenstein"
+          },
+          {
+            "Key": "lt",
+            "Label": "Lithuania"
+          },
+          {
+            "Key": "lu",
+            "Label": "Luxembourg"
+          },
+          {
+            "Key": "mo",
+            "Label": "Macau"
+          },
+          {
+            "Key": "mg",
+            "Label": "Madagascar"
+          },
+          {
+            "Key": "mw",
+            "Label": "Malawi"
+          },
+          {
+            "Key": "my",
+            "Label": "Malaysia"
+          },
+          {
+            "Key": "mv",
+            "Label": "Maldives"
+          },
+          {
+            "Key": "ml",
+            "Label": "Mali"
+          },
+          {
+            "Key": "mt",
+            "Label": "Malta"
+          },
+          {
+            "Key": "mh",
+            "Label": "Marshall Islands"
+          },
+          {
+            "Key": "mq",
+            "Label": "Martinique"
+          },
+          {
+            "Key": "mr",
+            "Label": "Mauritania"
+          },
+          {
+            "Key": "mu",
+            "Label": "Mauritius"
+          },
+          {
+            "Key": "yt",
+            "Label": "Mayotte"
+          },
+          {
+            "Key": "mx",
+            "Label": "Mexico"
+          },
+          {
+            "Key": "md",
+            "Label": "Moldova"
+          },
+          {
+            "Key": "mc",
+            "Label": "Monaco"
+          },
+          {
+            "Key": "mn",
+            "Label": "Mongolia"
+          },
+          {
+            "Key": "me",
+            "Label": "Montenegro"
+          },
+          {
+            "Key": "ms",
+            "Label": "Montserrat"
+          },
+          {
+            "Key": "ma",
+            "Label": "Morocco"
+          },
+          {
+            "Key": "mz",
+            "Label": "Mozambique"
+          },
+          {
+            "Key": "mm",
+            "Label": "Myanmar"
+          },
+          {
+            "Key": "na",
+            "Label": "Namibia"
+          },
+          {
+            "Key": "nr",
+            "Label": "Nauru"
+          },
+          {
+            "Key": "np",
+            "Label": "Nepal"
+          },
+          {
+            "Key": "nl",
+            "Label": "Netherlands"
+          },
+          {
+            "Key": "nc",
+            "Label": "New Caledonia"
+          },
+          {
+            "Key": "nz",
+            "Label": "New Zealand"
+          },
+          {
+            "Key": "ni",
+            "Label": "Nicaragua"
+          },
+          {
+            "Key": "ne",
+            "Label": "Niger"
+          },
+          {
+            "Key": "ng",
+            "Label": "Nigeria"
+          },
+          {
+            "Key": "nu",
+            "Label": "Niue"
+          },
+          {
+            "Key": "nf",
+            "Label": "Norfolk Island"
+          },
+          {
+            "Key": "kp",
+            "Label": "North Korea"
+          },
+          {
+            "Key": "mk",
+            "Label": "North Macedonia"
+          },
+          {
+            "Key": "mp",
+            "Label": "Northern Mariana Islands"
+          },
+          {
+            "Key": "no",
+            "Label": "Norway"
+          },
+          {
+            "Key": "om",
+            "Label": "Oman"
+          },
+          {
+            "Key": "pk",
+            "Label": "Pakistan"
+          },
+          {
+            "Key": "pw",
+            "Label": "Palau"
+          },
+          {
+            "Key": "pa",
+            "Label": "Panama"
+          },
+          {
+            "Key": "pg",
+            "Label": "Papua New Guinea"
+          },
+          {
+            "Key": "py",
+            "Label": "Paraguay"
+          },
+          {
+            "Key": "pe",
+            "Label": "Peru"
+          },
+          {
+            "Key": "ph",
+            "Label": "Philippines"
+          },
+          {
+            "Key": "pn",
+            "Label": "Pitcairn"
+          },
+          {
+            "Key": "pl",
+            "Label": "Poland"
+          },
+          {
+            "Key": "pt",
+            "Label": "Portugal"
+          },
+          {
+            "Key": "pr",
+            "Label": "Puerto Rico"
+          },
+          {
+            "Key": "qa",
+            "Label": "Qatar"
+          },
+          {
+            "Key": "cg",
+            "Label": "Republic of the Congo"
+          },
+          {
+            "Key": "ro",
+            "Label": "Romania"
+          },
+          {
+            "Key": "ru",
+            "Label": "Russia"
+          },
+          {
+            "Key": "rw",
+            "Label": "Rwanda"
+          },
+          {
+            "Key": "re",
+            "Label": "R\u00e9union"
+          },
+          {
+            "Key": "bl",
+            "Label": "Saint Barth\u00e9lemy"
+          },
+          {
+            "Key": "sh",
+            "Label": "Saint Helena, Ascension and Tristan da Cunha"
+          },
+          {
+            "Key": "kn",
+            "Label": "Saint Kitts and Nevis"
+          },
+          {
+            "Key": "lc",
+            "Label": "Saint Lucia"
+          },
+          {
+            "Key": "mf",
+            "Label": "Saint Martin"
+          },
+          {
+            "Key": "pm",
+            "Label": "Saint Pierre and Miquelon"
+          },
+          {
+            "Key": "vc",
+            "Label": "Saint Vincent and the Grenadines"
+          },
+          {
+            "Key": "ws",
+            "Label": "Samoa"
+          },
+          {
+            "Key": "sm",
+            "Label": "San Marino"
+          },
+          {
+            "Key": "st",
+            "Label": "Sao Tome and Principe"
+          },
+          {
+            "Key": "sa",
+            "Label": "Saudi Arabia"
+          },
+          {
+            "Key": "sn",
+            "Label": "Senegal"
+          },
+          {
+            "Key": "rs",
+            "Label": "Serbia"
+          },
+          {
+            "Key": "sc",
+            "Label": "Seychelles"
+          },
+          {
+            "Key": "sl",
+            "Label": "Sierra Leone"
+          },
+          {
+            "Key": "sg",
+            "Label": "Singapore"
+          },
+          {
+            "Key": "sx",
+            "Label": "Sint Maarten"
+          },
+          {
+            "Key": "sk",
+            "Label": "Slovakia"
+          },
+          {
+            "Key": "si",
+            "Label": "Slovenia"
+          },
+          {
+            "Key": "sb",
+            "Label": "Solomon Islands"
+          },
+          {
+            "Key": "so",
+            "Label": "Somalia"
+          },
+          {
+            "Key": "za",
+            "Label": "South Africa"
+          },
+          {
+            "Key": "gs",
+            "Label": "South Georgia and the South Sandwich Islands"
+          },
+          {
+            "Key": "kr",
+            "Label": "South Korea"
+          },
+          {
+            "Key": "ss",
+            "Label": "South Sudan"
+          },
+          {
+            "Key": "es",
+            "Label": "Spain"
+          },
+          {
+            "Key": "lk",
+            "Label": "Sri Lanka"
+          },
+          {
+            "Key": "ps",
+            "Label": "State of Palestine"
+          },
+          {
+            "Key": "sd",
+            "Label": "Sudan"
+          },
+          {
+            "Key": "sr",
+            "Label": "Suriname"
+          },
+          {
+            "Key": "sj",
+            "Label": "Svalbard and Jan Mayen"
+          },
+          {
+            "Key": "se",
+            "Label": "Sweden"
+          },
+          {
+            "Key": "ch",
+            "Label": "Switzerland"
+          },
+          {
+            "Key": "sy",
+            "Label": "Syria"
+          },
+          {
+            "Key": "tw",
+            "Label": "Taiwan"
+          },
+          {
+            "Key": "tj",
+            "Label": "Tajikistan"
+          },
+          {
+            "Key": "tz",
+            "Label": "Tanzania"
+          },
+          {
+            "Key": "th",
+            "Label": "Thailand"
+          },
+          {
+            "Key": "tl",
+            "Label": "Timor-Leste"
+          },
+          {
+            "Key": "tg",
+            "Label": "Togo"
+          },
+          {
+            "Key": "tk",
+            "Label": "Tokelau"
+          },
+          {
+            "Key": "to",
+            "Label": "Tonga"
+          },
+          {
+            "Key": "tt",
+            "Label": "Trinidad and Tobago"
+          },
+          {
+            "Key": "tn",
+            "Label": "Tunisia"
+          },
+          {
+            "Key": "tm",
+            "Label": "Turkmenistan"
+          },
+          {
+            "Key": "tc",
+            "Label": "Turks and Caicos Islands"
+          },
+          {
+            "Key": "tv",
+            "Label": "Tuvalu"
+          },
+          {
+            "Key": "tr",
+            "Label": "T\u00fcrkiye"
+          },
+          {
+            "Key": "ug",
+            "Label": "Uganda"
+          },
+          {
+            "Key": "ua",
+            "Label": "Ukraine"
+          },
+          {
+            "Key": "ae",
+            "Label": "United Arab Emirates"
+          },
+          {
+            "Key": "gb",
+            "Label": "United Kingdom"
+          },
+          {
+            "Key": "um",
+            "Label": "United States Minor Outlying Islands"
+          },
+          {
+            "Key": "us",
+            "Label": "United States of America"
+          },
+          {
+            "Key": "uy",
+            "Label": "Uruguay"
+          },
+          {
+            "Key": "uz",
+            "Label": "Uzbekistan"
+          },
+          {
+            "Key": "vu",
+            "Label": "Vanuatu"
+          },
+          {
+            "Key": "ve",
+            "Label": "Venezuela"
+          },
+          {
+            "Key": "vn",
+            "Label": "Vietnam"
+          },
+          {
+            "Key": "vg",
+            "Label": "Virgin Islands (British)"
+          },
+          {
+            "Key": "vi",
+            "Label": "Virgin Islands (U.S.)"
+          },
+          {
+            "Key": "wf",
+            "Label": "Wallis and Futuna"
+          },
+          {
+            "Key": "eh",
+            "Label": "Western Sahara"
+          },
+          {
+            "Key": "ye",
+            "Label": "Yemen"
+          },
+          {
+            "Key": "zm",
+            "Label": "Zambia"
+          },
+          {
+            "Key": "zw",
+            "Label": "Zimbabwe"
+          }
+        ]
+      }
+    ],
+    "IsEditMode": false
+  }
+}
