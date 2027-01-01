@@ -1,7 +1,7 @@
 """Render layout checks from the packaged items and sample values."""
 from PIL import Image,ImageDraw,ImageFont
 from pathlib import Path
-def render(doc,images,values=None):
+def render(doc,images,values=None,screen=1):
     scale=2
     def px(n):return round(scale*n)
     def color(s):return '#'+s[-6:]
@@ -29,22 +29,17 @@ def render(doc,images,values=None):
             for c,stop in [(a['CircleGaugeBackgroundColor'],end),(a['CircleGaugeColor'],start+(end-start)*min(1,level/10000))]:
                 if c[1:3]=='FF' and stop>start:draw.arc((x,y,x+W-1,y+H-1),start,stop,color(c),thick)
         if a.get('IsTextItem'):
-            s=str(a['Text']);f=ImageFont.truetype(str(Path(__file__).parents[1]/'Installer/Exo2-Bold.ttf'),px(a['FontSize']))
-            if a.get('UseMonospacedText'):
-                letters=list(s)
-                steps=[px(a['SpecialCharsWidth'] if c in a['SpecialChars'] else a['CharWidth']) for c in s]
-            else:letters=[s];steps=[f.getlength(s)]
-            left=[x,cx-sum(steps)/2,x+W-sum(steps)][a['HorizontalAlignment']]
+            s=str(a['Text']);f=ImageFont.truetype(str(Path(__file__).parents[1]/'Fonts/ApexDisplay-Bold.ttf'),px(a['FontSize']))
             # Gear uses SimHub's centered line box, not the glyph bounding box.
             if a['Name']=='Gear':
                 ascent,descent=f.getmetrics()
                 draw.text((cx,cy+(ascent-descent)/2),s,font=f,fill=color(a['TextColor']),anchor='ms')
                 return
             _,top,_,bottom=f.getbbox(s)
-            if sum(steps)>W+1:print('Check width:',a['Name'],s,round(sum(steps)/scale),W/scale)
-            for ch,step in zip(letters,steps):
-                l,t,r,b=f.getbbox(ch)
-                draw.text((left+(step-l-r)/2,cy-(top+bottom)/2),ch,font=f,fill=color(a['TextColor']))
-                left+=step
-    for group in doc['Screens'][1]['Items']:paint(group)
+            width=f.getlength(s)
+            pad=px(a.get('TextPadding',{}).get('PaddingLeft',0))
+            left=[x+pad,cx-width/2,x+W-width][a['HorizontalAlignment']]
+            if width+pad>W+1:print('Check width:',a['Name'],s,round(width/scale),W/scale)
+            draw.text((left,cy-(top+bottom)/2),s,font=f,fill=color(a['TextColor']))
+    for group in doc['Screens'][screen]['Items']:paint(group)
     return im.resize((w,h),Image.Resampling.LANCZOS)

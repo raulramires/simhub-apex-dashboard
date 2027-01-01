@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 ROOT=Path(__file__).resolve().parents[1]
 MODEL='SimHub.Plugins.OutputPlugins.GraphicalDash.Models.'
-FONT=str(ROOT/'Installer/Exo2-Bold.ttf')
+FONT=str(ROOT/'Fonts/ApexDisplay-Bold.ttf')
 WHITE,MUTED,LIME,BLUE,GREEN,AMBER,RED,PANEL,HEAD,BLACK,GOLD,INK=['#FF'+v for v in
  'F7FBFF A6BBCB CDFF38 55D6FF 02F581 FFCA24 FF5348 0B1015 111921 05080B FFDA00 090D0D'.split()]
 CLEAR='#00000000'
@@ -42,11 +42,10 @@ def layer(label,x,y,w,h,children,visible=None,initial=True):
     if visible:a['Bindings']={'Visible':nc(visible)}
     return a
 def rect(name,x,y,w,h,c,**b):return item('Rectangle',name,x,y,w,h,c,**b)
-def text(name,s,cx,cy,w,size,color=WHITE,align=1,ms=100,mono=False,**b):
+def text(name,s,cx,cy,w,size,color=WHITE,align=1,ms=100,**b):
     h=round(size*1.30)
     a=item('Text',name,cx-w/2,cy-h/2,w,h,ms=ms,**b)
-    a.update(Font='Exo 2',FontWeight='Bold',FontSize=round(size),HorizontalAlignment=align,VerticalAlignment=1,TextColor=color,Text=s)
-    if mono:a.update(UseMonospacedText=True,CharWidth=round(size*.61),SpecialChars=':., ',SpecialCharsWidth=round(size*.26))
+    a.update(Font='Apex Display',FontWeight='Bold',FontSize=round(size),HorizontalAlignment=align,VerticalAlignment=1,TextColor=color,Text=s)
     return a
 def art(name,cx,cy,d,**b):
     a=item('Image',name,cx-d/2,cy-d/2,d,d,**b);a.update(Image=name,AutoSize=False)
@@ -150,21 +149,16 @@ def dial(cx,cy,k,yellow):
     if not yellow:a.append(art(name+'Cuts',cx,cy,d))
     def rotation(key):
         return nc(f"{start}+({level(key)})*{sweep}/10000.0")
-    # SimHub centers the Exo 2 line box. Lift its visible capitals and digits.
+    # SimHub centers the Apex Display line box. Lift its visible capitals and digits.
     gear=text('Gear','5',cx,cy,round(100*k),138 if k>1 else 112,GOLD if yellow else LIME,ms=0,Text=nc('[Gear]'))
     gear['Height']+=gear['Height']%2
     gear['Top']=cy-gear['Height']//2-(7 if k>1 else 6)
-    # Only compensate visible side bearings that exceed one pixel.
-    left=gear['Left']
-    first,reverse=(5,-3) if k>1 else (4,-2)
-    other=f'g==7?{left-1}:{left}' if k>1 else str(left)
-    gear['Bindings']['Left']=js(f"var g=$prop('Gear');return g==1?{left+first}:g==='R'?{left+reverse}:{other};")
     a.extend([art(name+'Mark',cx,cy,d,Rotation=rotation('OvalShift'),Visible=nc('[variable.OvalShift]>0')),
               art(name+'Needle',cx,cy,d,Rotation=rotation('OvalRPM')),
               art(name+'Hub',cx,cy,hub_size(k)),
               gear,
-              text('Speed','297',cx,cy+114*k,round(198*k),76*k,INK if yellow else WHITE,ms=0,Text=value('OvalSpeed'),mono=True),
-              text('Speed unit','KM/H',cx,cy+166*k,110,17*k,INK if yellow else MUTED,
+              text('Speed','297',cx,cy+114*k,round(198*k),76*k,INK if yellow else WHITE,ms=0,Text=value('OvalSpeed')),
+              text('Speed unit','KM/H',cx,cy+166*k,110,20 if k>1 else 17,INK if yellow else MUTED,
                    Text=choose('[variable.OvalUS]=1','MPH','KM/H'),Visible=nc("[variable.OvalAlert]=''"))])
     return a
 def central(w,h,left,right,bottom,yellow):
@@ -192,14 +186,15 @@ def central(w,h,left,right,bottom,yellow):
     a.append(text('Incidents','2x',right-42,27,68,23,INK if yellow else AMBER,2,Text=inc))
     # Keep access notices away from the speed and gear.
     if way:
-        a[-1]['Left']=right-72
-        a.append(access(right-95,16,True))
+        # Preserve the incident counter's right edge, with a 4 px gutter even at 100x.
+        a[-1].update(Left=right-59,Width=55)
+        a.append(access(right-110,13,True))
     else:
         a.append(access(right-128,26))
     # Each column shares one centerline. Keep the Waykron corners clear of the dial.
     if way:
         inset,ty,tv,ly,lv=46,50,74,419,453
-        label_size,temp_size,lap_size=16,24,43
+        label_size,temp_size,lap_size=17,27,43
     else:
         inset,ty,tv,ly,lv=60,146,184,288,326
         label_size,temp_size,lap_size=18,38,38
@@ -210,6 +205,9 @@ def central(w,h,left,right,bottom,yellow):
                   text(key+' race label','TO GO' if first else 'STINT',xx,ly,width,18,sub),
                   text('Laps to go' if first else 'Stint laps','32' if first else '18',xx,lv,width,lap_size,ink,ms=150,
                        Text=part('OvalLaps',1) if first else value('OvalStint'))])
+        if way and first:
+            # Count the characters after the separator without splitting the lap string.
+            a[-1]['Bindings']['FontSize']=js("var s=$prop('variable.OvalLaps');if(!s)return 43;var n=s.length-s.indexOf('|')-1;return n<=3?43:n===4?36:28;")
     a.append(text('Shift and engine alert','SHIFT',x,cy+(166 if way else 162)*k,183 if way else 158,22,BLACK,ms=0,Text=value('OvalAlert'),
                   BackgroundColor=js("var a=$prop('variable.OvalAlert');if(a==='REDLINE')return '#FFFF3727';if(a!=='SHIFT')return '#FFFFCA24';return $prop('variable.OvalStage')===4?(Math.floor($prop('variable.OvalClock')*8)%2?'#FFFF3727':'#FFFFFFFF'):'#FFFF831F';"),Visible=nc("[variable.OvalAlert]<>''")))
     a[-1]['Visible']=False
@@ -249,7 +247,7 @@ def pit(w,left,right,bottom):
        text('Pit gear','2',x-sep,sy+14,100,62,LIME,ms=0,Text=nc('[Gear]')),
        text('Limit label','LIMIT',x+sep,sy-37,108,17,MUTED),
        text('Posted limit','88.5',x+sep,sy+14,126,37 if way else 44,ms=50,Text=p(5)),
-       text('Pit speed','85.3',x,sy-7,2*sep-119,82 if way else 108,GREEN,ms=0,Text=p(3),TextColor=p(4),mono=True),
+       text('Pit speed','85.3',x,sy-7,2*sep-119,82 if way else 108,GREEN,ms=0,Text=p(3),TextColor=p(4)),
        text('Pit speed unit','KM/H',x,sy+54,110,17,MUTED,Text=choose('[variable.OvalUS]=1','MPH','KM/H'))]
     a.append(access(right-60,hh/2+5,way))
     bx=left+30;bw=cw-60;y=285 if way else 242;limit=round(bw*10/14)
@@ -281,7 +279,7 @@ def side(w,h):
     fields=[]
     def field(group,label,val,x,y,width,height,size,col,binding,labelBinding=None,background=None):
         group.extend([rect(label+' panel',x,y,width,height,HEAD,**({'BackgroundColor':background} if background else {})),
-                      text(label+' label',label,x+width/2+3,y+18,width-18,16 if not way else 17,MUTED,0,**({'Text':labelBinding} if labelBinding else {})),
+                      text(label+' label',label,x+width/2+3,y+18,width-18,18 if way and y==base else 17,MUTED,0,**({'Text':labelBinding} if labelBinding else {})),
                       text(label+' value',val,x+width/2,y+height*.66,width-6,size,col,ms=0 if label=='RPM' else 75,Text=binding)])
     field(fields,'POS','04',0,0,aa-2,top-2,39 if way else 35,WHITE,nc('[Position]','00'))
     field(fields,'LAP','128 / 160',aa,0,sw-aa,top-2,30 if way else 34,WHITE,part('OvalLaps',0))
@@ -295,7 +293,7 @@ def side(w,h):
         group.extend([rect(label+' panel',x,y,sw,height,PANEL,**({'BackgroundColor':choose('[variable.OvalLow]=1','#FFBB2025',PANEL)} if low else {})),
             text(label+' caption',label,x+sw/2+4,y+18,sw-18,19,MUTED,0,**({'Text':caption} if caption else {})),
             text(label+' value',val,x+sw/2 if way else x+sw-123,y+height*(.635 if way else .59),sw-14 if way else 216,
-                 49 if way else 43,col,1 if way else 2,ms=125,mono=True,Text=bind,**({'TextColor':color} if color else {}))])
+                 49 if way else 43,col,1 if way else 2,ms=125,Text=bind,**({'TextColor':color} if color else {}))])
     for i,key in enumerate(['Last','Best']):
         row(i,key.upper(),['29.842','29.611'][i],value('Oval'+key),AMBER if not i else WHITE,
             js("var l=$prop('variable.OvalLast'),b=$prop('variable.OvalBest');return l==='—'||b==='—'?'#FFF7FBFF':Number(l)<=Number(b)?'#FF02F581':'#FFFFCA24';") if not i else None)
@@ -346,7 +344,7 @@ def build(device,images):
     w,h=d['BaseWidth'],d['BaseHeight']
     d['Id']=uid(name)
     meta=d['Metadata']
-    meta.update(Title=name,DashboardVersion='1.1.4' if w==1024 else '1.1.3',Author='Apex',Description=f'{w} x {h} | iRacing oval instruments, fuel and pit speed guide')
+    meta.update(Title=name,DashboardVersion='1.1.5' if w==1024 else '1.1.4',Author='Apex',Description=f'{w} x {h} | iRacing oval instruments, fuel and pit speed guide')
     for opts in (meta['SettingsBuilder'],d['SettingsBuilder']):
         for setting in opts['Settings']:setting['Id']=uid(name+'/'+setting['PropertyName'])
     idle,race=d['Screens']
