@@ -42,6 +42,14 @@ function Get-RallyBands($name){
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip=[IO.Compression.ZipFile]::OpenRead("$PSScriptRoot\..\Apex DT8\Apex DT8.djson.ressources")
 try{
+ foreach($theme in $choices[0].Options){
+  foreach($device in 'DT8','Way'){
+   $sample=$device+'_'+$theme.Key
+   $file=Join-Path $PSScriptRoot "OvalPreviews\$sample.png"
+   if(!(Test-Path -LiteralPath $file)){throw "Missing $sample. Run python Oval/preview.py."}
+   '/resource:"'+$file+'",Oval_'+$sample
+  }
+ }
  foreach($flag in $choices[3].Options){
   $key=$flag.Key
   if($key -notmatch '^[a-z0-9_-]+$'){throw 'Invalid flag key'}

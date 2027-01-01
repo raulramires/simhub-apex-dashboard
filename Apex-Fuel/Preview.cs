@@ -26,6 +26,12 @@ internal sealed class PreviewData {
   using(var reader=new StreamReader(typeof(PreviewData).Assembly.GetManifestResourceStream("Preview")))
    return JsonConvert.DeserializeObject<PreviewData>(reader.ReadToEnd(),new JsonSerializerSettings{TypeNameHandling=TypeNameHandling.None});
  }
+ internal static BitmapSource Oval(string key){
+  using(var input=typeof(PreviewData).Assembly.GetManifestResourceStream("Oval_"+key)){
+   var image=new BitmapImage();image.BeginInit();image.CacheOption=BitmapCacheOption.OnLoad;
+   image.StreamSource=input;image.EndInit();image.Freeze();return image;
+  }
+ }
  internal static BitmapSource Flag(string key){
   using(var input=typeof(PreviewData).Assembly.GetManifestResourceStream("Flag_"+key)){
    var image=new BitmapImage();image.BeginInit();image.CacheOption=BitmapCacheOption.OnLoad;

@@ -71,6 +71,9 @@ class TestProfile {
   string repo=Environment.GetEnvironmentVariable("APEX_TEST_CATALOG");
   if(String.IsNullOrEmpty(repo))return;
   var now=DateTime.UtcNow;
+  Assert(DashboardPanel.LastChecked(DateTime.MinValue)=="");
+  var localCheck=new DateTime(2026,12,31,22,15,0,DateTimeKind.Local);
+  Assert(DashboardPanel.LastChecked(localCheck.ToUniversalTime())=="\nLast checked 31/12/2026 22:15");
   var prefs=new UpdatePrefs();
   Assert(UpdateService.Due(prefs,now));
   prefs.CheckedUtc=now.AddHours(-23);
@@ -253,11 +256,25 @@ class TestProfile {
   panel.Open(3);Draw(panel,"Oval");
   Assert(panel.ovalRed.Text=="0"&&panel.ovalShift.Text=="0");
   Assert(panel.ovalTheme.SelectedIndex==0);
-  for(int i=0;i<5;i++)panel.ovalTheme.SelectedIndex=i;
+  var samples=new System.Collections.Generic.HashSet<System.Windows.Media.ImageSource>();
+  for(int device=0;device<2;device++){
+   Click(panel.ovalDevice.options[device]);
+   for(int i=0;i<5;i++){
+    panel.ovalTheme.SelectedIndex=i;
+    var bmp=(System.Windows.Media.Imaging.BitmapSource)panel.ovalSample.Source;
+    Assert(bmp.IsFrozen&&bmp.PixelWidth==(device==0?1280:1024)&&bmp.PixelHeight==(device==0?400:600));
+    Assert(samples.Add(bmp));
+    Click(panel.ovalDevice.options[device]);
+    Assert(Object.ReferenceEquals(panel.ovalSample.Source,bmp));
+    Assert(plugin.settings.OvalTheme=="original");
+   }
+  }
+  Console.WriteLine("All ten Oval previews loaded without saving or reloading unchanged selections.");
   panel.ovalTheme.SelectedValue="arctic";
   Click(panel.ovalUnits.options[1]);Assert(panel.ovalMargin.Text=="2");
   panel.ovalRed.Text="9100";panel.ovalShift.Text="8750";panel.ovalLimit.Text="55";
   Draw(panel,"OvalImperial");panel.Open(4);Draw(panel,"Updates");
+  Assert(panel.ovalSample.Source==null);
   Assert(!File.Exists(plugin.configPath));
   panel.Open(0);Click(panel.themes[1]);
   Click(panel.save);

@@ -13,8 +13,8 @@ using System.Windows.Media;
 using Newtonsoft.Json;
 using SimHub.Plugins;
 
-[assembly: AssemblyVersion("1.3.2.0")]
-[assembly: AssemblyFileVersion("1.3.2.0")]
+[assembly: AssemblyVersion("1.3.5.0")]
+[assembly: AssemblyFileVersion("1.3.5.0")]
 
 namespace Apex {
 internal sealed class Release {
@@ -60,6 +60,7 @@ internal sealed class UpdateService : IDisposable {
  internal volatile bool Busy;
  volatile bool playing,stopped;
  CancellationTokenSource active;
+ bool manualCheck; // Only a user-initiated catalog lookup can run during gameplay.
  DateTime retry;
  WindowNotice notice;
  internal event Action Changed;
@@ -77,7 +78,7 @@ internal sealed class UpdateService : IDisposable {
  void GameChanged(PluginManager source,GameReaderCommon.GameData data,bool running){
   playing=running;
   if(running){
-   lock(gate){if(active!=null)active.Cancel();}
+   lock(gate){if(active!=null&&!manualCheck)active.Cancel();}
    UI(()=>{if(notice!=null)notice.Close();});
   }
  }
@@ -191,19 +192,23 @@ internal sealed class UpdateService : IDisposable {
   lock(gate){
    if(stopped||Busy)return;
    if(!manual&&(DateTime.UtcNow<retry||!Due(Prefs,DateTime.UtcNow)))return;
-   if(InGame()){Status="Check deferred until the game closes.";Notify();return;}
+   if(!manual&&InGame()){Status="Check deferred until the game closes.";Notify();return;}
    Start(null,manual);
   }
+ }
+ static string GameSummary(Offer offer){
+  return "Updates available.\n"+offer.Summary+"Close the game to download and review.";
  }
  internal void Review(){
   var offer=Available;
   if(offer==null||Busy||stopped)return;
-  if(InGame()){Status="Review updates after the game closes.";Notify();return;}
+  if(InGame()){Status=GameSummary(offer);Notify();return;}
   Show(offer);
  }
  void Start(Offer download,bool manual){
   Busy=true;
   Status=download==null?"Checking GitHub…":"Downloading Apex Setup…";
+  manualCheck=manual&&download==null;
   active=new CancellationTokenSource();
   var token=active.Token;
   Notify();
@@ -255,17 +260,21 @@ internal sealed class UpdateService : IDisposable {
     catch(Exception e){Status="Update unavailable. "+e.Message;}
    finally{
     lock(gate){
-     active.Dispose();active=null;Busy=false;
+     active.Dispose();active=null;manualCheck=false;Busy=false;
      retry=DateTime.UtcNow.AddMinutes(30);
     }
     Notify();
    }
-   if(show!=null)Show(show);
+   if(show!=null)Show(show,manual);
   });
  }
- void Show(Offer offer){
+ void Show(Offer offer,bool manual=false){
   UI(()=>{
-   if(stopped||InGame()||notice!=null||offer!=Available)return;
+   if(stopped||notice!=null||offer!=Available)return;
+   if(InGame()){
+    if(manual&&!Busy){Status=GameSummary(offer);Notify();}
+    return;
+   }
    notice=new WindowNotice(offer);
    notice.Closed+=delegate{
     var choice=notice.Choice;notice=null;

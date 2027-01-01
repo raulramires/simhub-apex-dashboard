@@ -158,7 +158,9 @@ internal sealed class DashboardPanel : UserControl {
  internal void Open(int index){
   if(current==index)return;
   if(current>=0)body.Children.Remove(pages[current]);
+  if(current==3){ovalSample.Source=null;ovalKey=null;}
   current=index;
+  if(index==3)RenderOvalSample();
   if(pages[index]==null)pages[index]=UpdatesPage();
   pages[index].Margin=Gap(22);body.Children.Insert(3,pages[index]);
   for(int i=0;i<tabs.Length;i++){
@@ -281,9 +283,22 @@ internal sealed class DashboardPanel : UserControl {
  internal Selector ovalUnits;
  internal readonly ComboBox ovalTheme=new ComboBox{Width=196,ItemsSource=ApexFuel.Themes,SelectedValuePath="Key",Padding=new Thickness(12,0,24,0)};
  readonly UniformGrid ovalSwatches=new UniformGrid{Rows=1,Height=17,Width=196,Margin=Gap(5)};
+ internal readonly Image ovalSample=new Image{Stretch=Stretch.Uniform,Height=232};
+ internal Selector ovalDevice;
+ string ovalKey;
+ void RenderOvalSample(){
+  var choice=ovalTheme.SelectedItem as Choice;
+  if(current!=3||choice==null)return;
+  var key=(ovalDevice.Index==0?"DT8_":"Way_")+choice.Key;
+  if(key==ovalKey)return;
+  ovalSample.Height=ovalDevice.Index==0?232:300;
+  ovalSample.Source=PreviewData.Oval(key);
+  ovalKey=key;
+ }
  void RenderOvalTheme(){
   var choice=ovalTheme.SelectedItem as Choice;
   if(choice==null)return;
+  RenderOvalSample();
   ovalSwatches.Children.Clear();
   var colors=PreviewData.Sample.Colors[choice.Key];
   foreach(int i in new[]{0,2,4,7,8})ovalSwatches.Children.Add(new Border{Background=Paint(colors[i])});
@@ -312,13 +327,19 @@ internal sealed class DashboardPanel : UserControl {
   ShowUnits(miles);Changed();
  }
  FrameworkElement OvalPage(){
+  ovalDevice=new Selector(i=>RenderOvalSample(),"DT8","Waykron 7");
+  Describe(ovalSample,"Oval color theme preview with sample race data");
+  RenderOptions.SetBitmapScalingMode(ovalSample,BitmapScalingMode.HighQuality);
+  var tools=Pair(Stack(Text("Theme preview",15,White,true),Text("Sample race data in metric units",13,Muted)),ovalDevice);
+  var stage=Box(ovalSample,Dark,10,10);
+  stage.Margin=new Thickness(0,10,0,16);
   Describe(ovalTheme,"Oval color theme");
   ovalTheme.SelectionChanged+=delegate{RenderOvalTheme();Changed();};
   ovalUnits=new Selector(ChangeUnits,"Metric","Imperial");
   foreach(var box in new[]{ovalRed,ovalShift,ovalLimit,ovalMargin})box.TextChanged+=delegate{Changed();};
   Describe(ovalLimit,"Posted pit speed override");Describe(ovalMargin,"Pit speed buffer");
   return Page("Oval","iRacing · Apex Oval DT8 and Waykron 7",
-   Row("Color theme","Independent of the road dashboard. Caution and overspeed colors stay fixed.",Stack(ovalTheme,ovalSwatches)),Divider(),
+   Row("Color theme","Independent of the road dashboard. Caution and overspeed colors stay fixed.",Stack(ovalTheme,ovalSwatches)),tools,stage,Divider(),
    Row("Display units","Speed, temperatures, oil pressure and pit distance. Fuel stays in litres.",ovalUnits),Divider(),
    Row("Redline RPM","0 uses the car redline. The dial automatically scales to 9,000 or 10,000 RPM.",ovalRed),Divider(),
    Row("Shift cue RPM","0 uses the car shift lights. An override sets the marker and SHIFT alert.",ovalShift),Divider(),
@@ -335,6 +356,9 @@ internal sealed class DashboardPanel : UserControl {
   next.OvalLimitKmh=limit*(imperial?1.609344:1);next.OvalMarginKmh=buffer*(imperial?1.609344:1);
   next.ValidateOval();
  }
+ internal static string LastChecked(DateTime utc){
+  return utc==DateTime.MinValue?"":"\nLast checked "+utc.ToLocalTime().ToString("dd/MM/yyyy HH:mm",CultureInfo.InvariantCulture);
+ }
  FrameworkElement UpdatesPage(){
   var service=plugin.updates;
   var automatic=new CheckBox();var beta=new CheckBox();
@@ -343,7 +367,7 @@ internal sealed class DashboardPanel : UserControl {
   var line=Text("",15,White,true);var versionList=Stack();
   var actions=new WrapPanel{MaxWidth=325};actions.Children.Add(check);actions.Children.Add(review);
   var row=Pair(line,actions);row.Margin=new Thickness(0,20,0,20);
-  var page=Page("Updates","Review new versions before installation.",row,Divider(),versionList,
+  var page=Page("Updates","Check now works during gameplay. Close the game to download updates.",row,Divider(),versionList,
    Row("Automatic checks","Every 24 hours while no game is running.",automatic),Divider(),
    Row("Include beta releases",null,beta),Divider(),Text("These options save immediately. Setup always asks before installing.",13,Muted));
 
@@ -353,7 +377,7 @@ internal sealed class DashboardPanel : UserControl {
    beta.IsEnabled=automatic.IsEnabled=service!=null;
    if(service==null){line.Text="Update service unavailable.";return;}
    beta.IsChecked=service.Prefs.Beta;automatic.IsChecked=service.Prefs.Automatic;
-   line.Text=service.Status+(service.Prefs.CheckedUtc==DateTime.MinValue?"":"\nLast checked "+service.Prefs.CheckedUtc.ToLocalTime().ToString("g"));
+   line.Text=service.Status+LastChecked(service.Prefs.CheckedUtc);
   };
   RoutedEventHandler change=delegate{service.Options(automatic.IsChecked==true,beta.IsChecked==true);};
   automatic.Click+=change;beta.Click+=change;

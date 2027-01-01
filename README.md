@@ -31,7 +31,9 @@ The previews use sample telemetry. On both displays, **TIME LEFT** is the sessio
 
 ### Apex Oval
 
-**Apex Oval v1.1 for iRacing** puts an analog tachometer, gear and speed in the center. Air and track temperatures flank the dial. Timing and gaps stay on the left, with fuel, litres to add, average consumption and laps left on the right.
+**Apex Oval for iRacing** puts an analog tachometer, gear and speed in the center. Air and track temperatures flank the dial. Timing and gaps stay on the left, with fuel, litres to add, average consumption and laps left on the right.
+
+**Waykron 7 v1.1.1** moves TO GO and STINT farther from the tachometer for easier reading, including three-digit lap counts. The caution layout and **DT8 v1.1.0** are unchanged.
 
 ![Apex Oval DT8 with the analog tachometer, engine temperatures and fuel strategy](Apex%20Oval%20DT8/Apex%20Oval%20DT8.djson.01.png)
 
@@ -45,7 +47,7 @@ The previews use sample telemetry. On both displays, **TIME LEFT** is the sessio
 
 1. Exit SimHub, including the tray icon. Run [Apex Setup](https://github.com/raulramires/simhub-apex-dashboard/raw/main/packages/Apex-Setup.exe) and select **Apex Oval DT8** or **Apex Oval Waykron 7** and **Apex Dashboard**. Clear any other dashboards you want to leave untouched.
 2. Start SimHub and enable the plugin. Under **Devices**, select the matching Apex Oval dashboard. You can also preview it in Dash Studio.
-3. Open **Apex Dashboard → Oval**. Select Original Apex, Carbon & Papaya, Arctic Blue, British Racing Green or Endurance White. Both Oval screens share this choice independently of road and Rally settings.
+3. Open **Apex Dashboard → Oval**. Use the **DT8** and **Waykron 7** preview buttons to compare sample race screens before saving. The preview uses sample data in metric units. Select Original Apex, Carbon & Papaya, Arctic Blue, British Racing Green or Endurance White. Both Oval screens share this choice independently of road and Rally settings.
 4. Choose metric or imperial units and click **Save changes**. Fuel stays in litres. The **Fuel strategy** tab controls rolling consumption, history, reserve and low-fuel warnings.
 
 ![Apex Dashboard plugin showing Oval controls](docs/images/oval-settings.png)
@@ -89,7 +91,7 @@ The standalone dashboards use the **Original** palette and layout. Lights build 
 
 #### Customize the shift lights
 
-1. Install **Apex Dashboard 1.3.2** and **Apex Rally 1.3.0** for your display. Enable game telemetry in SimHub.
+1. Install **Apex Dashboard 1.3.5** and **Apex Rally 1.3.0** for your display. Enable game telemetry in SimHub.
 2. Open **Apex Dashboard → Rally**. Choose a **Color palette** and **RPM layout** independently. Both default to **Original**.
 3. Select **DT8** or **Waykron 7** in **RPM preview** and move the slider from 70% to 100%. The display selector changes only the preview.
 4. Click **Save changes**. Both rally dashboards share these settings. The iRacing color theme stays separate.
@@ -143,7 +145,7 @@ Standalone iRacing packages calculate fuel consumption from the current session.
 
 ## Customization
 
-Open **Apex Dashboard** in the SimHub sidebar. Version **1.3.2** groups the controls into five tabs.
+Open **Apex Dashboard** in the SimHub sidebar. Version **1.3.5** groups the controls into five tabs.
 
 ![Apex Dashboard showing the driver profile, DT8 standby preview and five color palettes](docs/images/plugin.png)
 
@@ -279,9 +281,9 @@ The pit panel appears when the limiter is active or you drive into pit lane. The
 
 ### Update notifications
 
-**First time using Oval?** [Install it with Apex Setup](#install-and-configure-oval). The updater skips dashboards that are absent. Older plugins can update to **1.3.2** through **Updates → Check now**. If you already installed a preview of Oval, restart SimHub after the plugin upgrade and check again for **Oval 1.1**. The road and Rally dashboard versions are unchanged.
+**First time using Oval?** [Install it with Apex Setup](#install-and-configure-oval). The updater skips dashboards that are absent. Older plugins can update to **1.3.5** through **Updates → Check now**. If your current plugin predates Oval support, restart SimHub after the plugin upgrade and check again for **Oval Waykron 7 v1.1.1** or **Oval DT8 v1.1.0**. The road and Rally dashboard versions are unchanged.
 
-Open **Apex Dashboard → Updates** in SimHub. Automatic checks are enabled by default and run in the background once every 24 hours when no game is running. Use **Check now** for a fresh check. Beta releases are opt-in. Preferences save immediately. A failed check leaves your installation untouched and can retry after 30 minutes.
+Open **Apex Dashboard → Updates** in SimHub. Automatic checks are enabled by default and run in the background once every 24 hours when no game is running. Use **Check now** for a fresh check. Manual checks work during gameplay and display results in the Updates panel without a popup. **Last checked** uses local time in `DD/MM/YYYY HH:mm` format. Close the game to download and review updates. Beta releases are opt-in. Preferences save immediately. A failed check leaves your installation untouched and can retry after 30 minutes.
 
 Apex compares installed versions of the plugin and all six road, Rally and Oval dashboards. It checks the standard dashboard folders and skips missing components. A notification lists the available versions and release notes.
 
@@ -299,7 +301,7 @@ Setup backs up files it replaces under `ApexBackups` inside the SimHub folder. T
 
 ## Building and testing
 
-Run `python Oval/build.py` with Pillow to rebuild both Oval packages, then `./Oval/Test.ps1` in PowerShell 7. For the Daytona regression test, use `python Oval/extract.py <recording> <output.ndjson>` and `node Oval/replay.cjs <output.ndjson>`. That test requires the original 22,762-frame recording, which is kept private.
+Run `python Oval/build.py` with Pillow to rebuild both Oval packages and `python Oval/preview.py` to refresh the plugin theme previews, then `./Oval/Test.ps1` in PowerShell 7. For the Daytona regression test, use `python Oval/extract.py <recording> <output.ndjson>` and `node Oval/replay.cjs <output.ndjson>`. That test requires the original 22,762-frame recording, which is kept private.
 
 To regenerate both rally packages and previews, run `python Rally/build.py` with Pillow installed. Run `./Rally/Test.ps1` in PowerShell 7 to verify the 36 palette and layout combinations on each display, standalone defaults, shift thresholds, font, timer, late connections and marshal reminders.
 
