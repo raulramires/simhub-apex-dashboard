@@ -177,14 +177,20 @@ def text(name,width,y,h,size,sample):
 
 def finish_panel(w,h):
     wide=w==1280
-    head,foot=(84,92) if wide else (122,136)
+    head=68 if wide else 90
+    foot=head+10
     backdrop=item('Rectangle','Finish background',0,0,w,h)
     backdrop['BackgroundColor']=BLACK
-    title=text('Finish heading',w,0,head,52 if wide else 62,'STAGE COMPLETE')
-    result=text('Finish time',w,head,h-head-foot,182 if wide else 174,'7:32.02')
-    result.update(Bindings={'Text':native('[variable.StageClock]')})
-    warning=text('Marshal warning',w,h-foot,foot,60 if wide else 70,'STOP BY MARSHAL')
-    warning.update(TextColor='#FFFFCA01',Bindings={'Visible':native('[variable.StageFinish]=1')})
+    title=text('Finish heading',w,0,head,39 if wide else 47,'STAGE COMPLETE')
+    title.update(BackgroundColor='#FF05080B',TextColor='#FF40F58A')
+    result=text('Finish time',w,head,h-head-foot,182 if wide else 190,'7:32.02')
+    result.update(Bindings={'Text':native('[variable.StageClock]'),
+                            'Height':native(f'if([variable.StageFinish]=1,{h-head-foot},{h-head})')})
+    if not wide:
+        result['Bindings']['FontSize']=dict(Mode=2,Formula=dict(Interpreter=1,Expression=
+            "return ($prop('variable.StageClock')||'').length>=10?176:190;"))
+    warning=text('Marshal warning',w,h-foot,foot,51 if wide else 62,'STOP BY MARSHAL')
+    warning.update(TextColor='#FF05080B',BackgroundColor='#FFFFCA01',Bindings={'Visible':native('[variable.StageFinish]=1')})
     return {'$type':MODEL+'Layer, SimHub.Plugins','Group':True,'Repetitions':0,
             'Name':'Stage complete','Left':0,'Top':0,'Width':w,'Height':h,
             'BackgroundColor':BLACK,'Visible':False,
@@ -219,7 +225,7 @@ def build(device):
     wide=w==1280
     d['Id']=uid(title)
     m=d['Metadata']
-    m.update(Title=title,Author='Apex',DashboardVersion='1.3.1',
+    m.update(Title=title,Author='Apex',DashboardVersion='1.3.2' if wide else '1.3.3',
              Description=f'{w} x {h} | Rally timer, gear, speed and progressive shift lights')
     for settings in (d['SettingsBuilder'],m['SettingsBuilder']):
         for e in settings['Settings']:
@@ -252,10 +258,17 @@ def build(device):
     gear['Bindings']['Visible']=native("[variable.StartCue]=''")
     cue=text('Start cue',w,0,h,270 if wide else 400,'5')
     cue.update(Visible=False,Bindings={'Visible':native("[variable.StartCue]<>''"),'Text':native('[variable.StartCue]')})
-    delta=text('Split difference',w,timer['Top'],timer['Height'],timer['FontSize'],'-1.25')
-    delta.update(Visible=False,BackgroundColor=BLACK,Bindings={'Visible':native("[variable.SplitText]<>''"),'Text':native('[variable.SplitText]'),
+    cue['TextColor']='#FFFFCA01'
+    cue['Bindings']['TextColor']=native("if([variable.StartCue]='GO','#FF40F58A','#FFFFCA01')")
+    split_width=250 if wide else 310
+    delta=text('Split difference',split_width,timer['Top'],timer['Height'],timer['FontSize'],'-1.25')
+    delta.update(Left=(w-split_width)//2,Visible=False,BackgroundColor=BLACK,Bindings={'Visible':native("[variable.SplitText]<>''"),'Text':native('[variable.SplitText]'),
                  'TextColor':dict(Mode=2,Formula=dict(Interpreter=1,Expression=
                  "var c=($prop('variable.SplitText')||'')[0];return c==='-'?'#FF35EF77':c==='+'?'#FFFFCA01':'#FFF7FBFF';"))})
+    # Keep the backdrop compact even for large signed split values such as +12345.67.
+    delta['Bindings']['FontSize']=dict(Mode=2,Formula=dict(Interpreter=1,Expression=
+        "var n=($prop('variable.SplitText')||'').length;return n<=7?%d:Math.floor(%d/(n*.61-.4));" %
+        (timer['FontSize'],split_width-18)))
     rail,frame=round(h*.13),round(h*.063)
     for obj in (timer,delta):
         position(obj,'Top',rail,frame)
@@ -264,11 +277,17 @@ def build(device):
         position(obj,'Height',h-rail,h)
         small=round(obj['FontSize']*.81)
         position(obj,'FontSize',small,small)
+    if not wide:
+        # GO spans two glyphs. Only Original (including standalone) and Segmented have narrow central lanes.
+        cue['Bindings']['FontSize']=native("if([variable.RallyLayout]=4 or [variable.RallyLayout]=5,324,if([variable.StartCue]='GO' and ([variable.RallyLayout]<=0 or [variable.RallyLayout]=3),240,400))")
     position(speed,'Top',speed['Top'],speed['Top']-frame)
     # Native centered shadows only in Center Out. The split has its own black panel.
-    for obj in (timer,gear,speed,cue):
+    # Bound the shadow surfaces to the readouts while retaining the screen center.
+    widths=(300,440,200,440) if wide else (400,660,280,660)
+    for obj,width in zip((timer,gear,speed,cue),widths):
+        obj.update(Left=(w-width)//2,Width=width)
         obj.update(ShadowDepth=0,ShadowColor='#FF05080B',ShadowOpacity=1.0)
-        radius=6 if obj in (gear,cue) else 3
+        radius=8 if obj in (gear,cue) else 4
         obj['Bindings']['ShadowBlur']=native(f'if([variable.RallyLayout]=1,{radius},0)')
     items.extend([timer,gear,speed,cue,delta,finish_panel(w,h)])
     for ext in ('.00.png','.ressources'):

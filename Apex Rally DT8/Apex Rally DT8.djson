@@ -2028,9 +2028,9 @@
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
           "Name": "Stage time",
-          "Left": 0,
+          "Left": 490,
           "Top": 0,
-          "Width": 1280,
+          "Width": 300,
           "Height": 68,
           "Visible": true,
           "RenderingSkip": 0,
@@ -2065,7 +2065,7 @@
             "ShadowBlur": {
               "Mode": 2,
               "Formula": {
-                "Expression": "if([variable.RallyLayout]=1,3,0)"
+                "Expression": "if([variable.RallyLayout]=1,4,0)"
               }
             }
           },
@@ -2077,9 +2077,9 @@
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
           "Name": "Current gear",
-          "Left": 0,
+          "Left": 420,
           "Top": 0,
-          "Width": 1280,
+          "Width": 440,
           "Height": 400,
           "Visible": true,
           "RenderingSkip": 0,
@@ -2126,7 +2126,7 @@
             "ShadowBlur": {
               "Mode": 2,
               "Formula": {
-                "Expression": "if([variable.RallyLayout]=1,6,0)"
+                "Expression": "if([variable.RallyLayout]=1,8,0)"
               }
             }
           },
@@ -2138,9 +2138,9 @@
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
           "Name": "Speed",
-          "Left": 0,
+          "Left": 540,
           "Top": 328,
-          "Width": 1280,
+          "Width": 200,
           "Height": 72,
           "Visible": true,
           "RenderingSkip": 0,
@@ -2170,7 +2170,7 @@
             "ShadowBlur": {
               "Mode": 2,
               "Formula": {
-                "Expression": "if([variable.RallyLayout]=1,3,0)"
+                "Expression": "if([variable.RallyLayout]=1,4,0)"
               }
             }
           },
@@ -2182,9 +2182,9 @@
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
           "Name": "Start cue",
-          "Left": 0,
+          "Left": 420,
           "Top": 0,
-          "Width": 1280,
+          "Width": 440,
           "Height": 400,
           "Visible": false,
           "RenderingSkip": 0,
@@ -2193,7 +2193,7 @@
           "FontWeight": "Bold",
           "FontSize": 270,
           "Text": "5",
-          "TextColor": "#FFF7FBFF",
+          "TextColor": "#FFFFCA01",
           "HorizontalAlignment": 1,
           "VerticalAlignment": 1,
           "BackgroundColor": "#00000000",
@@ -2208,6 +2208,12 @@
               "Mode": 2,
               "Formula": {
                 "Expression": "[variable.StartCue]"
+              }
+            },
+            "TextColor": {
+              "Mode": 2,
+              "Formula": {
+                "Expression": "if([variable.StartCue]='GO','#FF40F58A','#FFFFCA01')"
               }
             },
             "Top": {
@@ -2231,7 +2237,7 @@
             "ShadowBlur": {
               "Mode": 2,
               "Formula": {
-                "Expression": "if([variable.RallyLayout]=1,6,0)"
+                "Expression": "if([variable.RallyLayout]=1,8,0)"
               }
             }
           },
@@ -2243,9 +2249,9 @@
           "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
           "IsTextItem": true,
           "Name": "Split difference",
-          "Left": 0,
+          "Left": 515,
           "Top": 0,
-          "Width": 1280,
+          "Width": 250,
           "Height": 68,
           "Visible": false,
           "RenderingSkip": 0,
@@ -2276,6 +2282,13 @@
               "Formula": {
                 "Interpreter": 1,
                 "Expression": "var c=($prop('variable.SplitText')||'')[0];return c==='-'?'#FF35EF77':c==='+'?'#FFFFCA01':'#FFF7FBFF';"
+              }
+            },
+            "FontSize": {
+              "Mode": 2,
+              "Formula": {
+                "Interpreter": 1,
+                "Expression": "var n=($prop('variable.SplitText')||'').length;return n<=7?52:Math.floor(232/(n*.61-.4));"
               }
             },
             "Top": {
@@ -2326,27 +2339,27 @@
               "Left": 0,
               "Top": 0,
               "Width": 1280,
-              "Height": 84,
+              "Height": 68,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 0,
               "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 52,
+              "FontSize": 39,
               "Text": "STAGE COMPLETE",
-              "TextColor": "#FFF7FBFF",
+              "TextColor": "#FF40F58A",
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
-              "BackgroundColor": "#00000000"
+              "BackgroundColor": "#FF05080B"
             },
             {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
               "IsTextItem": true,
               "Name": "Finish time",
               "Left": 0,
-              "Top": 84,
+              "Top": 68,
               "Width": 1280,
-              "Height": 224,
+              "Height": 254,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 0,
@@ -2364,6 +2377,12 @@
                   "Formula": {
                     "Expression": "[variable.StageClock]"
                   }
+                },
+                "Height": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.StageFinish]=1,254,332)"
+                  }
                 }
               }
             },
@@ -2372,20 +2391,20 @@
               "IsTextItem": true,
               "Name": "Marshal warning",
               "Left": 0,
-              "Top": 308,
+              "Top": 322,
               "Width": 1280,
-              "Height": 92,
+              "Height": 78,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 0,
               "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 60,
+              "FontSize": 51,
               "Text": "STOP BY MARSHAL",
-              "TextColor": "#FFFFCA01",
+              "TextColor": "#FF05080B",
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
-              "BackgroundColor": "#00000000",
+              "BackgroundColor": "#FFFFCA01",
               "Bindings": {
                 "Visible": {
                   "Mode": 2,
@@ -5036,7 +5055,7 @@
     "Title": "Apex Rally DT8",
     "Author": "Apex",
     "Description": "1280 x 400 | Rally timer, gear, speed and progressive shift lights",
-    "DashboardVersion": "1.3.1",
+    "DashboardVersion": "1.3.2",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
