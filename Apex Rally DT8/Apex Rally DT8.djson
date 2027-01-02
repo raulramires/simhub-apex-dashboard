@@ -2377,12 +2377,6 @@
                   "Formula": {
                     "Expression": "[variable.StageClock]"
                   }
-                },
-                "Height": {
-                  "Mode": 2,
-                  "Formula": {
-                    "Expression": "if([variable.StageFinish]=1,254,332)"
-                  }
                 }
               }
             },
@@ -5055,7 +5049,7 @@
     "Title": "Apex Rally DT8",
     "Author": "Apex",
     "Description": "1280 x 400 | Rally timer, gear, speed and progressive shift lights",
-    "DashboardVersion": "1.3.2",
+    "DashboardVersion": "1.3.3",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
