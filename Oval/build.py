@@ -188,7 +188,7 @@ def central(w,h,left,right,bottom,yellow):
     if way:
         # Preserve the incident counter's right edge, with a 4 px gutter even at 100x.
         a[-1].update(Left=right-59,Width=55)
-        a.append(access(right-110,13,True))
+        a.append(access(right-113,11,True))
     else:
         a.append(access(right-128,26))
     # Each column shares one centerline. Keep the Waykron corners clear of the dial.
@@ -215,17 +215,19 @@ def central(w,h,left,right,bottom,yellow):
     return layer('Caution' if yellow else 'Green running',left,0,cw,bottom,a,condition+" and [variable.OvalPit]=''",not yellow)
 
 def access(x,y,compact=False):
-    a=text('Pit access','PITS CLOSED',x,y,94 if compact else 112,14 if compact else 16,WHITE,ms=0,Text=value('OvalAccess'),
+    a=text('Pit access','PITS CLOSED',x,y,100 if compact else 112,15 if compact else 16,WHITE,ms=0,Text=value('OvalAccess'),
            Visible=nc("[variable.OvalAccess]<>''"),BackgroundColor=choose("[variable.OvalAccess]='PITS OPEN'",'#FF047447','#FFC5181B'))
     a['Visible']=False
     return a
 
 def popup(w,bottom):
     x=w//2;y=bottom//2;red='#FFFF5353'
-    return layer('Brake bias change',x-160,y-74,320,148,[
-        rect('BB backdrop',x-160,y-74,320,148,red),
-        text('Changed setting','BRAKE BIAS',x,y-45,300,24,BLACK),
-        text('New setting','57.2%',x,y+17,308,82,BLACK,ms=0,Text=part('OvalBB',0))],
+    width,height,size=(420,182,104) if w==1024 else (370,154,92)
+    top=y-height//2
+    return layer('Brake bias change',x-width//2,top,width,height,[
+        rect('BB backdrop',x-width//2,top,width,height,red),
+        text('Changed setting','BRAKE BIAS',x,top+24,width,28,BLACK),
+        text('New setting','57.2%',x,y+24,width,size,BLACK,ms=0,Text=part('OvalBB',0))],
         "[variable.OvalBBPopup]=1 and [variable.OvalPit]='' and [variable.OvalAlert]=''",False)
 
 def pit(w,left,right,bottom):
@@ -249,6 +251,9 @@ def pit(w,left,right,bottom):
        text('Posted limit','88.5',x+sep,sy+14,126,37 if way else 44,ms=50,Text=p(5)),
        text('Pit speed','85.3',x,sy-7,2*sep-119,82 if way else 108,GREEN,ms=0,Text=p(3),TextColor=p(4)),
        text('Pit speed unit','KM/H',x,sy+54,110,17,MUTED,Text=choose('[variable.OvalUS]=1','MPH','KM/H'))]
+    if way:
+        # Inspect the formatted speed field directly, including mph. Avoid splitting the pit payload.
+        a[-2]['Bindings']['FontSize']=js("var s=$prop('variable.OvalPit');if(!s)return 82;var i=s.indexOf('|',s.indexOf('|',s.indexOf('|')+1)+1)+1;return s.indexOf('|',i)-i>=5?77:82;")
     a.append(access(right-60,hh/2+5,way))
     bx=left+30;bw=cw-60;y=285 if way else 242;limit=round(bw*10/14)
     ww=part('OvalPit',15,0,True)
@@ -263,11 +268,17 @@ def pit(w,left,right,bottom):
               text('Speed difference','3.2 UNDER',right-30-bw*.245,y+39,bw*.49,24,GREEN,2,ms=0,Text=p(7),TextColor=p(8))])
     fy=bottom-(46 if way else 41)
     a.extend([rect('Box strip',left+5,fy-36,cw-10,72,HEAD,BackgroundColor=p(13)),
-              text('Box caption','PIT BOX',left+105,fy,156,21,MUTED,0,Text=p(9)),
+              text('Box caption','PIT BOX',left+105,fy,156,21,MUTED,0,Text=p(9),
+                   TextColor=js("var s=$prop('variable.OvalPit');return s&&s.indexOf('|STOP|')>=0?'#FFF7FBFF':$prop('variable.ApexLabel');")),
               text('Box distance','165 m',right-157,fy,260,43,GREEN,2,ms=0,Text=p(10),TextColor=p(11))])
     for item_ in a:
         if item_['Name'] in ('Overspeed zone','Buffer zone','Under target','Target tick','Legal limit tick'):
             item_.setdefault('Bindings',{})['Visible']=part('OvalPit',16,0,True)
+    # Exit already has a distinct caption and an empty distance in the shared pit payload.
+    exit_test="var s=$prop('variable.OvalPit');return !!s && s.indexOf('|PIT EXIT|')>=0;"
+    a[-2]['Bindings']['Visible']=js(exit_test.replace('!!s &&','!s ||').replace('>=0','<0'))
+    a.append(text('Pit exit','PIT EXIT',x,fy,360,40,WHITE,ms=0,Visible=js(exit_test)))
+    a[-1]['Visible']=False
     return layer('Oval pit guide',left,0,cw,bottom,a,"[variable.OvalPit]<>''",False)
 
 def temp(key):
@@ -283,6 +294,8 @@ def side(w,h):
                       text(label+' value',val,x+width/2,y+height*.66,width-6,size,col,ms=0 if label=='RPM' else 75,Text=binding)])
     field(fields,'POS','04',0,0,aa-2,top-2,39 if way else 35,WHITE,nc('[Position]','00'))
     field(fields,'LAP','128 / 160',aa,0,sw-aa,top-2,30 if way else 34,WHITE,part('OvalLaps',0))
+    if way:
+        fields[-1]['Bindings']['FontSize']=js("var s=$prop('variable.OvalLaps');if(!s)return 30;var n=s.indexOf('|');if(s.indexOf('/~')>=0)n++;return n>11?23:n===11?26:n===10?28:30;")
     field(fields,'TIME LEFT','00:27:54',right,0,sw,top-2,37 if way else 35,WHITE,value('OvalTime'),choose('[variable.OvalTimed]=1','TIME LEFT','ELAPSED'))
     leftRows=[];fuel=[]
     def row(i,label,val,bind,col=WHITE,color=None,caption=None):
@@ -299,7 +312,7 @@ def side(w,h):
             js("var l=$prop('variable.OvalLast'),b=$prop('variable.OvalBest');return l==='—'||b==='—'?'#FFF7FBFF':Number(l)<=Number(b)?'#FF02F581':'#FFFFCA24';") if not i else None)
     for i,key in enumerate(['Ahead','Behind']):
         row(i+2,key.upper(),['0.184','0.096'][i],js("var pos=Number($prop('PersistantTrackerPlugin.Driver"+key+"_01_Position'));if(!(pos>0))return '—';var d=drivergaptoplayer(pos);return d==null||!isFinite(d)?'—':Math.abs(d).toFixed(3);"),[GREEN,AMBER][i])
-    row(0,'FUEL (L)','32.6',nc('[Fuel]','0.0'),BLUE,choose('[variable.OvalLow]=1',WHITE,BLUE))
+    row(0,'FUEL (L)','32.6',nc('[Fuel]','0.0'),BLUE,choose('[variable.OvalLow]=1',WHITE,BLUE),choose('[variable.OvalLow]=1','LOW FUEL (L)','FUEL (L)'))
     row(1,'TO ADD','+13.55',part('ApexFuel',0),RED,part('ApexFuel',1,MUTED))
     row(2,'5L AVG','1.42',part('ApexFuel',2),caption=part('ApexFuel',4,'5L AVG'))
     row(3,'LAPS LEFT','23.0',part('ApexFuel',3))
@@ -313,6 +326,10 @@ def side(w,h):
         x=round(i*w/5) if way else [0,164,right,right+164][i]
         width=round((i+1)*w/5)-x if way else 164
         field(engine,label,s,x,base,width-(2 if (way and i<4) or (not way and i%2==0) else 0),bt,51 if way else 40,c,b,lb,bg)
+    if not way:
+        for label in fields+engine:
+            if label.get('FontSize')==17:
+                label.update(FontSize=19,Height=24,Top=label['Top']-2)
     return [layer('Race header',0,0,w,top,fields),layer('Timing and traffic',0,top,sw,base-top,leftRows),
             layer('Fuel strategy',right,top,sw,base-top,fuel),layer('Engine and balance',0,base,w,bt,engine)]
 def theme(groups):
@@ -334,6 +351,7 @@ def theme(groups):
                 if key:
                     bindings=a.setdefault('Bindings',{})
                     if a['Name']=='FUEL (L) value':bindings['TextColor']=nc("if([variable.OvalLow]=1,'#FFF7FBFF',[variable.ApexFuelLevel])")
+                    elif a['Name']=='FUEL (L) caption':bindings['TextColor']=nc("if([variable.OvalLow]=1,'#FFF7FBFF',[variable.ApexLabel])")
                     elif 'TextColor' not in bindings:bindings['TextColor']=value(key)
 
 def build(device,images):
@@ -344,7 +362,7 @@ def build(device,images):
     w,h=d['BaseWidth'],d['BaseHeight']
     d['Id']=uid(name)
     meta=d['Metadata']
-    meta.update(Title=name,DashboardVersion='1.1.5' if w==1024 else '1.1.4',Author='Apex',Description=f'{w} x {h} | iRacing oval instruments, fuel and pit speed guide')
+    meta.update(Title=name,DashboardVersion='1.1.7' if w==1024 else '1.1.6',Author='Apex',Description=f'{w} x {h} | iRacing oval instruments, fuel and pit speed guide')
     for opts in (meta['SettingsBuilder'],d['SettingsBuilder']):
         for setting in opts['Settings']:setting['Id']=uid(name+'/'+setting['PropertyName'])
     idle,race=d['Screens']
