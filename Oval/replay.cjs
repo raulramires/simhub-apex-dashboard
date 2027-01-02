@@ -15,6 +15,9 @@ for(const device of ['DT8','Waykron 7']){
  if(device==='Waykron 7')assert.equal(items.find(a=>a.Name==='RPM value').MinimumRefreshIntervalMS,0);
  const checks={pace:0,ready:0,green:0,closed:0,fcy:0,stop:0,exit:0,hold:0,shift:0,blink:0,red:0};
  const samples={pace:65,shift:143.95,racing:168,overspeed:202,second:225,caution:350,closed:368,stop:378};
+ const pitItems=dash.Screens[1].Items[6].Childrens
+ const visible=name=>Function('$prop',pitItems.find(i=>i.Name===name).Bindings.Visible.Formula.Expression)
+ const exitVisible=visible('Pit exit'),captionVisible=visible('Box caption')
  const keys=Object.keys(rows[0]).map(k=>[k,T+k]);
  for(const x of rows){
    for(const [k,dst] of keys)p[dst]=x[k];
@@ -50,6 +53,8 @@ for(const device of ['DT8','Waykron 7']){
    if(t>139&&t<302){assert.equal(v('Flag'),6);checks.green++}
    if(t>303&&x.IsOnTrack){assert.equal(v('Flag'),2);assert.equal(v('Access'),'PITS CLOSED');checks.fcy++}
    if(t>198&&t<216){assert.notEqual(pit[10],'STOP');assert.notEqual(pit[10],'—')}
+   assert.equal(exitVisible(read),pit[9]==='PIT EXIT')
+   assert.equal(captionVisible(read),pit[9]!=='PIT EXIT')
    if(t>2&&t<30){assert.equal(pit[9],'PIT EXIT');checks.exit++}
    if(t>367&&x.IsOnTrack){assert.equal(v('Access'),'PITS CLOSED');checks.closed++}
    if(pit[10]==='STOP'){assert(t>376&&p.SpeedKmh<=10);checks.stop++}

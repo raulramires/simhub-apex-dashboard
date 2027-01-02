@@ -441,6 +441,13 @@
                     "Interpreter": 1
                   }
                 },
+                "FontSize": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "var s=$prop('variable.OvalLaps');if(!s)return 30;var n=s.indexOf('|');if(s.indexOf('/~')>=0)n++;return n>11?23:n===11?26:n===10?28:30;",
+                    "Interpreter": 1
+                  }
+                },
                 "TextColor": {
                   "Mode": 2,
                   "Formula": {
@@ -929,21 +936,27 @@
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
+              "Bindings": {
+                "Text": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.OvalLow]=1,'LOW FUEL (L)','FUEL (L)')"
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "if([variable.OvalLow]=1,'#FFF7FBFF',[variable.ApexLabel])"
+                  }
+                }
+              },
               "Font": "Apex Display",
               "FontWeight": "Bold",
               "FontSize": 19,
               "HorizontalAlignment": 0,
               "VerticalAlignment": 1,
               "TextColor": "#FFA6BBCB",
-              "Text": "FUEL (L)",
-              "Bindings": {
-                "TextColor": {
-                  "Mode": 2,
-                  "Formula": {
-                    "Expression": "[variable.ApexLabel]"
-                  }
-                }
-              }
+              "Text": "FUEL (L)"
             },
             {
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
@@ -2098,10 +2111,10 @@
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
               "IsTextItem": true,
               "Name": "Pit access",
-              "Left": 596,
-              "Top": 4,
-              "Width": 94,
-              "Height": 18,
+              "Left": 590,
+              "Top": 1,
+              "Width": 100,
+              "Height": 20,
               "Visible": false,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 0,
@@ -2128,7 +2141,7 @@
               },
               "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 14,
+              "FontSize": 15,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FFF7FBFF",
@@ -2815,10 +2828,10 @@
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
               "IsTextItem": true,
               "Name": "Pit access",
-              "Left": 596,
-              "Top": 4,
-              "Width": 94,
-              "Height": 18,
+              "Left": 590,
+              "Top": 1,
+              "Width": 100,
+              "Height": 20,
               "Visible": false,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 0,
@@ -2845,7 +2858,7 @@
               },
               "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 14,
+              "FontSize": 15,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FFF7FBFF",
@@ -3410,6 +3423,13 @@
                     "Expression": "var s=$prop('variable.OvalPit');if(!s)return \"\";var a=-1;for(var j=0;j<4;j++)a=s.indexOf('|',a+1);var b=s.indexOf('|',a+1);var x=s.slice(a+1,b<0?s.length:b);return x;",
                     "Interpreter": 1
                   }
+                },
+                "FontSize": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "var s=$prop('variable.OvalPit');if(!s)return 82;var i=s.indexOf('|',s.indexOf('|',s.indexOf('|')+1)+1)+1;return s.indexOf('|',i)-i>=5?77:82;",
+                    "Interpreter": 1
+                  }
                 }
               },
               "Font": "Apex Display",
@@ -3458,10 +3478,10 @@
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
               "IsTextItem": true,
               "Name": "Pit access",
-              "Left": 646,
-              "Top": 27,
-              "Width": 94,
-              "Height": 18,
+              "Left": 643,
+              "Top": 26,
+              "Width": 100,
+              "Height": 20,
               "Visible": false,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 0,
@@ -3488,7 +3508,7 @@
               },
               "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 14,
+              "FontSize": 15,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FFF7FBFF",
@@ -3759,7 +3779,15 @@
                 "TextColor": {
                   "Mode": 2,
                   "Formula": {
-                    "Expression": "[variable.ApexLabel]"
+                    "Expression": "var s=$prop('variable.OvalPit');return s&&s.indexOf('|STOP|')>=0?'#FFF7FBFF':$prop('variable.ApexLabel');",
+                    "Interpreter": 1
+                  }
+                },
+                "Visible": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "var s=$prop('variable.OvalPit');return !s || s.indexOf('|PIT EXIT|')<0;",
+                    "Interpreter": 1
                   }
                 }
               },
@@ -3806,6 +3834,41 @@
               "VerticalAlignment": 1,
               "TextColor": "#FF02F581",
               "Text": "165 m"
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Name": "Pit exit",
+              "Left": 332,
+              "Top": 412,
+              "Width": 360,
+              "Height": 52,
+              "Visible": false,
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "BackgroundColor": "#00000000",
+              "Bindings": {
+                "Visible": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "var s=$prop('variable.OvalPit');return !!s && s.indexOf('|PIT EXIT|')>=0;",
+                    "Interpreter": 1
+                  }
+                },
+                "TextColor": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Expression": "[variable.ApexValue]"
+                  }
+                }
+              },
+              "Font": "Apex Display",
+              "FontWeight": "Bold",
+              "FontSize": 40,
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "TextColor": "#FFF7FBFF",
+              "Text": "PIT EXIT"
             }
           ],
           "Bindings": {
@@ -3822,10 +3885,10 @@
           "Group": true,
           "Repetitions": 0,
           "Name": "Brake bias change",
-          "Left": 352,
-          "Top": 168,
-          "Width": 320,
-          "Height": 148,
+          "Left": 302,
+          "Top": 151,
+          "Width": 420,
+          "Height": 182,
           "Visible": false,
           "BackgroundColor": "#00000000",
           "Childrens": [
@@ -3833,10 +3896,10 @@
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.RectangleItem, SimHub.Plugins",
               "IsRectangleItem": true,
               "Name": "BB backdrop",
-              "Left": 352,
-              "Top": 168,
-              "Width": 320,
-              "Height": 148,
+              "Left": 302,
+              "Top": 151,
+              "Width": 420,
+              "Height": 182,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 0,
@@ -3846,17 +3909,17 @@
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
               "IsTextItem": true,
               "Name": "Changed setting",
-              "Left": 362,
-              "Top": 182,
-              "Width": 300,
-              "Height": 31,
+              "Left": 302,
+              "Top": 157,
+              "Width": 420,
+              "Height": 36,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 100,
               "BackgroundColor": "#00000000",
               "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 24,
+              "FontSize": 28,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FF05080B",
@@ -3866,10 +3929,10 @@
               "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
               "IsTextItem": true,
               "Name": "New setting",
-              "Left": 358,
-              "Top": 206,
-              "Width": 308,
-              "Height": 107,
+              "Left": 302,
+              "Top": 198,
+              "Width": 420,
+              "Height": 135,
               "Visible": true,
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 0,
@@ -3885,7 +3948,7 @@
               },
               "Font": "Apex Display",
               "FontWeight": "Bold",
-              "FontSize": 82,
+              "FontSize": 104,
               "HorizontalAlignment": 1,
               "VerticalAlignment": 1,
               "TextColor": "#FF05080B",
@@ -6990,7 +7053,7 @@
     "Title": "Apex Oval Waykron 7",
     "Author": "Apex",
     "Description": "1024 x 600 | iRacing oval instruments, fuel and pit speed guide",
-    "DashboardVersion": "1.1.5",
+    "DashboardVersion": "1.1.7",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [

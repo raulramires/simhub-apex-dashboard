@@ -40,6 +40,16 @@ foreach($device in 'DT8','Waykron 7'){
      $item[$key]=$val
    }
  }
+ $fuelCaption=$doc.Screens[1].Items[2].Childrens | Where-Object Name -eq 'FUEL (L) caption'
+ $colorCheck=[NCalc.Expression]::new($fuelCaption.Bindings.TextColor.Formula.Expression,[NCalc.EvaluateOptions]::NoCache)
+ foreach($label in '#FFA6BBCB','#FFFFA34F','#FF9EC9EC','#FFE4C780','#FFBCC9D7'){
+   $colorCheck.Parameters['variable.ApexLabel']=$label
+   foreach($low in 0,1){
+     $colorCheck.Parameters['variable.OvalLow']=$low
+     $expectedColor=if($low){'#FFF7FBFF'}else{$label}
+     if($colorCheck.Evaluate() -ne $expectedColor){throw "Fuel warning caption $device $label"}
+   }
+ }
  $limit=if($device -eq 'DT8'){400}else{484}
  $race,$caution=$doc.Screens[1].Items[4..5]
  foreach($part in 'Face','Needle','Mark','Hub',' illuminated band',' red zone'){
