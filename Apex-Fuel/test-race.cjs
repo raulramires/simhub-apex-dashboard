@@ -70,5 +70,24 @@ for(const name of ['Apex DT8','Apex Waykron 7']){
   raw('SessionTimeRemain',seconds);assert.equal(lap(),'12/~'+expected)
  }
  raw('SessionLapsTotal',20);assert.equal(lap(),'12')
+ const delta=field('Live session delta'), tint=field('Live session delta','TextColor')
+ for(const x of [null,undefined,'',' ',false,Infinity,'bad',9999,'9999',0,0.3,-0.25]){
+  data['PersistantTrackerPlugin.SessionBestLiveDeltaSeconds']=x
+  const valid=Number.isFinite(x)&&x!==9999
+  assert.equal(delta(),valid?(x>0?'+':'')+x.toFixed(3):'\u2014')
+  assert.equal(tint(),valid?(x>0?'#FFFF3030':'#FF00FF66'):'#FF8A9BAA')
+ }
+ const controls=variable('ApexControls'), tc=field('TC value','TextColor')
+ const refresh=()=>data['variable.ApexControls']=controls()
+ const alt=field('TC2 or alternate value'), altColor=field('TC2 or alternate value','TextColor')
+ const fit=name.includes('Waykron')?field('TC2 or alternate value','FontSize'):null
+ raw('dcTractionControl',null);refresh()
+ assert.equal(tc(),'#FF8A9BAA');assert.equal(altColor(),'#FF8A9BAA')
+ raw('dcTractionControl',0);raw('dcFuelMixture',100.25);refresh()
+ assert.equal(tc(),'#FF469AFF');assert.equal(alt(),'100.25');assert.equal(altColor(),'#FFFF9B45')
+ if(fit)assert.ok(fit()*(5*.608+.244)<=172)
+ raw('dcTractionControl2',0);refresh()
+ assert.equal(alt(),'0');assert.equal(altColor(),'#FF45E4FF')
+ if(fit)assert.equal(fit(),60)
  console.log(name,'timing, prediction, pit and lap rounding checks passed')
 }

@@ -1037,14 +1037,14 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "\nvar d=$prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds');\nif(d==null || d==='' || !isFinite(Number(d)) || Number(d)===9999) return '\u2014';\nreturn (Number(d)>0?'+':'')+Number(d).toFixed(3);"
+                        "Expression": "var raw=$prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds');\nvar d=raw==null||typeof raw==='boolean'||(typeof raw==='string'&&!raw.trim())?NaN:Number(raw);\nreturn !isFinite(d)||d===9999?'\\u2014':(d>0?'+':'')+d.toFixed(3);"
                       }
                     },
                     "TextColor": {
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "return $prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds')>0?'#FFFF3030':'#FF00FF66';"
+                        "Expression": "var raw=$prop('PersistantTrackerPlugin.SessionBestLiveDeltaSeconds');\nvar d=raw==null||typeof raw==='boolean'||(typeof raw==='string'&&!raw.trim())?NaN:Number(raw);\nreturn !isFinite(d)||d===9999?'#FF8A9BAA':d>0?'#FFFF3030':'#FF00FF66';"
                       }
                     },
                     "Visible": {
@@ -1664,7 +1664,7 @@
               "Left": 336,
               "Top": 100,
               "Width": 84,
-              "Height": 261,
+              "Height": 266,
               "BackgroundColor": "#00FFFFFF",
               "RenderingSkip": 0,
               "MinimumRefreshIntervalMS": 0,
@@ -1687,7 +1687,7 @@
                   "Top": 100,
                   "Width": 84,
                   "Height": 34,
-                  "TextColor": "#FFA6BBCB",
+                  "TextColor": "#FFD5E5F1",
                   "BackgroundColor": "#00000000",
                   "Font": "Apex Display",
                   "FontWeight": "Bold",
@@ -1701,7 +1701,7 @@
                     "TextColor": {
                       "Mode": 2,
                       "Formula": {
-                        "Expression": "[variable.ApexLabel]"
+                        "Expression": "if([variable.ApexLabel]='#FFA6BBCB','#FFD5E5F1',[variable.ApexLabel])"
                       }
                     }
                   }
@@ -1747,10 +1747,10 @@
                   "Name": "Track caption",
                   "Text": "TRACK",
                   "Left": 336,
-                  "Top": 187,
+                  "Top": 197,
                   "Width": 84,
                   "Height": 34,
-                  "TextColor": "#FFA6BBCB",
+                  "TextColor": "#FFD5E5F1",
                   "BackgroundColor": "#00000000",
                   "Font": "Apex Display",
                   "FontWeight": "Bold",
@@ -1764,7 +1764,7 @@
                     "TextColor": {
                       "Mode": 2,
                       "Formula": {
-                        "Expression": "[variable.ApexLabel]"
+                        "Expression": "if([variable.ApexLabel]='#FFA6BBCB','#FFD5E5F1',[variable.ApexLabel])"
                       }
                     }
                   }
@@ -1775,7 +1775,7 @@
                   "Name": "Track reading",
                   "Text": "32\u00b0C",
                   "Left": 336,
-                  "Top": 218,
+                  "Top": 228,
                   "Width": 84,
                   "Height": 42,
                   "TextColor": "#FFF7FBFF",
@@ -1810,10 +1810,10 @@
                   "Name": "Surface caption",
                   "Text": "SURFACE",
                   "Left": 336,
-                  "Top": 274,
+                  "Top": 294,
                   "Width": 84,
                   "Height": 34,
-                  "TextColor": "#FFA6BBCB",
+                  "TextColor": "#FFD5E5F1",
                   "BackgroundColor": "#00000000",
                   "Font": "Apex Display",
                   "FontWeight": "Bold",
@@ -1827,7 +1827,7 @@
                     "TextColor": {
                       "Mode": 2,
                       "Formula": {
-                        "Expression": "[variable.ApexLabel]"
+                        "Expression": "if([variable.ApexLabel]='#FFA6BBCB','#FFD5E5F1',[variable.ApexLabel])"
                       }
                     }
                   }
@@ -1838,14 +1838,64 @@
                   "Name": "Surface reading",
                   "Text": "DRY",
                   "Left": 336,
-                  "Top": 305,
+                  "Top": 325,
                   "Width": 84,
-                  "Height": 42,
+                  "Height": 27,
                   "TextColor": "#FFF7FBFF",
                   "BackgroundColor": "#00000000",
                   "Font": "Apex Display",
                   "FontWeight": "Bold",
                   "FontSize": 29,
+                  "Visible": true,
+                  "HorizontalAlignment": 1,
+                  "VerticalAlignment": 1,
+                  "RenderingSkip": 0,
+                  "MinimumRefreshIntervalMS": 1000,
+                  "Bindings": {
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var raw=$prop('DataCorePlugin.GameRawData.Telemetry.TrackWetness');\nif(raw==null||typeof raw==='boolean')return '\u2014';\nvar level=Number(raw);\nif(!isFinite(level)){\n var key=String(raw).replace(/^.*TrackWetness_/i,'').replace(/[ _-]/g,'').toLowerCase();\n level=['','dry','mostlydry','verylightlywet','lightlywet','moderatelywet','verywet','extremelywet'].indexOf(key);\n}\nreturn level>=5&&level<=7?'#FF65DFFF':$prop('variable.ApexValue');"
+                      }
+                    },
+                    "Text": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var raw=$prop('DataCorePlugin.GameRawData.Telemetry.TrackWetness');\nif(raw==null||typeof raw==='boolean')return '\u2014';\nvar level=Number(raw);\nif(!isFinite(level)){\n var key=String(raw).replace(/^.*TrackWetness_/i,'').replace(/[ _-]/g,'').toLowerCase();\n level=['','dry','mostlydry','verylightlywet','lightlywet','moderatelywet','verywet','extremelywet'].indexOf(key);\n}\nreturn ['\\u2014','DRY','DRY','TRACE','DAMP','WET','WET','WET'][level]||'\\u2014';"
+                      }
+                    },
+                    "FontSize": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var raw=$prop('DataCorePlugin.GameRawData.Telemetry.TrackWetness');\nif(raw==null||typeof raw==='boolean')return '\u2014';\nvar level=Number(raw);\nif(!isFinite(level)){\n var key=String(raw).replace(/^.*TrackWetness_/i,'').replace(/[ _-]/g,'').toLowerCase();\n level=['','dry','mostlydry','verylightlywet','lightlywet','moderatelywet','verywet','extremelywet'].indexOf(key);\n}\nreturn level===2||level===6||level===7?25:level===1||level===5?29:24;"
+                      }
+                    },
+                    "Top": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var raw=$prop('DataCorePlugin.GameRawData.Telemetry.TrackWetness');\nif(raw==null||typeof raw==='boolean')return '\u2014';\nvar level=Number(raw);\nif(!isFinite(level)){\n var key=String(raw).replace(/^.*TrackWetness_/i,'').replace(/[ _-]/g,'').toLowerCase();\n level=['','dry','mostlydry','verylightlywet','lightlywet','moderatelywet','verywet','extremelywet'].indexOf(key);\n}\nreturn level===2||level===6||level===7?339:325;"
+                      }
+                    }
+                  }
+                },
+                {
+                  "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+                  "IsTextItem": true,
+                  "Name": "Surface qualifier",
+                  "Text": "",
+                  "Left": 336,
+                  "Top": 324,
+                  "Width": 84,
+                  "Height": 18,
+                  "TextColor": "#FFF7FBFF",
+                  "BackgroundColor": "#00000000",
+                  "Font": "Apex Display",
+                  "FontWeight": "Bold",
+                  "FontSize": 15,
                   "Visible": true,
                   "HorizontalAlignment": 1,
                   "VerticalAlignment": 1,
@@ -1861,15 +1911,8 @@
                     "Text": {
                       "Mode": 2,
                       "Formula": {
-                        "Expression": "var raw=$prop('DataCorePlugin.GameRawData.Telemetry.TrackWetness');\nif(raw==null||typeof raw==='boolean')return '\u2014';\nvar level=Number(raw);\nif(!isFinite(level)){\n var key=String(raw).replace(/^.*TrackWetness_/i,'').replace(/[ _-]/g,'').toLowerCase();\n level=['','dry','mostlydry','verylightlywet','lightlywet','moderatelywet','verywet','extremelywet'].indexOf(key);\n}\nreturn ['\u2014','DRY','M.DRY','TRACE','DAMP','WET','V.WET','X.WET'][level]||'\u2014';",
-                        "Interpreter": 1
-                      }
-                    },
-                    "FontSize": {
-                      "Mode": 2,
-                      "Formula": {
-                        "Expression": "var n=$prop('DataCorePlugin.GameRawData.Telemetry.TrackWetness');return n==1||n==5||n==='Dry'||n==='ModeratelyWet'?29:24;",
-                        "Interpreter": 1
+                        "Interpreter": 1,
+                        "Expression": "var raw=$prop('DataCorePlugin.GameRawData.Telemetry.TrackWetness');\nif(raw==null||typeof raw==='boolean')return '\u2014';\nvar level=Number(raw);\nif(!isFinite(level)){\n var key=String(raw).replace(/^.*TrackWetness_/i,'').replace(/[ _-]/g,'').toLowerCase();\n level=['','dry','mostlydry','verylightlywet','lightlywet','moderatelywet','verywet','extremelywet'].indexOf(key);\n}\nreturn level===2?'MOSTLY':level===6?'VERY':level===7?'EXTREME':'';"
                       }
                     }
                   }
@@ -1939,14 +1982,14 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFFF655D' : ($prop('variable.ApexPanel')||'#FF0B1015');"
+                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFBB2025' : ($prop('variable.ApexPanel')||'#FF0B1015');"
                       }
                     },
                     "TextColor": {
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FF05080B' : ($prop('variable.ApexLabel')||'#FFA6BBCB');"
+                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFF7FBFF' : ($prop('variable.ApexLabel')||'#FFA6BBCB');"
                       }
                     },
                     "Text": {
@@ -1992,14 +2035,14 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFFF655D' : ($prop('variable.ApexPanel')||'#FF0B1015');"
+                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFBB2025' : ($prop('variable.ApexPanel')||'#FF0B1015');"
                       }
                     },
                     "TextColor": {
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FF05080B' : ($prop('variable.ApexFuelLevel')||'#FF58D9FF');"
+                        "Expression": "var low=String($prop('variable.ApexFuel')||'').slice(-1)==='1';return low ? '#FFF7FBFF' : ($prop('variable.ApexFuelLevel')||'#FF58D9FF');"
                       }
                     }
                   }
@@ -2381,13 +2424,20 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[4]||\"\\u2014\";"
+                        "Expression": "var s=$prop('variable.ApexControls')||'';\nif(root.last!==s){\n var pos=0;for(var j=0;j<4;j++)pos=s.indexOf('|',pos)+1;\n var end=s.indexOf('|',pos);\n var x=s.slice(pos,end<0?s.length:end);\n root.result=x||'\\u2014';\n root.last=s;\n}\nreturn root.result;"
                       }
                     },
                     "BackgroundColor": {
                       "Mode": 2,
                       "Formula": {
                         "Expression": "[variable.ApexStrip]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var s=$prop('variable.ApexControls')||'';\nif(root.last!==s){\n var pos=0;for(var j=0;j<5;j++)pos=s.indexOf('|',pos)+1;\n var end=s.indexOf('|',pos);\n var x=s.slice(pos,end<0?s.length:end);\n root.result=x||'#FF8A9BAA';\n root.last=s;\n}\nreturn root.result;"
                       }
                     }
                   }
@@ -2477,20 +2527,27 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[10]||\"\\u2014\";"
+                        "Expression": "var s=$prop('variable.ApexControls')||'';\nif(root.last!==s){\n var pos=0;for(var j=0;j<10;j++)pos=s.indexOf('|',pos)+1;\n var end=s.indexOf('|',pos);\n var x=s.slice(pos,end<0?s.length:end);\n root.result=x||'\\u2014';\n root.last=s;\n}\nreturn root.result;"
                       }
                     },
                     "TextColor": {
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[11]||\"#FFA6BBCB\";"
+                        "Expression": "var s=$prop('variable.ApexControls')||'';\nif(root.last!==s){\n var pos=0;for(var j=0;j<11;j++)pos=s.indexOf('|',pos)+1;\n var end=s.indexOf('|',pos);\n var x=s.slice(pos,end<0?s.length:end);\n root.result=x||'#FF8A9BAA';\n root.last=s;\n}\nreturn root.result;"
                       }
                     },
                     "BackgroundColor": {
                       "Mode": 2,
                       "Formula": {
                         "Expression": "[variable.ApexStrip]"
+                      }
+                    },
+                    "FontSize": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var s=$prop('variable.ApexControls')||'';\nif(root.last!==s){\n var pos=0;for(var j=0;j<10;j++)pos=s.indexOf('|',pos)+1;\n var end=s.indexOf('|',pos);\n var x=s.slice(pos,end<0?s.length:end);\n root.result=x.length<=4?60:Math.min(60,Math.floor(172/(x.length*0.61-(x.indexOf('.')>=0?0.35:0))));\n root.last=s;\n}\nreturn root.result;"
                       }
                     }
                   }
@@ -2566,13 +2623,20 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[7]||\"\\u2014\";"
+                        "Expression": "var s=$prop('variable.ApexControls')||'';\nif(root.last!==s){\n var pos=0;for(var j=0;j<7;j++)pos=s.indexOf('|',pos)+1;\n var end=s.indexOf('|',pos);\n var x=s.slice(pos,end<0?s.length:end);\n root.result=x||'\\u2014';\n root.last=s;\n}\nreturn root.result;"
                       }
                     },
                     "BackgroundColor": {
                       "Mode": 2,
                       "Formula": {
                         "Expression": "[variable.ApexStrip]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var s=$prop('variable.ApexControls')||'';\nif(root.last!==s){\n var pos=0;for(var j=0;j<8;j++)pos=s.indexOf('|',pos)+1;\n var end=s.indexOf('|',pos);\n var x=s.slice(pos,end<0?s.length:end);\n root.result=x||'#FF8A9BAA';\n root.last=s;\n}\nreturn root.result;"
                       }
                     }
                   }
@@ -2648,13 +2712,20 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[1]||\"\\u2014\";"
+                        "Expression": "var s=$prop('variable.ApexControls')||'';\nif(root.last!==s){\n var pos=0;for(var j=0;j<1;j++)pos=s.indexOf('|',pos)+1;\n var end=s.indexOf('|',pos);\n var x=s.slice(pos,end<0?s.length:end);\n root.result=x||'\\u2014';\n root.last=s;\n}\nreturn root.result;"
                       }
                     },
                     "BackgroundColor": {
                       "Mode": 2,
                       "Formula": {
                         "Expression": "[variable.ApexStrip]"
+                      }
+                    },
+                    "TextColor": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var s=$prop('variable.ApexControls')||'';\nif(root.last!==s){\n var pos=0;for(var j=0;j<2;j++)pos=s.indexOf('|',pos)+1;\n var end=s.indexOf('|',pos);\n var x=s.slice(pos,end<0?s.length:end);\n root.result=x||'#FF8A9BAA';\n root.last=s;\n}\nreturn root.result;"
                       }
                     }
                   }
@@ -2744,20 +2815,27 @@
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[13]||\"\\u2014\";"
+                        "Expression": "var s=$prop('variable.ApexControls')||'';\nif(root.last!==s){\n var pos=0;for(var j=0;j<13;j++)pos=s.indexOf('|',pos)+1;\n var end=s.indexOf('|',pos);\n var x=s.slice(pos,end<0?s.length:end);\n root.result=x||'\\u2014';\n root.last=s;\n}\nreturn root.result;"
                       }
                     },
                     "TextColor": {
                       "Mode": 2,
                       "Formula": {
                         "Interpreter": 1,
-                        "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[14]||\"#FFA6BBCB\";"
+                        "Expression": "var s=$prop('variable.ApexControls')||'';\nif(root.last!==s){\n var pos=0;for(var j=0;j<14;j++)pos=s.indexOf('|',pos)+1;\n var end=s.indexOf('|',pos);\n var x=s.slice(pos,end<0?s.length:end);\n root.result=x||'#FF8A9BAA';\n root.last=s;\n}\nreturn root.result;"
                       }
                     },
                     "BackgroundColor": {
                       "Mode": 2,
                       "Formula": {
                         "Expression": "[variable.ApexStrip]"
+                      }
+                    },
+                    "FontSize": {
+                      "Mode": 2,
+                      "Formula": {
+                        "Interpreter": 1,
+                        "Expression": "var s=$prop('variable.ApexControls')||'';\nif(root.last!==s){\n var pos=0;for(var j=0;j<13;j++)pos=s.indexOf('|',pos)+1;\n var end=s.indexOf('|',pos);\n var x=s.slice(pos,end<0?s.length:end);\n root.result=x.length<=4?60:Math.min(60,Math.floor(180/(x.length*0.61-(x.indexOf('.')>=0?0.35:0))));\n root.last=s;\n}\nreturn root.result;"
                       }
                     }
                   }
@@ -2804,14 +2882,14 @@
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "return String($prop('variable.ApexControls')||'').split('|')[15]==='1';"
+                    "Expression": "return ($prop('variable.ApexControls')||'').split('|')[15]==='1';"
                   }
                 },
                 "Text": {
                   "Mode": 2,
                   "Formula": {
                     "Interpreter": 1,
-                    "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[16]||\"\";"
+                    "Expression": "var label=($prop('variable.ApexControls')||'').split('|')[16];return label==='BB'?'':label||'';"
                   }
                 },
                 "FontSize": {
@@ -2912,6 +2990,64 @@
                   "Formula": {
                     "Interpreter": 1,
                     "Expression": "var a=String($prop('variable.ApexControls')||'').split('|');return a[18]||\"#FF05080B\";"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Apex Display",
+              "FontWeight": "Bold",
+              "FontSize": 52,
+              "Text": "BRAKE",
+              "TextColor": "#FF05080B",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#00000000",
+              "Height": 58,
+              "Left": 0,
+              "Top": 174,
+              "Visible": false,
+              "Width": 226,
+              "Name": "Brake bias BRAKE",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Bindings": {
+                "Visible": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "return ($prop('variable.ApexControls')||'').indexOf('|1|BB|')>=0;"
+                  }
+                }
+              }
+            },
+            {
+              "$type": "SimHub.Plugins.OutputPlugins.GraphicalDash.Models.TextItem, SimHub.Plugins",
+              "IsTextItem": true,
+              "Font": "Apex Display",
+              "FontWeight": "Bold",
+              "FontSize": 52,
+              "Text": "BIAS",
+              "TextColor": "#FF05080B",
+              "HorizontalAlignment": 1,
+              "VerticalAlignment": 1,
+              "BackgroundColor": "#00000000",
+              "Height": 58,
+              "Left": 0,
+              "Top": 232,
+              "Visible": false,
+              "Width": 226,
+              "Name": "Brake bias BIAS",
+              "RenderingSkip": 0,
+              "MinimumRefreshIntervalMS": 0,
+              "Bindings": {
+                "Visible": {
+                  "Mode": 2,
+                  "Formula": {
+                    "Interpreter": 1,
+                    "Expression": "return ($prop('variable.ApexControls')||'').indexOf('|1|BB|')>=0;"
                   }
                 }
               }
@@ -5899,7 +6035,7 @@
         "EvaluateBeforeScreenRoles": false,
         "ValueExpression": {
           "Interpreter": 1,
-          "Expression": "var controls=root.catalog || (root.catalog=[\n [\"BB\",\"BrakeBias\",\"FF5353\"],\n [\"TC\",\"TractionControl\",\"469AFF\"],\n [\"ABS\",\"ABS\",\"FFDF36\"],\n [\"TC2\",\"TractionControl2\",\"45E4FF\"],\n [\"MAP\",\"EnginePower\",\"C69AFF\"],\n [\"MIX\",\"FuelMixture\",\"FF9B45\"],\n [\"THR\",\"ThrottleShape\",\"44EDAC\"],\n [\"EB\",\"EngineBraking\",\"FF82CE\"],\n [\"ARB F\",\"AntiRollFront\",\"C3FA60\"],\n [\"ARB R\",\"AntiRollRear\",\"FFAC87\"],\n [\"DIFF\",\"DiffPreload\",\"D1B295\"],\n [\"BOOST\",\"BoostLevel\",\"A8ACFF\"],\n [\"REGEN\",\"MGUKRegenGain\",\"68FF79\"],\n [\"DEPLOY\",\"MGUKDeployMode\",\"FFA8AB\"],\n [\"TC3\",\"TractionControl3\",\"86C4FF\"],\n [\"TC4\",\"TractionControl4\",\"5FE7CF\"]\n]);\nfunction rawControl(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && st.values[n]===null) {\n        var skip=n===4 && st.values[3]===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(st.values[i]!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FFA6BBCB':(field==='label'?'':'\u2014');\n    var c=controls[i],v=st.values[i];\n    if(field==='color') return '#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':v;\n}\n\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],raw:[],until:0};\n    }\n    st.time=now;\n    var valid=false,dirty=!st.bar;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=rawControl(c[1]), old=st.values[i];\n        if(v!==null) valid=true;\n        if(st.raw[i]===v) continue;\n        st.raw[i]=v; dirty=true;\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n\nif(dirty){\n var parts=[];\n for(var n=0;n<5;n++) parts.push(slot(n,'label'),slot(n,'value'),slot(n,'color'));\n st.bar=parts.join('|');\n}\nif(now<st.until) return st.bar+'|1|'+st.label+'|'+st.value+'|'+st.color+'|'+Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\nreturn st.bar+'|0|||#FF05080B|63';"
+          "Expression": "var controls=root.catalog || (root.catalog=[\n [\"BB\",\"BrakeBias\",\"FF5353\"],\n [\"TC\",\"TractionControl\",\"469AFF\"],\n [\"ABS\",\"ABS\",\"FFDF36\"],\n [\"TC2\",\"TractionControl2\",\"45E4FF\"],\n [\"MAP\",\"EnginePower\",\"C69AFF\"],\n [\"MIX\",\"FuelMixture\",\"FF9B45\"],\n [\"THR\",\"ThrottleShape\",\"44EDAC\"],\n [\"EB\",\"EngineBraking\",\"FF82CE\"],\n [\"ARB F\",\"AntiRollFront\",\"C3FA60\"],\n [\"ARB R\",\"AntiRollRear\",\"FFAC87\"],\n [\"DIFF\",\"DiffPreload\",\"D1B295\"],\n [\"BOOST\",\"BoostLevel\",\"A8ACFF\"],\n [\"REGEN\",\"MGUKRegenGain\",\"68FF79\"],\n [\"DEPLOY\",\"MGUKDeployMode\",\"FFA8AB\"],\n [\"TC3\",\"TractionControl3\",\"86C4FF\"],\n [\"TC4\",\"TractionControl4\",\"5FE7CF\"]\n]);\nfunction rawControl(key) {\n    var v = $prop('DataCorePlugin.GameRawData.Telemetry.dc' + key);\n    return v == null || v === '' || !isFinite(Number(v)) ? null : Number(v);\n}\nfunction display(i,v) {\n    return i === 0 ? v.toFixed(1)+'%' : String(Math.round(v*100)/100);\n}\nfunction slot(n,field) {\n    var i=n;\n    if (n>=3 && st.values[n]===null) {\n        var skip=n===4 && st.values[3]===null ? 1 : 0;\n        for(i=5;i<controls.length;i++){\n            if(st.values[i]!==null && skip--===0) break;\n        }\n    }\n    if(i>=controls.length) return field==='color'?'#FF8A9BAA':(field==='label'?'':'\u2014');\n    var c=controls[i],v=st.values[i];\n    if(field==='color') return v===null?'#FF8A9BAA':'#FF'+c[2];\n    if(field==='label') return c[0];\n    return v===null?'\u2014':v;\n}\n\n    var now=Date.now(), car=$prop('CarModel'), session=$prop('SessionTypeName');\n    var st=root.dt8;\n    if (!st || st.car!==car || st.session!==session || now-st.time>1000 || now<st.time) {\n        st=root.dt8={car:car,session:session,values:[],raw:[],until:0};\n    }\n    st.time=now;\n    var valid=false,dirty=!st.bar;\n    for(var i=0;i<controls.length;i++) {\n        var c=controls[i], v=rawControl(c[1]), old=st.values[i];\n        if(v!==null) valid=true;\n        if(st.raw[i]===v) continue;\n        st.raw[i]=v; dirty=true;\n        if(v===null) {st.values[i]=null;continue;}\n        valid=true;\n        var current=display(i,v);\n        if(old!=null && old!==current) {\n            st.label=c[0];st.value=current;st.color='#FF'+c[2];st.until=now+2000;\n        }\n        st.values[i]=current;\n    }\n    if(!valid) st.until=0;\n\nif(dirty){\n var parts=[];\n for(var n=0;n<5;n++) parts.push(slot(n,'label'),slot(n,'value'),slot(n,'color'));\n st.bar=parts.join('|');\n}\nif(now<st.until) return st.bar+'|1|'+st.label+'|'+st.value+'|'+st.color+'|'+Math.min(63,Math.floor(340/Math.max(st.label.length,st.value.length)));\nreturn st.bar+'|0|||#FF05080B|63';"
         }
       },
       {
@@ -6068,7 +6204,7 @@
     "Title": "Apex Waykron 7",
     "Author": "Apex Waykron 7",
     "Description": "Waykron 7 | 1024 x 600 | Race and standby",
-    "DashboardVersion": "1.22.1",
+    "DashboardVersion": "1.22.3",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [

@@ -6,7 +6,7 @@ for(const name of ['Apex DT8','Apex Waykron 7']){
  const data={},prefix='DataCorePlugin.GameRawData.Telemetry.'
  let reads=0
  function reader(field,prop='Text'){
-  const i=group.Childrens.find(i=>i.Name===field+' reading')
+  const i=group.Childrens.find(i=>i.Name===(field==='Surface qualifier'?field:field+' reading'))
   assert.equal(i.MinimumRefreshIntervalMS,1000)
   const fn=new Function('$prop',i.Bindings[prop].Formula.Expression)
   return ()=>fn(k=>{reads++;assert.ok(k.startsWith(prefix));return data[k.slice(prefix.length)]})
@@ -22,13 +22,16 @@ for(const name of ['Apex DT8','Apex Waykron 7']){
  data.TrackTemp=-999;data.TrackTempCrew='';data.AirTemp=0
  assert.deepEqual([air(),track()],['0°C','—'])
  const sizes=reader('Surface','FontSize')
- const labels=['—','DRY','M.DRY','TRACE','DAMP','WET','V.WET','X.WET']
+ const qualifier=reader('Surface qualifier'),top=reader('Surface','Top')
+ const labels=['—','DRY','DRY','TRACE','DAMP','WET','WET','WET']
  for(let i=0;i<labels.length;i++){
   data.TrackWetness=i;assert.equal(wet(),labels[i])
+  assert.equal(qualifier(),['','','MOSTLY','','','','VERY','EXTREME'][i])
+  assert.ok(top()+group.Childrens.find(x=>x.Name==='Surface reading').Height<=group.Top+group.Height)
   if(wet().length>=4)assert.ok(sizes()<=25)
  }
  for(const v of [null,8,false,undefined,'unknown']){data.TrackWetness=v;assert.equal(wet(),'—')}
- data.TrackWetness='irsdk_TrackWetness_VeryWet';assert.equal(wet(),'V.WET')
+ data.TrackWetness='irsdk_TrackWetness_VeryWet';assert.equal(wet(),'WET');assert.equal(qualifier(),'VERY')
  assert.deepEqual(group.Bindings.Visible,center.Childrens[0].Bindings.Visible)
  for(const item of group.Childrens){
   assert.ok(item.Left+item.Width<=center.Childrens[0].Left)
