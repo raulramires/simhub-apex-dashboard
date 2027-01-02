@@ -30,6 +30,7 @@ foreach($name in 'Apex Rally DT8','Apex Rally Waykron 7'){
         }
         $calc=$cache[$source]
         $calc.Parameters['variable.RallyLayout']=$layout
+        $calc.Parameters['variable.StartCue']=$cueText
         $calc.Parameters['variable.RallyShift']=$step
         if($layout -ge 0){
             for($j=0;$j -lt 6;$j++){$calc.Parameters["ApexFuel.RallyColor$j"]=$palette[$j]}
@@ -44,12 +45,32 @@ foreach($name in 'Apex Rally DT8','Apex Rally Waykron 7'){
     }
     foreach($layout in -1..5){
         $index=[Math]::Max(0,$layout)
+        $startCue=$items | Where-Object Name -eq 'Start cue'
+        foreach($cueText in 'GO','5'){
+            $cueColor=if($cueText -eq 'GO'){'#FF40F58A'}else{'#FFFFCA01'}
+            if((Resolve-Binding $startCue.Bindings.TextColor) -ne $cueColor){throw 'Start cue color'}
+            $size=Resolve-Binding $startCue.Bindings.FontSize
+            $normal=if($doc.BaseWidth -eq 1280){270}else{400}
+            $expected=if($layout -in 4,5){[Math]::Round($normal*.81)}elseif($normal -eq 400 -and $cueText -eq 'GO' -and $index -in 0,3){240}else{$normal}
+            if($size -ne $expected){throw "Start size $name $layout $cueText $size"}
+        }
         for($group=0;$group -lt 6;$group++){
             if((Resolve-Binding $items[$group].Bindings.Visible) -ne ($group -eq $index)){throw 'Bad group visibility'}
         }
         foreach($obj in $items[7..11]){
+            if($obj.Left*2+$obj.Width -ne $doc.BaseWidth){throw "Off center $($obj.Name)"}
+
             foreach($key in 'Top','Height','FontSize','ShadowBlur'){
                 if($obj.Bindings.$key){
+                    if($obj.Name -eq 'Split difference' -and $key -eq 'FontSize'){
+                        $expr=$obj.Bindings.FontSize.Formula.Expression
+                        foreach($diff in '-1.25','+0.84','+123.45','-1234.56','+12345.67'){
+                            $size=[double]$engine.Evaluate("(function(){function `$prop(){return '$diff';}"+$expr+"})()").ToString()
+                            if($size*($diff.Length*.608-.4) -gt $obj.Width-12){throw "Split overflow $diff"}
+                            if($diff.Length -le 7 -and $size -ne $obj.FontSize){throw 'Normal split size'}
+                        }
+                        continue
+                    }
                     $val=Resolve-Binding $obj.Bindings.$key
                     if($key -eq 'ShadowBlur' -and (($val -gt 0) -ne ($layout -eq 1))){throw "Unexpected shadow on layout $layout"}
                     if($val -lt 0 -or $val -gt $doc.BaseHeight){throw "Invalid $key for $layout"}
@@ -81,7 +102,19 @@ foreach($name in 'Apex Rally DT8','Apex Rally Waykron 7'){
     $back,$title,$result,$warning=$panel.Childrens
     if($back.BackgroundColor -ne '#FF000000' -or $back.Width -ne $doc.BaseWidth -or $back.Height -ne $doc.BaseHeight){throw 'Incomplete finish overlay'}
     if($result.Bindings.Text.Formula.Expression -ne '[variable.StageClock]' -or $warning.Text -ne 'STOP BY MARSHAL'){throw 'Finish content mismatch'}
+    if($doc.BaseWidth -eq 1024){
+        $formula=$result.Bindings.FontSize.Formula.Expression
+        foreach($time in '7:32.02','1439:59.99'){
+            $actual=$engine.Evaluate("(function(){function `$prop(){return '$time';}"+$formula+"})()").ToString()
+            $expected=if($time.Length -ge 10){176}else{190}
+            if([int]$actual -ne $expected){throw 'Finish time width'}
+        }
+    }
     foreach($state in -1,0,1,2){
+        $height=[NCalc.Expression]::new($result.Bindings.Height.Formula.Expression,[NCalc.EvaluateOptions]::NoCache)
+        $height.Parameters['variable.StageFinish']=$state
+        $end=if($state -eq 1){$warning.Top}else{$doc.BaseHeight}
+        if($result.Top+$height.Evaluate() -ne $end -or $result.Top -ne $title.Height){throw 'Finish time alignment'}
         foreach($control in $panel,$warning){
             $calc=[NCalc.Expression]::new($control.Bindings.Visible.Formula.Expression,[NCalc.EvaluateOptions]::NoCache)
             $calc.Parameters['variable.StageFinish']=$state

@@ -30,7 +30,10 @@ def main():
     for a, b in product(digits + '.:%°+-−', repeat=2):
         if a.isdigit() or b.isdigit():
             assert advances(font, a+b) == advances(font, a)+advances(font, b), a+b
-    for value, size, width in [('100.0', 82, 221), ('100.0', 108, 305),
+    for value, size, width in [('100.0', 77, 209), ('100.0', 108, 305),
+                               ('1000 / 1000', 26, 156), ('1000/~1500', 26, 156),
+                               ('GO', 240, 332), ('GO', 270, 416),
+                               ('PITS CLOSED', 15, 96), ('100.25', 51, 172),
                                ('12:34.567', 58, 332), ('12:34.567', 54, 332),
                                ('53.2%', 126, 462), ('500 / 500', 30, 164)]:
         assert sum(advances(font, value))*size/1000 <= width, value
