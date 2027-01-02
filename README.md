@@ -12,7 +12,7 @@ All six dashboards use **Apex Display Bold**, a custom version of Exo 2 with fix
 | --- | --- | --- | --- |
 | Road | 1.39.3 | 1.22.3 | Wider brake bias alerts, clearer surface descriptions and neutral colors for missing values |
 | Oval | 1.1.6 | 1.1.7 | Centered PIT EXIT, clearer STOP and fuel warnings, and more room for long lap counts and pit speeds |
-| Rally | 1.3.2 | 1.3.3 | Stronger Center Out shadows, compact splits, amber countdown, green GO and a revised finish screen |
+| Rally | 1.3.3 | 1.3.4 | The finish time stays fixed when STOP BY MARSHAL disappears |
 
 Road and Oval now show **LOW FUEL (L)** in white on red below 10 litres. To update an existing installation, open **Apex Dashboard → Updates → Check now** in SimHub.
 
@@ -97,7 +97,7 @@ When DiRT reports a completed stage, **STAGE COMPLETE** replaces the gear and sp
 | --- | --- |
 | ![DT8 finish time with marshal reminder](docs/images/rally-finish-dt8.png) | ![Waykron 7 finish time with marshal reminder](docs/images/rally-finish-waykron7.png) |
 
-**STOP BY MARSHAL** appears on an amber strip while the car is moving. The finish time recenters when the reminder clears. The reminder clears when speed reaches 1 km/h or less, or when the telemetry clock and speed stop changing for 400 ms. Follow the in-game marshal instructions.
+**STOP BY MARSHAL** appears on an amber strip while the car is moving. The finish time stays in place when the reminder clears. The reminder clears when speed reaches 1 km/h or less, or when the telemetry clock and speed stop changing for 400 ms. Follow the in-game marshal instructions.
 
 Apex shows the finish time supplied by telemetry and accepts later corrections. If the result is missing, it can hold the last timed sample near the line or show `--:--.--` until a time arrives. The game’s official result can differ. Apex never adds an estimated penalty.
 
@@ -107,7 +107,7 @@ The standalone dashboards use the **Original** palette and layout. Lights build 
 
 #### Customize the shift lights
 
-1. Install **Apex Dashboard 1.3.10** and **Apex Rally DT8 1.3.2** or **Waykron 7 1.3.3** for your display. Enable game telemetry in SimHub.
+1. Install **Apex Dashboard 1.3.10** and **Apex Rally DT8 1.3.3** or **Waykron 7 1.3.4** for your display. Enable game telemetry in SimHub.
 2. Open **Apex Dashboard → Rally**. Choose a **Color palette** and **RPM layout** independently. Both default to **Original**.
 3. Select **DT8** or **Waykron 7** in **RPM preview** and move the slider from 70% to 100%. The display selector changes only the preview.
 4. Click **Save changes**. Both rally dashboards share these settings. The iRacing color theme stays separate.

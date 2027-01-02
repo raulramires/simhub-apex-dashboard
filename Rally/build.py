@@ -184,8 +184,8 @@ def finish_panel(w,h):
     title=text('Finish heading',w,0,head,39 if wide else 47,'STAGE COMPLETE')
     title.update(BackgroundColor='#FF05080B',TextColor='#FF40F58A')
     result=text('Finish time',w,head,h-head-foot,182 if wide else 190,'7:32.02')
-    result.update(Bindings={'Text':native('[variable.StageClock]'),
-                            'Height':native(f'if([variable.StageFinish]=1,{h-head-foot},{h-head})')})
+    # Reserve the marshal strip even after it clears so the timer stays still.
+    result['Bindings']={'Text':native('[variable.StageClock]')}
     if not wide:
         result['Bindings']['FontSize']=dict(Mode=2,Formula=dict(Interpreter=1,Expression=
             "return ($prop('variable.StageClock')||'').length>=10?176:190;"))
@@ -225,7 +225,7 @@ def build(device):
     wide=w==1280
     d['Id']=uid(title)
     m=d['Metadata']
-    m.update(Title=title,Author='Apex',DashboardVersion='1.3.2' if wide else '1.3.3',
+    m.update(Title=title,Author='Apex',DashboardVersion='1.3.3' if wide else '1.3.4',
              Description=f'{w} x {h} | Rally timer, gear, speed and progressive shift lights')
     for settings in (d['SettingsBuilder'],m['SettingsBuilder']):
         for e in settings['Settings']:

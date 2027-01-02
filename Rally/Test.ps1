@@ -110,11 +110,11 @@ foreach($name in 'Apex Rally DT8','Apex Rally Waykron 7'){
             if([int]$actual -ne $expected){throw 'Finish time width'}
         }
     }
+    if($result.Bindings.Height -or $result.Bindings.Top -or $result.Top -ne $title.Height -or
+       $result.Top+$result.Height -ne $warning.Top -or $warning.Top+$warning.Height -ne $doc.BaseHeight){
+        throw "Finish time must stay above the reserved marshal strip on $name"
+    }
     foreach($state in -1,0,1,2){
-        $height=[NCalc.Expression]::new($result.Bindings.Height.Formula.Expression,[NCalc.EvaluateOptions]::NoCache)
-        $height.Parameters['variable.StageFinish']=$state
-        $end=if($state -eq 1){$warning.Top}else{$doc.BaseHeight}
-        if($result.Top+$height.Evaluate() -ne $end -or $result.Top -ne $title.Height){throw 'Finish time alignment'}
         foreach($control in $panel,$warning){
             $calc=[NCalc.Expression]::new($control.Bindings.Visible.Formula.Expression,[NCalc.EvaluateOptions]::NoCache)
             $calc.Parameters['variable.StageFinish']=$state
