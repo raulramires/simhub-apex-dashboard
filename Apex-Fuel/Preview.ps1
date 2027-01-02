@@ -14,7 +14,7 @@ function Get-PreviewItems($items){
  foreach($i in $items){
   if($null -ne $i.Childrens){Get-PreviewItems $i.Childrens;continue}
   if($i.Name -in 'Lap count compact','Lap count extended','Flag alert'){continue}
-  @{X=$i.Left;Y=$i.Top;W=$i.Width;H=$i.Height;Text=[string]$i.Text;Size=$i.FontSize;Left=($i.HorizontalAlignment -eq 0)
+  @{X=$i.Left;Y=$i.Top;W=$i.Width;H=$i.Height;Text=[string]$i.Text;Size=[double]$i.FontSize;Left=($i.HorizontalAlignment -eq 0);Right=($i.HorizontalAlignment -eq 2);Inline=($i.Top -eq 338 -and $i.Height -eq 62)
     Ink=Get-PreviewColor $i 'TextColor';Fill=Get-PreviewColor $i 'BackgroundColor'}
  }
 }

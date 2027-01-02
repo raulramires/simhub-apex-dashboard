@@ -33,11 +33,22 @@ Keep the dashboard folder, title and file names stable. A `.simhubdash` is a ZIP
 
 ## Alignment and readability
 
+Track visual work in [the visual audit](docs/visual-improvements.md), separate from the project improvement backlog. Keep the audit IDs stable. Keep updated previews separate from installed dashboards.
+
+- Phase 3A Road uses neutral gray for unavailable delta and control values. Keep zero valid and update colors and alternate value sizing from the shared ApexControls payload. Test transitions between unavailable, alternate and native controls.
+- Oval uses white captions on red STOP and low-fuel panels and restores theme labels afterward. Check the Waykron pit badge against the dial and incidents. Test 100.0 pit speed, 1000 / 1000 and 1000/~1500 using measured font widths. The estimate separator packs more digits into the same character count.
+- Waykron Rally uses size 240 for GO in Original, standalone fallback and Segmented. Keep numeric countdown sizes independent. Verify all layout branches with SimHub NCalc.
+
 - Apex Display Bold uses fixed-width digits (608 units per 1,000 em), balanced gear glyphs and proportional letters and punctuation. Use natural advances and centered gear fields. Avoid per-character Left bindings, UseMonospacedText and CharWidth overrides. SimHub cannot bind CharWidth dynamically. Test field sizes with actual glyph widths.
 - Road uses one complete brake bias string in the appropriate popup size. Check 5.2%, 53.2% and 100.0%, long driver names, three-digit numbers, wetness and temperature labels on both devices.
 - Check Oval AIR/TRACK, TO GO, STINT and bottom labels in green and FCY, especially estimated four-digit laps, pit access beside incidents and 100.0 pit speed on Waykron. Keep the vertical gear alignment independent of horizontal centering.
-- Rally Center Out uses a centered black ShadowBlur binding on time, speed and gear/start for contrast. Other layouts use zero blur. The WPF preview approximates the edge with a stroke.
+- Rally Center Out uses a centered black ShadowBlur binding on time, speed and gear/start for contrast. Use blur 8 for gear and cue and 4 for timer and speed. Other layouts use zero blur. Preserve centered, bounded text fields to limit WPF shadow cost. Test split widths of 250 and 310 px, long splits, amber countdown, green GO, and the result height before and after the marshal warning clears. The WPF preview approximates the edge with a stroke.
 - Keep Installer/Exo2-Bold.ttf as the upstream source. See Fonts/README.md for dependencies and licensing. Rebuild the font only for typeface changes. Refresh all dependent layouts, raster artwork and plugin previews when changing metrics.
+
+- Phase 3B keeps Road popups at 832 × 174 and 688 × 264. Only BB stacks BRAKE and BIAS over the colored label area. Keep the setting and value visible together. Test other controls and the extended value separately.
+- Keep surface qualifiers inside the conditions group above speed and refresh at 1 Hz. Preserve the DT8 strip gaps and variable-width alternate settings. Both families use white LOW FUEL (L) on #BB2025. Oval PIT EXIT replaces the box caption only when the shared pit state reports exit. Regenerate the embedded Oval previews when changing captions.
+
+- Keep $type first on every new SimHub item. Test both the SimHub screen loader and the plugin preview. Non-text geometry needs a numeric zero size in Preview.ps1. Keep inline alignment in Preview.cs synchronized with the DT8 strip.
 
 ## Build and test
 

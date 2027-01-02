@@ -16,7 +16,7 @@ internal sealed class PreviewData {
  public Band[][] RallyDT{get;set;} public Band[][] RallyWay{get;set;}
  internal sealed class Cell {
   public double X{get;set;} public double Y{get;set;} public double W{get;set;} public double H{get;set;}
-  public string Text{get;set;} public double Size{get;set;} public bool Left{get;set;}
+  public string Text{get;set;} public double Size{get;set;} public bool Left{get;set;} public bool Right{get;set;} public bool Inline{get;set;}
   public string Ink{get;set;} public string Fill{get;set;}
  }
  public Dictionary<string,string[]> Colors{get;set;}
@@ -76,15 +76,15 @@ internal sealed class DashPreview : FrameworkElement {
   if(!brushes.TryGetValue(key,out b))brushes[key]=b=PreviewData.Paint(key);
   return b;
  }
- void Label(DrawingContext dc,string text,double x,double y,double w,double h,double size,string ink,bool left=false){
+ void Label(DrawingContext dc,string text,double x,double y,double w,double h,double size,string ink,bool left=false,bool right=false,bool inline=false){
   if(string.IsNullOrEmpty(text)||size<=0||w<=8)return;
   var t=new FormattedText(text,CultureInfo.InvariantCulture,FlowDirection.LeftToRight,font,size,ColorOf(ink),1.0);
   if(t.Width>w-8)t.SetFontSize(size*(w-8)/t.Width);
   double top=t.Height+t.OverhangAfter-t.Extent;
-  var origin=new Point(left?x+10:x+(w-t.Width)/2,y+(left?7:(h-t.Extent)/2)-top);
+  var origin=new Point(right?x+w-t.Width:left?x+(inline?0:10):x+(w-t.Width)/2,y+(left&&!inline?7:(h-t.Extent)/2)-top);
   if(Layout==1){
    // Center Out is the only preview with colored bands behind the text.
-   dc.DrawGeometry(null,new Pen(Brushes.Black,size>100?6:3),t.BuildGeometry(origin));
+   dc.DrawGeometry(null,new Pen(Brushes.Black,size>100?8:4),t.BuildGeometry(origin));
   }
   dc.DrawText(t,origin);
  }
@@ -99,7 +99,7 @@ internal sealed class DashPreview : FrameworkElement {
   if(Race){
    foreach(var c in Way?data.Way:data.DT){
     if(c.Fill!="Transparent")dc.DrawRectangle(ColorOf(c.Fill),null,new Rect(c.X,c.Y,c.W,c.H));
-    Label(dc,c.Text,c.X,c.Y,c.W,c.H,c.Size,c.Ink,c.Left);
+    Label(dc,c.Text,c.X,c.Y,c.W,c.H,c.Size,c.Ink,c.Left,c.Right,c.Inline);
    }
    return;
   }

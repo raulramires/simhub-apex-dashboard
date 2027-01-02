@@ -6,6 +6,16 @@ Choose a road, oval or rally dashboard for the **SIMDT DT8** or **Waykron 7**. T
 
 All six dashboards use **Apex Display Bold**, a custom version of Exo 2 with fixed-width digits. Lap times stay steady as digits change, and gear numbers, N and R share a centered field. Road has clearer conditions and brake bias readouts. Oval has larger secondary labels, and Rally adds a dark edge to text over the Center Out RPM display.
 
+## Dashboard updates
+
+| Dashboard | DT8 | Waykron 7 | Changes |
+| --- | --- | --- | --- |
+| Road | 1.39.3 | 1.22.3 | Wider brake bias alerts, clearer surface descriptions and neutral colors for missing values |
+| Oval | 1.1.6 | 1.1.7 | Centered PIT EXIT, clearer STOP and fuel warnings, and more room for long lap counts and pit speeds |
+| Rally | 1.3.2 | 1.3.3 | Stronger Center Out shadows, compact splits, amber countdown, green GO and a revised finish screen |
+
+Road and Oval now show **LOW FUEL (L)** in white on red below 10 litres. To update an existing installation, open **Apex Dashboard → Updates → Check now** in SimHub.
+
 ## Screenshots
 
 ### SIMDT DT8 · 1280 × 400
@@ -35,7 +45,7 @@ The previews use sample telemetry. On both displays, **TIME LEFT** is the sessio
 
 **Apex Oval for iRacing** puts an analog tachometer, gear and speed in the center. Air and track temperatures flank the dial. Timing and gaps stay on the left, with fuel, litres to add, average consumption and laps left on the right.
 
-**DT8 v1.1.4** and **Waykron 7 v1.1.5** use Apex Display for both regular and caution views. The Waykron lap count scales down for longer estimates. The gear size, RPM scale and shift cues are unchanged.
+**DT8 v1.1.6** and **Waykron 7 v1.1.7** use Apex Display for both regular and caution views. The Waykron lap count scales down for longer estimates. The gear size, RPM scale and shift cues are unchanged.
 
 The flat dial background helps reduce color banding on USB displays. The artwork matches each display’s native layout, with a 384 px dial on DT8 and a 466 px dial on Waykron 7.
 
@@ -87,7 +97,7 @@ When DiRT reports a completed stage, **STAGE COMPLETE** replaces the gear and sp
 | --- | --- |
 | ![DT8 finish time with marshal reminder](docs/images/rally-finish-dt8.png) | ![Waykron 7 finish time with marshal reminder](docs/images/rally-finish-waykron7.png) |
 
-**STOP BY MARSHAL** appears while the car is moving. The reminder clears when speed reaches 1 km/h or less, or when the telemetry clock and speed stop changing for 400 ms. Follow the in-game marshal instructions.
+**STOP BY MARSHAL** appears on an amber strip while the car is moving. The finish time recenters when the reminder clears. The reminder clears when speed reaches 1 km/h or less, or when the telemetry clock and speed stop changing for 400 ms. Follow the in-game marshal instructions.
 
 Apex shows the finish time supplied by telemetry and accepts later corrections. If the result is missing, it can hold the last timed sample near the line or show `--:--.--` until a time arrives. The game’s official result can differ. Apex never adds an estimated penalty.
 
@@ -97,7 +107,7 @@ The standalone dashboards use the **Original** palette and layout. Lights build 
 
 #### Customize the shift lights
 
-1. Install **Apex Dashboard 1.3.9** and **Apex Rally 1.3.1** for your display. Enable game telemetry in SimHub.
+1. Install **Apex Dashboard 1.3.10** and **Apex Rally DT8 1.3.2** or **Waykron 7 1.3.3** for your display. Enable game telemetry in SimHub.
 2. Open **Apex Dashboard → Rally**. Choose a **Color palette** and **RPM layout** independently. Both default to **Original**.
 3. Select **DT8** or **Waykron 7** in **RPM preview** and move the slider from 70% to 100%. The display selector changes only the preview.
 4. Click **Save changes**. Both rally dashboards share these settings. The iRacing color theme stays separate.
@@ -120,7 +130,7 @@ Mix any of the six palettes (**Original**, **Glacier**, **Forest**, **Sunset**, 
 #### Stage starts and splits
 
 - **Countdown and GO** uses the stage clock in EA SPORTS WRC and DiRT Rally 2.0. Map the **RallyCountdown** action under **Controls and events** and press it at the co-driver’s five-second call. The games can hold the timer at zero before launch, so the countdown needs this manual cue. GO appears automatically during the first 0.65 seconds of a clean stage start, even without a mapped button. A jump directly to a penalty time suppresses GO and the elapsed time keeps the penalty. Follow the in-game start signal.
-- **Split differences** replace the timer for three seconds. Green means faster, yellow means slower, and white means tied. WRC compares the previous sector time at matching stage gates. DiRT compares elapsed time at each 1 km checkpoint, using interpolation between samples. These are Apex comparisons, independent of the leaderboard.
+- **Split differences** replace the timer for three seconds in a compact panel that keeps the RPM bands visible. Green means faster, yellow means slower, and white means tied. WRC compares the previous sector time at matching stage gates. DiRT compares elapsed time at each 1 km checkpoint, using interpolation between samples. These are Apex comparisons, independent of the leaderboard.
 - Your first pass records references for the stage and car as identified by telemetry. The plugin keeps up to 2,048 best splits in memory until SimHub exits or the cache fills. Replays use separate references. Missing split data leaves the stage timer visible.
 
 ## Installation
@@ -151,7 +161,7 @@ Standalone iRacing packages calculate fuel consumption from the current session.
 
 ## Customization
 
-Open **Apex Dashboard** in the SimHub sidebar. Version **1.3.9** updates the Oval and Rally previews to match the new dashboard typography.
+Open **Apex Dashboard** in the SimHub sidebar. Version **1.3.10** refreshes the Road, Oval and Rally previews.
 
 ![Apex Dashboard showing the driver profile, DT8 standby preview and five color palettes](docs/images/plugin.png)
 
@@ -235,7 +245,7 @@ This section covers the original iRacing road dashboards. See [Apex Oval](#apex-
 - **Live delta** shows gains in green and losses in red, to the nearest millisecond.
 - **PRED, LAST and BEST** show predicted, previous and session-best lap times. A faster prediction is green and a slower one is yellow. The last lap turns green when it matches or sets your best, and yellow when slower. PRED uses SimHub’s session estimate first, then its all-time estimate for the car and track when available. Without a session best, the prediction stays neutral. BEST turns purple when your scored time leads the entire iRacing grid across all classes. LAST also turns purple if it matches that time. Missing times display `--:--:---`.
 - **Center panel** shows gear, speed in km/h and your personal incident count. Fixed-width digits keep changing values aligned.
-- **Track conditions** appear to the left of the gear. AIR and TRACK use whole degrees Celsius. TRACK uses the crew reading when available and falls back to the track temperature. SURFACE shows [iRacing track wetness](https://sajax.github.io/irsdkdocs/telemetry/trackwetness.html) as DRY, M.DRY (mostly dry), TRACE (very lightly wet), DAMP (lightly wet), WET (moderately wet), V.WET (very wet) or X.WET (extremely wet). Readings refresh once a second and show a dash when unavailable.
+- **Track conditions** appear to the left of the gear. AIR and TRACK use whole degrees Celsius. TRACK uses the crew reading when available and falls back to the track temperature. SURFACE shows [iRacing track wetness](https://sajax.github.io/irsdkdocs/telemetry/trackwetness.html) as DRY, MOSTLY DRY, TRACE (very lightly wet), DAMP (lightly wet), WET (moderately wet), VERY WET or EXTREME WET. Readings refresh once a second and show a dash when unavailable.
 - **Flag alerts** temporarily replace the delta. Supported signals are red, black, orange, yellow, checkered, blue, white and green.
 
 ### Fuel strategy
@@ -287,7 +297,7 @@ The pit panel appears when the limiter is active or you drive into pit lane. The
 
 ### Update notifications
 
-**First time using Oval?** [Install it with Apex Setup](#install-and-configure-oval). The updater skips dashboards that are absent. Older plugins can update to **1.3.9** through **Updates → Check now**. If your current plugin predates Oval support, wait for SimHub to restart and check again for **Oval Waykron 7 v1.1.5** or **Oval DT8 v1.1.4**. Setup checks and installs Apex Display Bold even for dashboard-only updates. Your existing Exo 2 installation stays intact.
+**First time using Oval?** [Install it with Apex Setup](#install-and-configure-oval). The updater skips dashboards that are absent. Older plugins can update to **1.3.10** through **Updates → Check now**. If your current plugin predates Oval support, wait for SimHub to restart and check again for **Oval Waykron 7 v1.1.7** or **Oval DT8 v1.1.6**. Setup checks and installs Apex Display Bold even for dashboard-only updates. Your existing Exo 2 installation stays intact.
 
 Open **Apex Dashboard → Updates** in SimHub. Automatic checks are enabled by default and run in the background once every 24 hours when no game is running. Use **Check now** for a fresh check. Manual checks work during gameplay and display results in the Updates panel without a popup. **Last checked** uses local time in `DD/MM/YYYY HH:mm` format. You can review updates during a game or replay. End the game or switch SimHub from Replay to Live to enable downloads. Beta releases are opt-in. Preferences save immediately. A failed check leaves your installation untouched and can retry after 30 minutes.
 
