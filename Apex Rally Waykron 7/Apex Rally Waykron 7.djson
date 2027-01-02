@@ -2385,12 +2385,6 @@
                     "Expression": "[variable.StageClock]"
                   }
                 },
-                "Height": {
-                  "Mode": 2,
-                  "Formula": {
-                    "Expression": "if([variable.StageFinish]=1,410,510)"
-                  }
-                },
                 "FontSize": {
                   "Mode": 2,
                   "Formula": {
@@ -5069,7 +5063,7 @@
     "Title": "Apex Rally Waykron 7",
     "Author": "Apex",
     "Description": "1024 x 600 | Rally timer, gear, speed and progressive shift lights",
-    "DashboardVersion": "1.3.3",
+    "DashboardVersion": "1.3.4",
     "SimHubVersion": "9.13.15",
     "ScreenCount": 2,
     "InGameScreensIndexs": [
